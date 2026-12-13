@@ -300,6 +300,8 @@ ios-ios-plugin-locale-bom.diff
 ios-network-transport.diff
 ios-virtual-process.diff
 ios-attachment-publication.diff
+ios-ohos-hap-native-libraries.diff
+ios-zzzzzzzzzzzz-ohos-composition.diff
 ohos-attachment-diagnostic.diff
 ohos-attachment-publication.diff
 ohos-forge-github-unavailable.diff
