@@ -1120,6 +1120,20 @@
         }
       }
     },
+    "ios-ohos-hap-native-libraries.diff": {
+      "0.2.2-rc.1": {},
+      "0.2.2-rc.5": {
+        "node_modules/@deepseek-ai/node-addon-system/lib/flock.js": {
+          "after": "903dbc6ea4d535ec3efdfcf91b0fd08922b8a5e6ec80ee0053ed426f56e2dc77",
+          "before": "e42af00c298d56322c073bf7cc66485096028318ab645a2e69dc2aa7481ba646"
+        },
+        "node_modules/node-addon-native-custom-loader/lib/index.js": {
+          "after": "07f18f4c87f0f683387b09999c5305423ca5861f1f2dc8a63222efa5299cf7c9",
+          "before": "6d83f4e5426895d40820acf507146226a893c5aefba00a08bf0884446160049e"
+        }
+      },
+      "schema": 2
+    },
     "ios-piai-text-preabort.diff": {
       "0.2.2-rc.5": {
         "node_modules/@deepseek-ai/dsh-llm-pi-ai/lib/index.js": {
@@ -1187,6 +1201,24 @@
           "before": "8714888700f1508ffa212c5cdcd5650bf8c1ccb07014703120dc3fb0a825c7f2"
         }
       }
+    },
+    "ios-zzzzzzzzzzzz-ohos-composition.diff": {
+      "0.2.2-rc.1": {},
+      "0.2.2-rc.5": {
+        "node_modules/@deepseek-ai/dsh-attachment-local/lib/index.js": {
+          "after": "c7c2027e501cddbe9db5b6bdd00ce8ed203c31f8bbf01f893620945e5dfb94d4",
+          "before": "3ea51e4109d1b869dca230cc1ec386893f31e0574a8862d82e628a0cee3fe174"
+        },
+        "node_modules/@deepseek-ai/dsh-experimental-speech-to-text-sensevoice/lib/index.js": {
+          "after": "ac170cee5d5ce4e7084f40c4cc2ce446db9ffd6a02bd6941f3f9cd550736e6e7",
+          "before": "286792bd82085586fbb0869aa32b3e3733425b4059a517465abed97dd710a15a"
+        },
+        "node_modules/@deepseek-ai/dsh-office-kit/lib/index.js": {
+          "after": "b5821c25b512feb1745b9a2eb92a364debf0eb9b571c3353f32c71559d471fdc",
+          "before": "88f0697ec0507ba25732f3a359ddca277e1890f215fbe1babf7b98f6c4c40e97"
+        }
+      },
+      "schema": 2
     },
     "job-release-producer-cancel.diff": {
       "0.2.2-rc.1": {
@@ -5351,7 +5383,9 @@
       "piai-anthropic-initial-rejection.diff",
       "piai-anthropic-optional-opening-usage.diff",
       "piai-responses-completed-disconnect.diff",
-      "piai-responses-completed-text-parts.diff"
+      "piai-responses-completed-text-parts.diff",
+      "ios-ohos-hap-native-libraries.diff",
+      "ios-zzzzzzzzzzzz-ohos-composition.diff"
     ],
     "ohos": [
       "cordis-effect-dispose-completion.diff",

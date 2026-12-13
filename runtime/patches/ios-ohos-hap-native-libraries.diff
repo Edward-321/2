@@ -1,0 +1,33 @@
+--- a/node_modules/@deepseek-ai/node-addon-system/lib/flock.js
++++ b/node_modules/@deepseek-ai/node-addon-system/lib/flock.js
+@@ -6,5 +6,10 @@
+     if (binding)
+         return binding;
+     const { platform, arch } = process;
++    if (platform === 'ios') {
++        const require = createRequire(import.meta.url);
++        binding = require('@dsh-go/ios-native').load('flock').binding;
++        return binding;
++    }
+     if (platform !== 'linux' && platform !== 'darwin') {
+         throw Object.assign(new Error(`flock is not supported on ${platform}-${arch}`), {
+--- a/node_modules/node-addon-native-custom-loader/lib/index.js
++++ b/node_modules/node-addon-native-custom-loader/lib/index.js
+@@ -508,6 +508,17 @@
+     const packageDir = options.packageDir;
+     const packagePrefix = options.packagePrefix;
+     const product = productForPackage(packagePrefix);
+     const backendPreference = normalizeBackend(options.backend || process.env.NARB_BACKEND);
++    if (process.platform === 'ios') {
++        if (backendPreference !== BACKEND_AUTO && backendPreference !== BACKEND_NAPI) {
++            throw Object.assign(new Error('iOS packages only the pinned N-API backend'), {
++                code: 'ERR_IOS_NATIVE_BACKEND',
++            });
++        }
++        const loaded = require('@dsh-go/ios-native').load(product);
++        const binary = { backend: BACKEND_NAPI, abi: 'napi-v9' };
++        const binding = validatePrebuiltBinding(loaded.binding, binary, loaded.path, product);
++        return { binding, path: loaded.path, source: 'ios-hap-libs', attempts: [] };
++    }
+     const attempts = [];
+     if (process.env.NARB_DISABLE_OPTIONAL_PACKAGE !== '1') {

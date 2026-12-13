@@ -1,0 +1,33 @@
+--- a/node_modules/@deepseek-ai/dsh-attachment-local/lib/index.js
++++ b/node_modules/@deepseek-ai/dsh-attachment-local/lib/index.js
+@@ -116,5 +116,9 @@
+ /** Process-realm lazy access to Sharp's CommonJS-compatible entry. */
+ /** Load Sharp on the first raster operation and retain its callable export. */
+-const requireSharp = createLazyRequire("sharp", import.meta.url);
++const loadSharp = createLazyRequire("sharp", import.meta.url);
++function requireSharp() {
++	if (process.platform === "ios") throw new AttachmentError("iOS 本机尚无可用的图像解码/重编码库；请连接电脑处理图像。普通文件仍可上传或保存。", "IOS_IMAGE_CODEC_UNAVAILABLE");
++	return loadSharp();
++}
+ // iOS image operations use the fixed HAP binding captured by preload.
+ const iosEncodedImages = new WeakSet();
+--- a/node_modules/@deepseek-ai/dsh-experimental-speech-to-text-sensevoice/lib/index.js
++++ b/node_modules/@deepseek-ai/dsh-experimental-speech-to-text-sensevoice/lib/index.js
+@@ -198,5 +198,6 @@
+ 	}
+ }
+-function resolveRuntime(config) {
++function resolveRuntime(config) {
++	if (process.platform === "ios") throw Object.assign(new Error("iOS 本机不提供 Sherpa 语音模型；可使用系统输入法语音输入，或连接电脑处理音频。"), { code: "ERR_IOS_LOCAL_SPEECH_UNAVAILABLE" });
+ 	if (![
+ 		"darwin-arm64",
+--- a/node_modules/@deepseek-ai/dsh-office-kit/lib/index.js
++++ b/node_modules/@deepseek-ai/dsh-office-kit/lib/index.js
+@@ -854,5 +854,6 @@
+ 		* @throws {OfficeKitError} Invalid input, unusable output, or engine failure; cancellation rejects with its reason.
+ 		*/
+-		async convert(request, signal) {
++		async convert(request, signal) {
++			if (process.platform === "ios") throw new OfficeKitError("unavailable", "iOS 本机不支持 Office 转换；可打开原文档、已有 PDF，或连接电脑转换。");
+ 			const { kind: _kind, ...result } = await this.queue.read({
+ 				...request,
