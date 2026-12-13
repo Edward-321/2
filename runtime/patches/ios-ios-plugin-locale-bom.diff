@@ -1,0 +1,49 @@
+# exact rebase of ios-ios-plugin-locale-bom.diff from rc5-ios-seam-review/candidates/plugin-json-bom-consolidated.diff (three-way onto the post-common state).
+--- a/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js
++++ b/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js
+@@ -1486,7 +1486,7 @@
+ }
+ /** Read one package manifest while traversing a dependency graph. */
+ function readPackageManifest(anchor) {
+-	return JSON.parse(readFileSync(anchor, "utf8"));
++	return JSON.parse(readFileSync(anchor, "utf8").replace(/^\uFEFF/, ""));
+ }
+ /** Return dependency names that may be imported by a loader-visible plugin. */
+ function profileDependencyNames(manifest) {
+@@ -1697,7 +1697,7 @@
+ 	} catch (error) {
+ 		throw new Error(`${binName}: failed to read profile manifest ${path}: ${String(error)}`);
+ 	}
+-	const parsed = JSON.parse(raw);
++	const parsed = JSON.parse(raw.replace(/^\uFEFF/, ""));
+ 	if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error(`${binName}: profile manifest ${path} must hold a JSON object`);
+ 	return parsed;
+ }
+@@ -2955,7 +2955,8 @@
+ function readObject(file) {
+ 	let contents;
+ 	try {
+-		contents = JSON.parse(readFileSync(file, "utf8"));
++		const text = readFileSync(file, "utf8");
++		contents = JSON.parse(text.replace(/^\uFEFF/, ""));
+ 	} catch (error) {
+ 		throw new Error(`${file}: ${String(error)}`);
+ 	}
+@@ -3048,7 +3049,7 @@
+ //#region lib/types/compatibility-preflight.js
+ /** Compatibility checks at the composition entry points DSH owns; no Loader instrumentation. */
+ function readManifest(filename) {
+-	return JSON.parse(readFileSync(filename, "utf8"));
++	return JSON.parse(readFileSync(filename, "utf8").replace(/^\uFEFF/, ""));
+ }
+ /** Render the patch wording an Include would report, through the profile's logger. */
+ function patchWarning(ctx) {
+@@ -4241,7 +4242,7 @@
+ function readPackage(dir, fallbackName) {
+ 	const manifestPath = join(dir, "package.json");
+ 	if (!existsSync(manifestPath)) return void 0;
+-	const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
++	const manifest = JSON.parse(readFileSync(manifestPath, "utf8").replace(/^\uFEFF/, ""));
+ 	const name = manifest.name;
+ 	const version = manifest.version;
+ 	return {

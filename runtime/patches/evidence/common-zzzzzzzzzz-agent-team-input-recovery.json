@@ -1,0 +1,8 @@
+{
+ "patch": "zzzzzzzzzz-agent-team-input-recovery.diff",
+ "status": "absorbed-upstream",
+ "reason": "change is a no-op on the rc.5 base (target file equals base hash after the strict common chain)",
+ "files": [
+  "node_modules/@deepseek-ai/dsh-experimental-agent-team/lib/index.js"
+ ]
+}

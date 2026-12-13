@@ -1,0 +1,119 @@
+# exact rebase for the ios chain; derived from the semantic merge of the rc.1 common chain onto the rc.5 lock tree (rc5-*-resolved). source: the three-way merge of the rc.1 common chain onto the exact rc.5 lock tarball (rc5-*-resolved / rc5-threeway merged)
+--- a/node_modules/@deepseek-ai/dsh-plugin-manager/lib/types/operations.js
++++ b/node_modules/@deepseek-ai/dsh-plugin-manager/lib/types/operations.js
+@@ -52,6 +52,7 @@
+ });
+ /** Shared profile package operations used by dsh plugin and the running manager. */
+ import { once } from 'node:events';
++import { StringDecoder } from 'node:string_decoder';
+ import { existsSync, readFileSync } from 'node:fs';
+ import { mkdir, mkdtemp, open, rm } from 'node:fs/promises';
+ import { join, resolve } from 'node:path';
+@@ -327,7 +328,7 @@
+         const logPath = join(logDir, 'pnpm.log');
+         const log = __addDisposableResource(env_1, await open(logPath, 'wx', 0o600), true);
+         if (active !== undefined) {
+-            await log.write(active);
++            await log.writeFile(active);
+             await log.close();
+             options.onOutput?.(active, 'stderr');
+             const bytes = Buffer.from(active);
+@@ -368,7 +369,7 @@
+         };
+         const rejected = async (warnings, restoration) => {
+             const diagnostic = `\ndsh: installation rejected: ${warnings.join('\n')}\ndsh: ${restoration}.\n`;
+-            await log.write(diagnostic);
++            await log.writeFile(diagnostic);
+             options.onOutput?.(diagnostic, 'stderr');
+             append(Buffer.from(diagnostic));
+             await log.close();
+@@ -435,15 +436,29 @@
+             }, options.idleTimeoutMs);
+         };
+         const collect = async (stream, kind) => {
++            const decoder = new StringDecoder('utf8');
+             try {
+-                for await (const chunk of stream) {
+-                    armIdle();
+-                    const bytes = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+-                    writes = writes.then(async () => { await log.write(bytes); });
+-                    await writes;
+-                    options.onOutput?.(bytes.toString('utf8'), kind);
+-                    append(bytes);
+-                }
++                try {
++                    for await (const chunk of stream) {
++                        armIdle();
++                        const bytes = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
++                        writes = writes.then(async () => { await log.writeFile(bytes); });
++                        await writes;
++                        options.onOutput?.(decoder.write(bytes), kind);
++                        append(bytes);
++                    }
++                }
++                catch (error) {
++                    // Finish the consumed prefix, but keep the failure that ended the read.
++                    try {
++                        const remaining = decoder.end();
++                        if (remaining) options.onOutput?.(remaining, kind);
++                    }
++                    catch { }
++                    throw error;
++                }
++                const remaining = decoder.end();
++                if (remaining) options.onOutput?.(remaining, kind);
+             }
+             catch (error) {
+                 // A reading this call cut short is not a failure the run hit, and the run has
+@@ -497,7 +512,7 @@
+                 child.stdout?.destroy();
+                 child.stderr?.destroy();
+                 const notice = 'dsh: pnpm output was cut short after its process exited\n';
+-                await log.write(notice);
++                await log.writeFile(notice);
+                 // A failure from before the cut is the run's own and replaces the notice a
+                 // caller would otherwise read; a rejection the cut itself causes is its end.
+                 if (failure !== undefined)
+@@ -512,13 +527,13 @@
+             exitCode = result.exitCode ?? (result.code === 'ENOENT' ? 127 : 1);
+             if (control.stalled) {
+                 const notice = `dsh: pnpm printed nothing for ${String(options.idleTimeoutMs)}ms and was terminated\n`;
+-                await log.write(notice);
++                await log.writeFile(notice);
+                 options.onOutput?.(notice, 'stderr');
+                 append(Buffer.from(notice));
+             }
+             if (result.failed && output.length === 0) {
+                 const diagnostic = result.shortMessage ?? 'pnpm failed';
+-                await log.write(diagnostic);
++                await log.writeFile(diagnostic);
+                 // The run printed nothing, so this diagnostic is the whole of its captured output; stream it as such.
+                 options.onOutput?.(diagnostic, 'stderr');
+                 truncated = Buffer.byteLength(diagnostic) > options.outputBytes;
+@@ -576,7 +591,7 @@
+                     }
+                     else {
+                         const notice = `\ndsh: warning: ${found.join('\n')}\ndsh: it stays installed but profile startup denies it until you grant an exemption for those exact versions.\n`;
+-                        await log.write(notice);
++                        await log.writeFile(notice);
+                         options.onOutput?.(notice, 'stderr');
+                     }
+                 }
+@@ -601,7 +616,7 @@
+                         ? 'restored package.json, pnpm-lock.yaml, and node_modules'
+                         : "restored package.json and pnpm-lock.yaml, but node_modules could not be reinstalled; run 'dsh plugin install'";
+                     const diagnostic = `\ndsh: installation rejected: ${warnings.join('\n')}\ndsh: ${restoration}.\n`;
+-                    await log.write(diagnostic);
++                    await log.writeFile(diagnostic);
+                     options.onOutput?.(diagnostic, 'stderr');
+                     append(Buffer.from(diagnostic));
+                 }
+@@ -610,7 +625,7 @@
+                     if (unsupported.length > 0) {
+                         exitCode = 1;
+                         const diagnostic = `\ndsh: bundle activation rejected: ${unsupported.join('\n')}\ndsh: installed dependencies remain; bundle selection is unchanged. Use a supported Host or remove the unwanted dependencies with 'dsh plugin remove <package>'.\n`;
+-                        await log.write(diagnostic);
++                        await log.writeFile(diagnostic);
+                         options.onOutput?.(diagnostic, 'stderr');
+                         append(Buffer.from(diagnostic));
+                     }

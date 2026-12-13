@@ -1,0 +1,10 @@
+# exact rebase for the ios chain; derived from the semantic merge of the rc.1 common chain onto the rc.5 lock tree (rc5-*-resolved). source: the three-way merge of the rc.1 common chain onto the exact rc.5 lock tarball (rc5-*-resolved / rc5-threeway merged)
+--- a/node_modules/@earendil-works/pi-ai/dist/api/anthropic-messages.lazy.d.ts
++++ b/node_modules/@earendil-works/pi-ai/dist/api/anthropic-messages.lazy.d.ts
+@@ -2,4 +2,6 @@
+ import type { AnthropicMessagesSettings } from "./anthropic-messages.ts";
+ /** The Anthropic Messages API, loaded on its first request; `settings` apply to every request. */
+ export declare const anthropicMessagesApi: (settings?: AnthropicMessagesSettings) => ProviderStreams;
++export declare function usesAdaptiveThinking(model: { id: string; baseUrl: string; compat?: { forceAdaptiveThinking?: boolean } }): boolean;
++export declare function mapThinkingLevelToEffort(model: { thinkingLevelMap?: Partial<Record<string, string | null>> }, level: string): string;
+ //# sourceMappingURL=anthropic-messages.lazy.d.ts.map

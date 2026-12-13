@@ -1,0 +1,47 @@
+# exact rebase for the ios chain; derived from the semantic merge of the rc.1 common chain onto the rc.5 lock tree (rc5-*-resolved). source: the three-way merge of the rc.1 common chain onto the exact rc.5 lock tarball (rc5-*-resolved / rc5-threeway merged)
+--- a/node_modules/@earendil-works/pi-ai/dist/api/anthropic-messages.lazy.js
++++ b/node_modules/@earendil-works/pi-ai/dist/api/anthropic-messages.lazy.js
+@@ -1,4 +1,43 @@
+ import { lazyApi } from "./lazy.js";
++export function usesAdaptiveThinking(model) {
++    if (model.compat?.forceAdaptiveThinking !== undefined) {
++        return model.compat.forceAdaptiveThinking === true;
++    }
++    // Hand-declared routes lack the built-in catalog's compatibility metadata.
++    // Infer only the exact model on Anthropic's official endpoint, not gateways.
++    if (model.id !== "claude-opus-5-5")
++        return false;
++    try {
++        const url = new URL(model.baseUrl);
++        return url.protocol === "https:" && url.hostname === "api.anthropic.com" &&
++            url.port === "" && url.pathname === "/" && url.username === "" &&
++            url.password === "" && url.search === "" && url.hash === "";
++    }
++    catch {
++        return false;
++    }
++}
++/**
++ * Map ThinkingLevel to Anthropic effort levels for adaptive thinking.
++ * Note: effort "max" is available on all adaptive-thinking Claude models, while native
++ * "xhigh" is only available on Opus 4.7/4.8, Sonnet 5, and Fable 5.
++ */
++export function mapThinkingLevelToEffort(model, level) {
++    const mapped = level ? model.thinkingLevelMap?.[level] : undefined;
++    if (typeof mapped === "string")
++        return mapped;
++    switch (level) {
++        case "minimal":
++        case "low":
++            return "low";
++        case "medium":
++            return "medium";
++        case "high":
++            return "high";
++        default:
++            return "high";
++    }
++}
+ /** The Anthropic Messages API, loaded on its first request; `settings` apply to every request. */
+ export const anthropicMessagesApi = (settings) => {
+     if (settings === undefined)

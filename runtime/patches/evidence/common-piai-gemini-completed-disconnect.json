@@ -1,0 +1,8 @@
+{
+ "patch": "piai-gemini-completed-disconnect.diff",
+ "status": "absorbed-upstream",
+ "reason": "change is a no-op on the rc.5 base (target file equals base hash after the strict common chain)",
+ "files": [
+  "node_modules/@google/genai/dist/node/index.mjs"
+ ]
+}

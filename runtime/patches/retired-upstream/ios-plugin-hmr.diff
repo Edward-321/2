@@ -1,0 +1,111 @@
+--- node_modules/@deepseek-ai/dsh-app-boot/lib/index.js
++++ node_modules/@deepseek-ai/dsh-app-boot/lib/index.js
+@@ -1462,7 +1462,8 @@
+ 			if (error.code !== "ENOENT") throw error;
+ 			continue;
+ 		}
+-		if (excludedTrees.some((prefix) => realPath + sep === prefix || realPath.startsWith(prefix)) || !statSync(realPath).isDirectory()) continue;
++				const ownedIosGeneration = (process.platform === "ios" || process.env.DSH_GO_IOS) && realPath.startsWith(join(realModuleDirectory(profile.dir), ".plugin-manager", "ios", "generations") + sep);
++		if ((!ownedIosGeneration && excludedTrees.some((prefix) => realPath + sep === prefix || realPath.startsWith(prefix))) || !statSync(realPath).isDirectory()) continue;
+ 		roots.push({
+ 			name: relative(modules, linkPath).split(sep).join("/"),
+ 			realPath
+--- node_modules/@deepseek-ai/dsh-plugin-manager/lib/index.js
++++ node_modules/@deepseek-ai/dsh-plugin-manager/lib/index.js
+@@ -9,7 +9,7 @@
+ import { Remote, RemoteError, TypertRemoteService, remoteErrorOf } from "@deepseek-ai/dsh-typert-protocol";
+ import { DetailFailure, NPM_FILE_SOURCES, detailImage, detailImageResponse, languageChain, localFiles, npmFileSourceOrder, npmFiles, readPackageDocument } from "@deepseek-ai/dsh-plugin-detail";
+ import { MAX_TIMER_DELAY_MS } from "@deepseek-ai/dsh-timeout";
+-import { PROFILE_COMPATIBILITY_FILENAME, ResolutionRestartRequired, UnsupportedBundlePlatformError, assertBundlePlatform, bundlePatchPaths, composeEntries, evaluatePluginCompatibility, getDshRuntimeVersion, loadOptionalPatches, loadOverlayPatches, pluginCompatibilityWarning, readBundlePatches, readPluginMeta, readProfileCompatibility, readProfileManifest, readProfilePatches, readProfileVersionExemptions, resolveBundleDir, resolveProfileDir, setProfileVersionExemption, validatePluginVersionExemption } from "@deepseek-ai/dsh-app-boot";
++import { PROFILE_COMPATIBILITY_FILENAME, ResolutionRestartRequired, UnsupportedBundlePlatformError, assertBundlePlatform, bundlePatchPaths, composeEntries, evaluatePluginCompatibility, getDshRuntimeVersion, loadOptionalPatches, loadOverlayPatches, pluginCompatibilityWarning, readBundlePatches, readPluginMeta, readProfileCompatibility, readProfileManifest, readProfilePatches, reconcileProfilePatches, readProfileVersionExemptions, resolveBundleDir, resolveProfileDir, setProfileVersionExemption, validatePluginVersionExemption } from "@deepseek-ai/dsh-app-boot";
+ import { pluginEntryId, readPluginInventory } from "@deepseek-ai/dsh-host-plugin-inventory";
+ import { OFFICIAL_ON_DEMAND_CATALOG, OPTIONAL_BUNDLES, PROTECTED_PLUGINS } from "@deepseek-ai/dsh-official-bundles";
+ import { once } from "node:events";
+@@ -3363,6 +3363,7 @@
+ 					this.abort.signal.throwIfAborted();
+ 					const before = this.diskState();
+ 					let packageTransaction;
++					let previousPatches, previousActiveIds;
+ 					const result = {
+ 						...request,
+ 						changed: false,
+@@ -3373,6 +3374,11 @@
+ 					};
+ 					try {
+ 						if (reason === "install" || reason === "remove") packageTransaction = iosPluginPackages()?.begin(this.profile);
++						if (packageTransaction !== void 0 && this.ownerContext.get("hmr") !== void 0) {
++							previousPatches = readProfilePatches("dsh", this.profile);
++							previousActiveIds = [...this.ctx.loader.entries()].filter((entry) => entry.fiber?.state === 2).map((entry) => entry.options.id);
++						}
++
+ 						const outcome = await operation(result);
+ 						if (outcome !== void 0) result.application = outcome;
+ 						else if (result.application === "applied" && result.restartReason !== void 0) result.application = "restart-required";
+@@ -3381,6 +3387,33 @@
+ 						else {
+ 							result.application = "failed";
+ 							result.error = managementError(error);
++
++							if (previousPatches !== void 0) {
++								try {
++									const messageOf = (err) => err instanceof Error ? err.message : String(err);
++									if (reason === "remove") {
++										try { iosPluginPackages()?.recoverProfile(this.profile.dir); }
++										catch (diskError) { 
++											const messageOf = (err) => err instanceof Error ? err.message : String(err);
++											result.error = managementError(new Error(`${messageOf(error)}\nDisk plugin rollback failed: ${messageOf(diskError)}`)); 
++										}
++									}
++
++									result.warnings = await this.configure(() => reconcileProfilePatches(this.ownerContext.root, previousPatches, "dsh", previousActiveIds));
++								} catch (rollbackError) {
++									const messageOf = (err) => err instanceof Error ? err.message : String(err);
++									if (reason === "remove") {
++										try { iosPluginPackages()?.recoverProfile(this.profile.dir); }
++										catch (diskError) { 
++											const messageOf = (err) => err instanceof Error ? err.message : String(err);
++											result.error = managementError(new Error(`${messageOf(error)}\nDisk plugin rollback failed: ${messageOf(diskError)}`)); 
++										}
++									}
++
++									result.error = managementError(new Error(`${result.error?.diagnostic ?? messageOf(error)}\nLive plugin rollback failed: ${messageOf(rollbackError)}`));
++								}
++							}
++
+ 						}
+ 					}
+ 					
+@@ -3392,6 +3425,33 @@
+ 						} catch (error) {
+ 							result.application = "failed";
+ 							result.error = managementError(error);
++
++							if (previousPatches !== void 0) {
++								try {
++									const messageOf = (err) => err instanceof Error ? err.message : String(err);
++									if (reason === "remove") {
++										try { iosPluginPackages()?.recoverProfile(this.profile.dir); }
++										catch (diskError) { 
++											const messageOf = (err) => err instanceof Error ? err.message : String(err);
++											result.error = managementError(new Error(`${messageOf(error)}\nDisk plugin rollback failed: ${messageOf(diskError)}`)); 
++										}
++									}
++
++									result.warnings = await this.configure(() => reconcileProfilePatches(this.ownerContext.root, previousPatches, "dsh", previousActiveIds));
++								} catch (rollbackError) {
++									const messageOf = (err) => err instanceof Error ? err.message : String(err);
++									if (reason === "remove") {
++										try { iosPluginPackages()?.recoverProfile(this.profile.dir); }
++										catch (diskError) { 
++											const messageOf = (err) => err instanceof Error ? err.message : String(err);
++											result.error = managementError(new Error(`${messageOf(error)}\nDisk plugin rollback failed: ${messageOf(diskError)}`)); 
++										}
++									}
++
++									result.error = managementError(new Error(`${result.error?.diagnostic ?? messageOf(error)}\nLive plugin rollback failed: ${messageOf(rollbackError)}`));
++								}
++							}
++
+ 						}
+ 					}
+ 

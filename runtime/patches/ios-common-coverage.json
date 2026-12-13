@@ -1,0 +1,2316 @@
+{
+  "schema": 1,
+  "dshVersion": "0.2.2-rc.5",
+  "patches": {
+    "attachment-direct-boundary.diff": {
+      "status": "applied",
+      "baselineSha256": "e756b4b4b1d244fa25cbbbea06925508ca42fe9b8d606369ff134435bb1029ac",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "attachment-direct-boundary.diff"
+      ]
+    },
+    "attachment-link-fallback.diff": {
+      "status": "applied",
+      "baselineSha256": "5ef9824fd987fdf7f7661762831d0db2f87edb4b0852cd11a1513e31f8472c69",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "attachment-link-fallback.diff"
+      ]
+    },
+    "brotli-packed-dictionary.diff": {
+      "status": "applied",
+      "baselineSha256": "1a2388314326a369d57cecd7f684093505405d10d840b0dc51086394aee0e1c5",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "brotli-packed-dictionary.diff"
+      ]
+    },
+    "client-chunk-empty-path.diff": {
+      "status": "applied",
+      "baselineSha256": "5f8e43fe0607f58b41c3d726ae72d82b60edac2c7898ec42943728e019285369",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "client-chunk-empty-path.diff"
+      ]
+    },
+    "client-hmr-closed-response.diff": {
+      "status": "applied",
+      "baselineSha256": "e569727007840e0104bac05e08d6c38b118ce0a970ff46d9949218634156e081",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "client-hmr-closed-response.diff"
+      ]
+    },
+    "client-modules-combo-buffer.diff": {
+      "status": "applied",
+      "baselineSha256": "e283084a642376723ece9684d93581602778e279ed2a07108dda2eb060960e18",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "client-modules-combo-buffer.diff"
+      ]
+    },
+    "client-modules-combo-rebuild.diff": {
+      "status": "applied",
+      "baselineSha256": "1bb118d002e65e4f7b3a42a72888de565d11b740a232bb364d0ef37ee124ccf1",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "client-modules-combo-rebuild.diff"
+      ]
+    },
+    "client-modules-manifest-read.diff": {
+      "status": "applied",
+      "baselineSha256": "6f5930f958fba53b879efc0479075f84173ede089315a6ed93be467243564a96",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "client-modules-manifest-read.diff"
+      ]
+    },
+    "companion-agent-model-call.diff": {
+      "status": "applied",
+      "baselineSha256": "41fb54a1375078a7bbc27af4cd97d7b4faf6c64ec653395fc09237b3dd3ee35a",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "companion-agent-model-call.diff",
+        "ios-common-merge-09.diff"
+      ]
+    },
+    "companion-auxiliary-single-request.diff": {
+      "status": "applied",
+      "baselineSha256": "35342935a9c7674e3b4ad5aa5066d2f74e57c9b1b6a9de52ed8aa7e271bb8975",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "companion-auxiliary-single-request.diff",
+        "ios-common-merge-07.diff",
+        "ios-common-merge-09.diff"
+      ]
+    },
+    "companion-chat-usage-receipts.diff": {
+      "status": "applied",
+      "baselineSha256": "2a4c4c7f4b375c98f42bb354e649096762d60398857aa2b80d82e5edc8731040",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "companion-agent-model-call.diff",
+        "companion-auxiliary-single-request.diff",
+        "companion-compare-output-window.diff",
+        "companion-lookup-answer-window.diff",
+        "companion-screen-image.diff",
+        "companion-screen-piai-image.diff",
+        "deepseek-attachment-error.diff",
+        "deepseek-refusal.diff",
+        "deepseek-unnamed-stream-error.diff",
+        "empty-tool-name-replay.diff",
+        "ios-common-merge-07.diff",
+        "ios-common-merge-09.diff",
+        "provider-discovery-headers.diff",
+        "zzzzzzzzzzzzzzzzzzzzzz-context-summary-unicode.diff"
+      ]
+    },
+    "companion-compare-output-window.diff": {
+      "status": "applied",
+      "baselineSha256": "cace7dae93cd8b577dc8c1439f62cfaa14a6ac2fc9e72cc536a523997a2826e1",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "companion-compare-output-window.diff",
+        "ios-common-merge-09.diff"
+      ]
+    },
+    "companion-find-drafts-files.diff": {
+      "status": "applied",
+      "baselineSha256": "284f2b080c3469034cf2c9f8ac8c04bc48bc40068b21d2d2aa6fd18718af3b45",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "companion-find-drafts-files.diff"
+      ]
+    },
+    "companion-initial-provider-rejection.diff": {
+      "status": "applied",
+      "baselineSha256": "7414c4c7d6b8c2454938d4a419918669c20fbaa1190d5ca10934c94aa1f9458a",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "deepseek-attachment-error.diff",
+        "deepseek-refusal.diff",
+        "deepseek-unnamed-stream-error.diff",
+        "empty-tool-name-replay.diff",
+        "ios-common-merge-07.diff"
+      ]
+    },
+    "companion-lookup-answer-window.diff": {
+      "status": "applied",
+      "baselineSha256": "42ebb471725165bc78bf5266cdac06696c2d39440a45dcbccde4521a826188d7",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "companion-lookup-answer-window.diff",
+        "ios-common-merge-07.diff",
+        "ios-common-merge-09.diff"
+      ]
+    },
+    "companion-notes-files.diff": {
+      "status": "applied",
+      "baselineSha256": "95eb6ee9adfb3be3b1613aca7af44fefea3c68d74c4233bffd5d94e8f3403a01",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "companion-notes-files.diff"
+      ]
+    },
+    "companion-phone-memory-request.diff": {
+      "status": "applied",
+      "baselineSha256": "51fbd2be81fc40afdacba5e6d9b067f190f2707039450d545e0d7176f7adeb81",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "companion-agent-model-call.diff",
+        "companion-auxiliary-single-request.diff",
+        "companion-compare-output-window.diff",
+        "companion-lookup-answer-window.diff",
+        "companion-screen-image.diff",
+        "companion-screen-piai-image.diff",
+        "ios-common-merge-09.diff",
+        "provider-discovery-headers.diff",
+        "zzzzzzzzzzzzzzzzzzzzzz-context-summary-unicode.diff"
+      ]
+    },
+    "companion-public-lookup-observer.diff": {
+      "status": "applied",
+      "baselineSha256": "9f674cbe28c47b1c9ffa541dea76df11bb5b7f0439eecd89e626fd5668a78eab",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "ios-common-merge-25.diff"
+      ]
+    },
+    "companion-read-file-capacity.diff": {
+      "status": "applied",
+      "baselineSha256": "59720ca65c1b510518b8b6c6b2439153404b9304e29335f6eb788cd01e37e192",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "companion-read-file-capacity.diff"
+      ]
+    },
+    "companion-receipt-file-bytes.diff": {
+      "status": "applied",
+      "baselineSha256": "11ccd528bf8c935d2a3c2274819916e26922a5f72f55e36e5b3aa8f18d9cfe13",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "companion-receipt-file-bytes.diff"
+      ]
+    },
+    "companion-screen-detail.diff": {
+      "status": "applied",
+      "baselineSha256": "22c7bb4e561a0b6d2ae6638b0717be176e80efc42edd81bca8dab06a5a09ec4a",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "ios-common-merge-00.diff",
+        "ios-common-merge-02.diff",
+        "ios-common-merge-03.diff",
+        "ios-common-merge-05.diff",
+        "phone-model-minimum-reasoning.diff"
+      ]
+    },
+    "companion-screen-empty-piai.diff": {
+      "status": "applied",
+      "baselineSha256": "5cdd286967d9755967f361c3ca0df301068ebad90dc3d729894e156bbb481f2a",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "companion-screen-empty-piai.diff",
+        "ios-common-merge-08.diff",
+        "ios-common-merge-26.diff"
+      ]
+    },
+    "companion-screen-image.diff": {
+      "status": "applied",
+      "baselineSha256": "fbcf41aadd63f3304b554ba7cdcb7ef6fb3bc17476bf61bdbee1477904b47628",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "companion-screen-image.diff",
+        "ios-common-merge-07.diff",
+        "ios-common-merge-09.diff"
+      ]
+    },
+    "companion-screen-line-checkpoint.diff": {
+      "status": "applied",
+      "baselineSha256": "3d238406cb7a06a96534125f9cc24d8749d917001a71d73cc76cbc6f04ac5fbc",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "ios-common-merge-00.diff"
+      ]
+    },
+    "companion-screen-line-receipts.diff": {
+      "status": "applied",
+      "baselineSha256": "9b6b015c9a8237f3025c0b47c835f4b6b859e5f8ba0c52fcee1916043cb3786d",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "ios-common-merge-00.diff"
+      ]
+    },
+    "companion-screen-lines-rpc.diff": {
+      "status": "applied",
+      "baselineSha256": "88e0d225d6f90fea668fa1d5d6e4ec384d2248b053bacd7a2ee7b59009fb909c",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "fork-default-effort.diff",
+        "ios-common-merge-01.diff",
+        "ios-common-merge-02.diff",
+        "ios-common-merge-03.diff",
+        "ios-common-merge-04.diff",
+        "ios-common-merge-05.diff",
+        "phone-model-minimum-reasoning.diff",
+        "session-format-error.diff",
+        "session-queue-steer-deletion.diff",
+        "zz-direct-runtime.diff",
+        "zzz-title-cache-refresh.diff",
+        "zzzzzzzz-model-defaults.diff",
+        "zzzzzzzzz-prompt-admission.diff",
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-session-cold-hint-stat.diff",
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-session-preset-resume-errors.diff"
+      ]
+    },
+    "companion-screen-lines.diff": {
+      "status": "applied",
+      "baselineSha256": "12d553eaece0a75c8baf031f7e9056b3876951df9989ba616562ccdbc701737f",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "ios-common-merge-00.diff"
+      ]
+    },
+    "companion-screen-piai-image.diff": {
+      "status": "applied",
+      "baselineSha256": "d2b129d46568a6b5066a23a7105eea890b66aa50fb4ed15a663547e186ad8d94",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "companion-screen-piai-image.diff",
+        "ios-common-merge-08.diff",
+        "ios-common-merge-09.diff"
+      ]
+    },
+    "companion-task-approval-cause.diff": {
+      "status": "applied",
+      "baselineSha256": "fe4a7f5ba26b9aa0b3b335b6fe6c20cafe7b773b9dede7e69cd87a0305f93dcb",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "companion-task-approval-cause.diff"
+      ]
+    },
+    "companion-task-approval-turn.diff": {
+      "status": "applied",
+      "baselineSha256": "c523cf57b0081f1c325f22216b579c2413540c8b7fa693ef96696ba3440f939e",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "companion-task-approval-turn.diff",
+        "ios-common-merge-00.diff"
+      ]
+    },
+    "companion-task-storage.diff": {
+      "status": "applied",
+      "baselineSha256": "8bfad9940d163ac6f1867d0c93a1096fe0e9da4bc8721c41e933965da978355f",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "companion-task-storage.diff"
+      ]
+    },
+    "config-editor-empty-layer-copy.diff": {
+      "status": "applied",
+      "baselineSha256": "ecc327e05a4ac5a4d9b22f77f7228dae46b395e473130cfd852895147ba17dd6",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "config-editor-empty-layer-copy.diff"
+      ]
+    },
+    "config-editor-lock-order.diff": {
+      "status": "applied",
+      "baselineSha256": "eefc909733439debe05e9e054e43fad29e133e20bc2fe03bf1bdbad0b887fd8e",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "config-editor-lock-order.diff"
+      ]
+    },
+    "cordis-effect-dispose-completion.diff": {
+      "status": "applied",
+      "baselineSha256": "859700de46c46f705f97cb99d6baeddbb583d5ad6f29cefb96cad7cca7174634",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "cordis-effect-dispose-completion.diff"
+      ]
+    },
+    "cordis-effect-setup-retention.diff": {
+      "status": "applied",
+      "baselineSha256": "844964458129a489a79037a191967bfadbaf0f71bd7436521c50bf72eac356e5",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "cordis-effect-setup-retention.diff"
+      ]
+    },
+    "cordis-inspect-catalog-on-query.diff": {
+      "status": "applied",
+      "baselineSha256": "1d4d7e3687aa38d0ae3108f2a9b394d5d76b333972351a7f881f88fc4d405edb",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "cordis-inspect-catalog-on-query.diff"
+      ]
+    },
+    "cordis-reflect-empty-notify.diff": {
+      "status": "applied",
+      "baselineSha256": "50d870d4b5b68a8da84e78d2aa470249173854cd52d77fb433ab1aa792dbba55",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "cordis-reflect-empty-notify.diff"
+      ]
+    },
+    "credentials-decimal-refs.diff": {
+      "status": "applied",
+      "baselineSha256": "12251418ccbad049c5edeed487d0deadef084e50f369a6c885929f64880c2115",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "credentials-decimal-refs.diff",
+        "ios-common-merge-06.diff"
+      ]
+    },
+    "deepseek-attachment-error.diff": {
+      "status": "applied",
+      "baselineSha256": "179d9192f9e6f23e8e020d2360c4498a7f5d550c8aff888ce77ca05bcf59f294",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "deepseek-attachment-error.diff",
+        "ios-common-merge-07.diff"
+      ]
+    },
+    "deepseek-refusal.diff": {
+      "status": "applied",
+      "baselineSha256": "e1db64554eb87c16c5b656a2016d2618dfa4855c3802e8caaefde531130c8c54",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "deepseek-refusal.diff",
+        "ios-common-merge-07.diff"
+      ]
+    },
+    "deepseek-unnamed-stream-error.diff": {
+      "status": "applied",
+      "baselineSha256": "bcffbe4740163d1ced6b6a6080be7c66de75bdb1c0e6c5e635e9de6b7b9caf5f",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "deepseek-unnamed-stream-error.diff",
+        "ios-common-merge-07.diff"
+      ]
+    },
+    "empty-tool-name-replay.diff": {
+      "status": "applied",
+      "baselineSha256": "bf76489f2359625da3b2e1eb93d3343bc6af33b77990652992d569050a6a19bc",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "empty-tool-name-replay.diff",
+        "ios-common-merge-07.diff",
+        "ios-common-merge-08.diff"
+      ]
+    },
+    "file-reference-basename-match.diff": {
+      "status": "applied",
+      "baselineSha256": "b8d8f5af249295ea1dba739d5353f059f3b364040a0f9159955d8168e3d3604f",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "file-reference-basename-match.diff"
+      ]
+    },
+    "file-reference-hidden-paths.diff": {
+      "status": "applied",
+      "baselineSha256": "ae90648ab0572b8914a8ac097f0b4310766562abd689661f6e67e6046f446ad5",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "file-reference-hidden-paths.diff"
+      ]
+    },
+    "file-reference-ranked-page.diff": {
+      "status": "applied",
+      "baselineSha256": "8151f8f78c4025362a0c42671b2207e8eaf0b8573ff57b7574260cc97f706a88",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "file-reference-ranked-page.diff"
+      ]
+    },
+    "file-reference-score-upper-bound.diff": {
+      "status": "applied",
+      "baselineSha256": "7efa82d59edf63fe78b95b545b71b390a47701a934d0401e34de0aca14a17206",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "file-reference-score-upper-bound.diff"
+      ]
+    },
+    "fork-default-effort.diff": {
+      "status": "applied",
+      "baselineSha256": "ea1f5e4dceaa29b58547523ab187392d81a0d26cb5f8b7c7a0a3d8032290a760",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "fork-default-effort.diff",
+        "ios-common-merge-01.diff"
+      ]
+    },
+    "fs-create-exclusive.diff": {
+      "status": "applied",
+      "baselineSha256": "fc4f027f175281554c74bfca4ed0b58438e32ea2cb8d10ad959aeb596a7741df",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "fs-create-exclusive.diff"
+      ]
+    },
+    "fs-create-link-denial.diff": {
+      "status": "applied",
+      "baselineSha256": "1a2604fa65c463c82683248bc2fd1481ae75c14aa4f72cc2de0961c53982e137",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "fs-create-link-denial.diff"
+      ]
+    },
+    "fs-publication-short-names.diff": {
+      "status": "applied",
+      "baselineSha256": "ba629801e3e01c331768f540a6301cdf6a8aa1c432ccd2d846cf57515a4cdfa2",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "fs-publication-short-names.diff"
+      ]
+    },
+    "glob-card-source-retention.diff": {
+      "status": "applied",
+      "baselineSha256": "c143c51a1e225fb71d49b677ff9c8440f70bddea323aae0a5ccbf3d261e8d30e",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "glob-card-source-retention.diff"
+      ]
+    },
+    "input-recovery.diff": {
+      "status": "applied",
+      "baselineSha256": "8aefc2e8857763406befa0fa15e201c480a625eab6c41629e3d3ac65fc5061ed",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "ios-common-merge-00.diff"
+      ]
+    },
+    "input-trigger-source-recovery.diff": {
+      "status": "absorbed-upstream",
+      "baselineSha256": "de026b9f70bd008d237ef621a460a7f30184af659a6ab8f1edcfb44401af4e06",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [],
+      "evidence": {
+        "path": "runtime/patches/evidence/common-input-trigger-source-recovery.json",
+        "sha256": "3951e8c66a8230d0f4caa0b27b30b8ad6ec052a6d597fb39f5189cb0dd924e47"
+      }
+    },
+    "install-log-redaction.diff": {
+      "status": "applied",
+      "baselineSha256": "344fc719ad7aef04acead0057ffa6e4f913114b42c52a8ac1dfc84863e9548bb",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "ios-common-merge-15.diff",
+        "plugin-manager-active-run-guard.diff",
+        "plugin-manager-execa-lazy.diff",
+        "z-plugin-install-log-utf8.diff",
+        "zzzzzzz-bundle-membership.diff",
+        "zzzzzzz-plugin-list-index.diff",
+        "zzzzzzzzz-plugin-manager-metadata-inventory.diff",
+        "zzzzzzzzzzz-plugin-update-precondition.diff",
+        "zzzzzzzzzzzzzz-plugin-manager-lock-lifetime.diff"
+      ]
+    },
+    "job-release-producer-cancel.diff": {
+      "status": "applied",
+      "baselineSha256": "3ff1baea629c6d9cc19aa64465a42fe8daf7731363072678ba4695afd65951f3",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "job-release-producer-cancel.diff"
+      ]
+    },
+    "jsonl-decoder-stream-buffer.diff": {
+      "status": "applied",
+      "baselineSha256": "93b5430b321a117e68271a1e2a5a2b2a800d7030b306fa4d2697caeebfb17d73",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "jsonl-decoder-stream-buffer.diff"
+      ]
+    },
+    "jsonl-frozen-live-event.diff": {
+      "status": "applied",
+      "baselineSha256": "16c9ffcc18d35c1c33efd812c42937e4c93becee2adabbc469ed7e64c03617a2",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "jsonl-frozen-live-event.diff"
+      ]
+    },
+    "jsonl-header-first-read.diff": {
+      "status": "applied",
+      "baselineSha256": "0a664539adfc73984358fc0bb1673f0c4bd2b29a32ad9e75a2edf934d24bd723",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "jsonl-header-first-read.diff"
+      ]
+    },
+    "jsonl-identical-cold-read.diff": {
+      "status": "applied",
+      "baselineSha256": "e793bede056eca2f29099b3b3a8409149635626c2c15529475eda3eb7b532ee2",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "jsonl-identical-cold-read.diff"
+      ]
+    },
+    "jsonl-materialize-rename.diff": {
+      "status": "applied",
+      "baselineSha256": "e19450894ed5f698294a5e6f9895555c26f1e6f93cb1aa1700543181e7044280",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "jsonl-materialize-rename.diff"
+      ]
+    },
+    "jsonl-migration-link-fallback.diff": {
+      "status": "applied",
+      "baselineSha256": "4e7176f9562fba8c101855887bda7ad4bb9891577f135df09b3751dca8ffa664",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "jsonl-migration-link-fallback.diff"
+      ]
+    },
+    "messages-usage-evidence.diff": {
+      "status": "applied",
+      "baselineSha256": "893a1284caec2800f83bf4c71f0c9a313c5e56f6dcfe324c61b5539bab469180",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "deepseek-attachment-error.diff",
+        "deepseek-refusal.diff",
+        "deepseek-unnamed-stream-error.diff",
+        "empty-tool-name-replay.diff",
+        "ios-common-merge-07.diff"
+      ]
+    },
+    "office-converter-lazy.diff": {
+      "status": "retired-upstream",
+      "baselineSha256": "6c72bebc7e9150bbe2ca9aa3af24c0605fa9270926203c89fb9f76873d2fc33e",
+      "reason": "target file removed upstream in rc.5; patch has nothing to apply to",
+      "mappedPatches": [],
+      "evidence": {
+        "path": "runtime/patches/evidence/office-converter-lazy.json",
+        "sha256": "2da1b6b7943328e45740d4408dd6242b23b85d7bc54acf4dff2866b4b93413ef"
+      }
+    },
+    "office-data-buffer-scope.diff": {
+      "status": "applied",
+      "baselineSha256": "7d0114302911859d54d30d5ba694b771da53a47d472163984786153d4aa49526",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "office-data-buffer-scope.diff"
+      ]
+    },
+    "office-parent-font-import.diff": {
+      "status": "applied",
+      "baselineSha256": "30889dc8e43028328d8b0f4ff5017c8218e3da3c4c77e183fe91c2f5f9cb41d8",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "office-parent-font-import.diff"
+      ]
+    },
+    "ohos-api-gateway-idle.diff": {
+      "status": "applied",
+      "baselineSha256": "2ed9e3360ee22f22f367be59f5b262b6fe078680f881ac9a03815ba8135ffe55",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "ohos-api-gateway-idle.diff"
+      ]
+    },
+    "ohos-client-hmr-idle.diff": {
+      "status": "applied",
+      "baselineSha256": "eb3763ec5502a3fa1c18f2f485980a98fc1747dabcfa284c20d4184ab78f35e8",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "ohos-client-hmr-idle.diff"
+      ]
+    },
+    "ohos-piai-empty-models.diff": {
+      "status": "applied",
+      "baselineSha256": "dbeff7b94ef23c481f38654623d76d79c2fd8d9fefac7332ffb0cfe06b70b1e7",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "ios-common-merge-08.diff",
+        "piai-anthropic-initial-rejection.diff",
+        "piai-discovery-response-cancel.diff",
+        "piai-tool-call-id.diff",
+        "zzzzzzz-piai-developer-tools.diff",
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-piai-credential-wait-cancel.diff"
+      ]
+    },
+    "ohos-skill-root-events.diff": {
+      "status": "applied",
+      "baselineSha256": "208f51a4353dafd42c7e78af4ac70e123ed885ffc0dbd083d89cabb509a5b292",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "ohos-skill-root-events.diff"
+      ]
+    },
+    "ohos-web-converter-lazy.diff": {
+      "status": "applied",
+      "baselineSha256": "fec1111fac705793ee22e983622dda7bd5dfd4f433c4be23673bc5b1868525ac",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "ohos-web-converter-lazy.diff"
+      ]
+    },
+    "otel-log-transformer-imports.diff": {
+      "status": "applied",
+      "baselineSha256": "9f7eaef3990a5b2ece7f1f42f2f4115a1baa9be55eb0c41ff7c435e1d4969460",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "otel-log-transformer-imports.diff"
+      ]
+    },
+    "otel-product-transport-lazy.diff": {
+      "status": "applied",
+      "baselineSha256": "da62d6a53fd6c0ddae882ce5400aa789e76a5a6c237eb10d7911833c536cd666",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "otel-product-transport-lazy.diff"
+      ]
+    },
+    "otel-stable-attributes-imports.diff": {
+      "status": "applied",
+      "baselineSha256": "d6280a9b625abcec1adb0e20ebac40c767012714cbb5faa2e6b3e033fbb3502e",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "otel-stable-attributes-imports.diff"
+      ]
+    },
+    "phone-model-minimum-reasoning.diff": {
+      "status": "applied",
+      "baselineSha256": "e3436826daedc48bf09d001a55652a91dcd1d5047cdf534ab6e11869d2dc2bcc",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "phone-model-minimum-reasoning.diff",
+        "ios-common-merge-01.diff",
+        "ios-common-merge-02.diff",
+        "ios-common-merge-03.diff",
+        "ios-common-merge-05.diff",
+        "ios-common-merge-08.diff",
+        "ios-common-merge-26.diff",
+        "ios-common-merge-27.diff",
+        "ios-common-merge-28.diff"
+      ]
+    },
+    "phone-task-call-run-id.diff": {
+      "status": "applied",
+      "baselineSha256": "a42925586567d9c8b23300eca4fbb00406ed1857aef8ef148a43fd4f52140ade",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "phone-task-call-run-id.diff",
+        "ios-common-merge-24.diff"
+      ]
+    },
+    "phone-task-dispatch-seq.diff": {
+      "status": "applied",
+      "baselineSha256": "2fe4ce10c60869d2ca4f28ceb9ab0ab53df7cad12af92585ae10d9dd38a8e352",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "phone-task-dispatch-seq.diff",
+        "ios-common-merge-24.diff"
+      ]
+    },
+    "piai-anthropic-delta-input.diff": {
+      "status": "applied",
+      "baselineSha256": "c373edb46d71d2b69a2524a9b07f0acf1d15239b1dc09032c0469c5e72dabded",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "ios-common-merge-08.diff",
+        "piai-anthropic-initial-rejection.diff",
+        "piai-discovery-response-cancel.diff",
+        "piai-tool-call-id.diff",
+        "zzzzzzz-piai-developer-tools.diff",
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-piai-credential-wait-cancel.diff"
+      ]
+    },
+    "piai-anthropic-initial-rejection.diff": {
+      "status": "applied",
+      "baselineSha256": "66968c5e1e05ac555f55dfbc161f5e74f5c7bf2eaf7663ce55deb4513067d071",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "piai-anthropic-initial-rejection.diff",
+        "ios-common-merge-08.diff",
+        "ios-common-merge-26.diff"
+      ]
+    },
+    "piai-anthropic-optional-opening-usage.diff": {
+      "status": "applied",
+      "baselineSha256": "40771560fbb39deac5b22ea0f4aabc3744adba47a5178b179afb983b6e11ff4c",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "piai-anthropic-optional-opening-usage.diff",
+        "ios-common-merge-26.diff"
+      ]
+    },
+    "piai-anthropic-opus55-thinking.diff": {
+      "status": "applied",
+      "baselineSha256": "d811ea6e1b79074fb3e67a3072bb8f42c6ed614a0b0116eb55e142de9ddf0a43",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "piai-anthropic-opus55-thinking.diff",
+        "ios-common-merge-26.diff"
+      ]
+    },
+    "piai-anthropic-split-crlf.diff": {
+      "status": "applied",
+      "baselineSha256": "665a53f4536a9518a412db7066d9e9fd6435517bacebd8cb43d446310cf37000",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "companion-screen-empty-piai.diff",
+        "ios-common-merge-26.diff",
+        "piai-anthropic-optional-opening-usage.diff",
+        "piai-anthropic-opus55-thinking.diff"
+      ]
+    },
+    "piai-bedrock-usage-evidence.diff": {
+      "status": "applied",
+      "baselineSha256": "b7c5070c3acd22daa52617454d13227c5dba8e3ac2f824049a9027a0190702d6",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "ios-common-merge-08.diff",
+        "piai-anthropic-initial-rejection.diff",
+        "piai-discovery-response-cancel.diff",
+        "piai-tool-call-id.diff",
+        "zzzzzzz-piai-developer-tools.diff",
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-piai-credential-wait-cancel.diff"
+      ]
+    },
+    "piai-dashscope-system-role.diff": {
+      "status": "applied",
+      "baselineSha256": "190cb3bc26ae8b87fb0de8b8b19d0d2f43b39b7f65b4b3cc00e3b2c3e28a849b",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "ios-common-merge-29.diff"
+      ]
+    },
+    "piai-discovery-response-cancel.diff": {
+      "status": "applied",
+      "baselineSha256": "a2b7ca00cf432c7cc9c4f492d7d74cf37014d0c7a3a59153ad55d1a72c011413",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "piai-discovery-response-cancel.diff",
+        "ios-common-merge-08.diff"
+      ]
+    },
+    "piai-gemini-completed-disconnect.diff": {
+      "status": "absorbed-upstream",
+      "baselineSha256": "dc6b28574da6196ccb393bee4371d2a6c59ee4729877d13df210ce488ac9b759",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [],
+      "evidence": {
+        "path": "runtime/patches/evidence/common-piai-gemini-completed-disconnect.json",
+        "sha256": "aec56917a235e1b8bfb4636f33a3ee5a29f3bdd82977d3df7b171b84a5e4d6b5"
+      }
+    },
+    "piai-gemini-usage-snapshots.diff": {
+      "status": "applied",
+      "baselineSha256": "d4b47f767f5bc748ca785bccca2f31607952264c63caf3a1c23a3efeb354e40a",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "ios-common-merge-08.diff",
+        "piai-anthropic-initial-rejection.diff",
+        "piai-discovery-response-cancel.diff",
+        "piai-tool-call-id.diff",
+        "zzzzzzz-piai-developer-tools.diff",
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-piai-credential-wait-cancel.diff"
+      ]
+    },
+    "piai-google-openai-store.diff": {
+      "status": "applied",
+      "baselineSha256": "ef021c0dc6767c9f9426ae1a3af1180a6673dd021e2ce4df15c22c1d4f12ea77",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "ios-common-merge-29.diff"
+      ]
+    },
+    "piai-google-tool-signature.diff": {
+      "status": "applied",
+      "baselineSha256": "667e59bc838c54031cbaba063ab495298268f3d118e213da30684e7e33d235ef",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "ios-common-merge-29.diff"
+      ]
+    },
+    "piai-interrupted-responses-usage.diff": {
+      "status": "applied",
+      "baselineSha256": "9e0a284d954a628c4178f87d6ae2969f6cdbb7cfca35db3712edfe6e6604af68",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "ios-common-merge-08.diff",
+        "ios-common-merge-30.diff",
+        "piai-anthropic-initial-rejection.diff",
+        "piai-discovery-response-cancel.diff",
+        "piai-partial-openai-usage.diff",
+        "piai-responses-completed-disconnect.diff",
+        "piai-responses-completed-text-parts.diff",
+        "piai-responses-final-text.diff",
+        "piai-tool-call-id.diff",
+        "zzzzzzz-piai-developer-tools.diff",
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-piai-credential-wait-cancel.diff"
+      ]
+    },
+    "piai-mistral-openai-store.diff": {
+      "status": "applied",
+      "baselineSha256": "150fa279ae9539c77a4b0644ea18851817bfbe968d167b37aa871979673e1e6f",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "ios-common-merge-29.diff"
+      ]
+    },
+    "piai-openai-chat-cache-evidence.diff": {
+      "status": "applied",
+      "baselineSha256": "68642e50093b8aaf0d38f1b5f541c067abec03dec2f23d59b82038dc71284780",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "ios-common-merge-08.diff",
+        "piai-anthropic-initial-rejection.diff",
+        "piai-discovery-response-cancel.diff",
+        "piai-tool-call-id.diff",
+        "zzzzzzz-piai-developer-tools.diff",
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-piai-credential-wait-cancel.diff"
+      ]
+    },
+    "piai-openai-reported-usage.diff": {
+      "status": "applied",
+      "baselineSha256": "9dbc65613dc4726e32b0f68f8a84684157a5452ef6babd2ed1798265fb2704ac",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "ios-common-merge-08.diff",
+        "ios-common-merge-29.diff",
+        "piai-anthropic-initial-rejection.diff",
+        "piai-discovery-response-cancel.diff",
+        "piai-tool-call-id.diff",
+        "zzzzzzz-piai-developer-tools.diff",
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-piai-credential-wait-cancel.diff"
+      ]
+    },
+    "piai-overflow-output-limit.diff": {
+      "status": "applied",
+      "baselineSha256": "0019ab069a2e15461647399d3c44133d39f92b95637eade5869ff950b6de51a8",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "piai-overflow-output-limit.diff"
+      ]
+    },
+    "piai-partial-openai-usage.diff": {
+      "status": "applied",
+      "baselineSha256": "dc892c391b44056f81e8d4be0e840e47e761f87240b2c8732e7da8a90ea14f62",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "piai-partial-openai-usage.diff",
+        "ios-common-merge-29.diff",
+        "ios-common-merge-30.diff"
+      ]
+    },
+    "piai-responses-completed-disconnect.diff": {
+      "status": "applied",
+      "baselineSha256": "d1344b562d44178d1930b82a2f070d5c54b4a9a49d6b88bccea325723c31e5fb",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "piai-responses-completed-disconnect.diff",
+        "ios-common-merge-30.diff"
+      ]
+    },
+    "piai-responses-completed-text-parts.diff": {
+      "status": "applied",
+      "baselineSha256": "2872938a07a1fbd594fa1d220c1949639f85d7e4184980d98b808359e2853b5d",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "piai-responses-completed-text-parts.diff",
+        "ios-common-merge-30.diff"
+      ]
+    },
+    "piai-responses-final-text.diff": {
+      "status": "applied",
+      "baselineSha256": "403dfc867e42fc99a0d86271a38a29754a578d30fa8faf8d4561fe88793540fb",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "piai-responses-final-text.diff",
+        "ios-common-merge-30.diff"
+      ]
+    },
+    "piai-tool-call-id.diff": {
+      "status": "applied",
+      "baselineSha256": "cef72aa8599e3f5c03e6cbd16d11ce2f745426dee03566377d8685425049f576",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "piai-tool-call-id.diff",
+        "ios-common-merge-08.diff"
+      ]
+    },
+    "piai-usage-evidence.diff": {
+      "status": "applied",
+      "baselineSha256": "9186d5ec80fc13816c2975a39326a9a2672a5d9805efaca740c9abcb0ce73f15",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "ios-common-merge-08.diff",
+        "piai-anthropic-initial-rejection.diff",
+        "piai-discovery-response-cancel.diff",
+        "piai-tool-call-id.diff",
+        "zzzzzzz-piai-developer-tools.diff",
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-piai-credential-wait-cancel.diff"
+      ]
+    },
+    "plugin-compatibility-exact-version.diff": {
+      "status": "applied",
+      "baselineSha256": "67e3fd3af75e9ae0ccbef19ef55b3a76a64a2b4f4013a9fe62f927eac82e4a84",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "plugin-compatibility-exact-version.diff"
+      ]
+    },
+    "plugin-manager-active-run-guard.diff": {
+      "status": "applied",
+      "baselineSha256": "6c3c93b56e8d8d9ab098aad33f7896265a0bf67dccc77eebf0e937a9c3ada2a0",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "plugin-manager-active-run-guard.diff",
+        "ios-common-merge-15.diff"
+      ]
+    },
+    "plugin-manager-cancel-tree-confirmation.diff": {
+      "status": "applied",
+      "baselineSha256": "60ad5faf6715f8f33cf73f8aceda14bd797bbf5df12f0c5a59d1df1ed714e6a8",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "ios-common-merge-15.diff",
+        "plugin-manager-active-run-guard.diff",
+        "plugin-manager-execa-lazy.diff",
+        "z-plugin-install-log-utf8.diff",
+        "zzzzzzz-bundle-membership.diff",
+        "zzzzzzz-plugin-list-index.diff",
+        "zzzzzzzzz-plugin-manager-metadata-inventory.diff",
+        "zzzzzzzzzzz-plugin-update-precondition.diff",
+        "zzzzzzzzzzzzzz-plugin-manager-lock-lifetime.diff"
+      ]
+    },
+    "plugin-manager-execa-lazy.diff": {
+      "status": "applied",
+      "baselineSha256": "55b7bddc1c66445b71cecf7f7f663ff5a44234916d65d91b23d5badbe3561b24",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "plugin-manager-execa-lazy.diff",
+        "ios-common-merge-15.diff"
+      ]
+    },
+    "preset-legacy-delegation.diff": {
+      "status": "applied",
+      "baselineSha256": "4af1b8e80785268d774ac208fe4ff1151a4b5a356a06eabc6799b96821443797",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "preset-legacy-delegation.diff"
+      ]
+    },
+    "profile-root-installation-precedence.diff": {
+      "status": "applied",
+      "baselineSha256": "75a92d65c090390072d92d5bdb8563df6803f3b57139d3410dde8f41ce4e7535",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "profile-root-installation-precedence.diff"
+      ]
+    },
+    "profile-runtime-version-preflight.diff": {
+      "status": "applied",
+      "baselineSha256": "0a8b1c705b9b573a7cff1a85e1fffe774364e560a9f274d4e39b134888a193a1",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "profile-runtime-version-preflight.diff"
+      ]
+    },
+    "profile-runtime-version-validation.diff": {
+      "status": "applied",
+      "baselineSha256": "b73b41ebdc78afb4fd09eac7c73889293716b34d665d638a9836820c9f360438",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "profile-runtime-version-validation.diff"
+      ]
+    },
+    "profile-sibling-package-lookup.diff": {
+      "status": "applied",
+      "baselineSha256": "9b60521006adf405a570f09712e7359a9a941a5c655cb4306cd51432cecc4f07",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "profile-sibling-package-lookup.diff"
+      ]
+    },
+    "profile-telemetry-compose-on-opt-out.diff": {
+      "status": "applied",
+      "baselineSha256": "9f71b8a67c4054ed049eec05fdd6e9ff0c91bb2d6b7e92a037bbf13f3766c213",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "profile-telemetry-compose-on-opt-out.diff"
+      ]
+    },
+    "projection-current-state.diff": {
+      "status": "applied",
+      "baselineSha256": "577abb0d1f3c6ee7db15a37cea3b2d1ce00fcb5e9db0d589aab3b5c25e9c7afe",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "projection-current-state.diff"
+      ]
+    },
+    "provider-discovery-headers.diff": {
+      "status": "applied",
+      "baselineSha256": "04d580b4c21dfcfe44f184f62baf909208700af473cfe99f2978deee73f56a7a",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "provider-discovery-headers.diff",
+        "ios-common-merge-08.diff",
+        "ios-common-merge-09.diff",
+        "ios-common-merge-10.diff",
+        "ios-common-merge-11.diff"
+      ]
+    },
+    "read-window-source-retention.diff": {
+      "status": "applied",
+      "baselineSha256": "6e16b25c32af5454fefdb4ed5997c489b69c3f24561c0618986d2c8c52e650fd",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "read-window-source-retention.diff"
+      ]
+    },
+    "route-guard.diff": {
+      "status": "applied",
+      "baselineSha256": "e7e725560fce4f61b61506467950ad5ad6c2f905c0f59dd0514e4cb57549b4cb",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "route-guard.diff"
+      ]
+    },
+    "rrule-mixed-byday.diff": {
+      "status": "applied",
+      "baselineSha256": "44e07c0c21a219757f0f76d497b47117ba587e4ec3aa5e5f977fbf3d3f165c45",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "rrule-mixed-byday.diff"
+      ]
+    },
+    "rrule-negative-position-range.diff": {
+      "status": "applied",
+      "baselineSha256": "a497a55e7fbc3ee0f98e7e284c6037cf3394f166070246683afdfcb4c952a827",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "rrule-negative-position-range.diff"
+      ]
+    },
+    "rrule-weekly-first-period.diff": {
+      "status": "applied",
+      "baselineSha256": "1c4ce473cb8ed4b05f64a847089ff3b1d440bf095a4c7f1035b8cc54d8580826",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "rrule-weekly-first-period.diff"
+      ]
+    },
+    "schedule-authorization-availability.diff": {
+      "status": "applied",
+      "baselineSha256": "58d72b4df021b9f58dfd53fc13b5abb7c5ebc6968475d3381a0389ecc66c832f",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "schedule-authorization-availability.diff"
+      ]
+    },
+    "schedule-private-scope.diff": {
+      "status": "applied",
+      "baselineSha256": "44e26e298f7ede46aa798248631afeaa19a9047900b43f853972021ed093873b",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "schedule-private-scope.diff"
+      ]
+    },
+    "schedule-task-schema-on-demand.diff": {
+      "status": "applied",
+      "baselineSha256": "ee639dccbbf049f587da734425c13d20120b47b130c8f3cf4af2776f6b4b783b",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "schedule-task-schema-on-demand.diff"
+      ]
+    },
+    "schemastery-json-context.diff": {
+      "status": "applied",
+      "baselineSha256": "d820d1676b1297c8332ef946a130784aa0a4d7e5291e8977b506d62e3478255f",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "schemastery-json-context.diff"
+      ]
+    },
+    "search-card-byte-budget.diff": {
+      "status": "applied",
+      "baselineSha256": "cdd29e45543c64453812690e91b2057fcfca7e8f9c94d59096f1ecef9d25fdb3",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "search-card-byte-budget.diff"
+      ]
+    },
+    "session-cold-unused-fingerprint.diff": {
+      "status": "applied",
+      "baselineSha256": "ccc323a71a4c677e3f9c0a5eda91430553b5f41875e3013bd7b60d3d474dd3d0",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "session-cold-unused-fingerprint.diff"
+      ]
+    },
+    "session-format-error.diff": {
+      "status": "applied",
+      "baselineSha256": "6df786f91068f6e424205797715113bbcc6579050c3033ab0b5f25d57bc6366f",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "session-format-error.diff",
+        "ios-common-merge-01.diff"
+      ]
+    },
+    "session-queue-steer-deletion.diff": {
+      "status": "applied",
+      "baselineSha256": "c8a414170fee5062d378bd150a386653377a37845e634ec03ef2a55120f2e6e6",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "session-queue-steer-deletion.diff",
+        "ios-common-merge-01.diff"
+      ]
+    },
+    "session-title-word-prefix.diff": {
+      "status": "applied",
+      "baselineSha256": "6733101cd659261bda842130d0e213de9f0c745693c7f83cd205de47345ad906",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "session-title-word-prefix.diff"
+      ]
+    },
+    "skill-catalog-frontmatter-retention.diff": {
+      "status": "applied",
+      "baselineSha256": "5fed0345ae6e9584075a604c94d242dd000d42a25094f55f8a31c56d39626807",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "skill-catalog-frontmatter-retention.diff"
+      ]
+    },
+    "sqlite-highlight-byte-count.diff": {
+      "status": "applied",
+      "baselineSha256": "6a8c105ab2915c8fbb234ddfa4f0c357b5b7b2bb55216d8206e3e0f2c0c721e6",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "sqlite-highlight-byte-count.diff"
+      ]
+    },
+    "str-editor-view-prefix.diff": {
+      "status": "applied",
+      "baselineSha256": "c81e86cd7db7d7e35d77845844fbb107b2e9366e3a4b67ee341dc96bf08faff8",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "str-editor-view-prefix.diff",
+        "ios-common-merge-22.diff"
+      ]
+    },
+    "subprocess-latest-chunk.diff": {
+      "status": "applied",
+      "baselineSha256": "6ddbf05869a4c2ae450599beda6f519d66ea37763dc049d7f5c55898d6e6aea6",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "subprocess-latest-chunk.diff"
+      ]
+    },
+    "terminal-job-cancel.diff": {
+      "status": "applied",
+      "baselineSha256": "1fc6e2b3304a0d6ada1d993183c61fecfa62dc59c34732d43b7ba5aadb162a0b",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "terminal-job-cancel.diff"
+      ]
+    },
+    "tool-author-annotation-keys.diff": {
+      "status": "applied",
+      "baselineSha256": "980e5b079cfbab696a84dc3d4dfb9bd7fc4cda0e818c9ad6142a5b505e0e66b4",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "tool-author-annotation-keys.diff",
+        "ios-common-merge-23.diff"
+      ]
+    },
+    "tool-schema-intrinsic-source.diff": {
+      "status": "retired-upstream",
+      "baselineSha256": "caabdded5f0bdb69138824d5536dd9848a76957ef5064a7d5ae566535508e50a",
+      "reason": "target file removed upstream in rc.5; patch has nothing to apply to",
+      "mappedPatches": [],
+      "evidence": {
+        "path": "runtime/patches/evidence/tool-schema-intrinsic-source.json",
+        "sha256": "f00e5e743b6f35fa31a6974d0fedb0daa26b1094024799a0b3801208bbaa46d7"
+      }
+    },
+    "tool-schema-keyword-types.diff": {
+      "status": "retired-upstream",
+      "baselineSha256": "b56d954ca9f143f995956f5aa327075d15d3928e4c50ac3c3af6926c7e41f780",
+      "reason": "target file removed upstream in rc.5; patch has nothing to apply to",
+      "mappedPatches": [],
+      "evidence": {
+        "path": "runtime/patches/evidence/tool-schema-keyword-types.json",
+        "sha256": "e6c9eb4d8674789b40101d98b0e7c9647cf166af8602c69360c677626ebd4820"
+      }
+    },
+    "tool-schema-local-intrinsic-identity.diff": {
+      "status": "retired-upstream",
+      "baselineSha256": "ccb1c36a140dd0730f0473487399a6830e4e271a1fa2ccb70e53c2d6b073ae43",
+      "reason": "target file removed upstream in rc.5; patch has nothing to apply to",
+      "mappedPatches": [],
+      "evidence": {
+        "path": "runtime/patches/evidence/tool-schema-local-intrinsic-identity.json",
+        "sha256": "a0d6cba0d01362212ee009ff875aef8ccafc04f6a7d84389d5ce760321f9c3a3"
+      }
+    },
+    "tool-schema-rule-pair-fields.diff": {
+      "status": "retired-upstream",
+      "baselineSha256": "f9e1d01a9453106be3c85e0d3aefaf119c08d7e9ae846f11d7c5d9b308016ec1",
+      "reason": "target file removed upstream in rc.5; patch has nothing to apply to",
+      "mappedPatches": [],
+      "evidence": {
+        "path": "runtime/patches/evidence/tool-schema-rule-pair-fields.json",
+        "sha256": "e446e4274247ab85c612ea945d390ef1a762caf186995b5ec73f74114cb57a36"
+      }
+    },
+    "web-composer-mobile-newline.diff": {
+      "status": "absorbed-upstream",
+      "baselineSha256": "f39081bb86c0ec5cc16879d50f90a75b41a06153b2ea1787f5ae9e0ccd86531e",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [],
+      "evidence": {
+        "path": "runtime/patches/evidence/common-web-composer-mobile-newline.json",
+        "sha256": "590384db33d0a4638175e9159ab9ce16f6957070730b32841caa454873bc7eb7"
+      }
+    },
+    "web-empty-reply-notice.diff": {
+      "status": "absorbed-upstream",
+      "baselineSha256": "d873006f110178fd2efd1e559d847d506946d42458845ea15580b08de4123e44",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [],
+      "evidence": {
+        "path": "runtime/patches/evidence/common-web-empty-reply-notice.json",
+        "sha256": "e37e6970d4ca54137ea999f20efc64fc72640c9423892a47e845f3639541bc9c"
+      }
+    },
+    "web-preset-save-freshness.diff": {
+      "status": "absorbed-upstream",
+      "baselineSha256": "bb7082ab272d9754ad6773d6de43a049b250ef086659e028a14f8fe17939bf03",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [],
+      "evidence": {
+        "path": "runtime/patches/evidence/common-web-preset-save-freshness.json",
+        "sha256": "3da39602d9c05cf600458379d3f87af9acc1ee080a0c57c6dfdfb0966b43de82"
+      }
+    },
+    "web-search-key-write-result.diff": {
+      "status": "absorbed-upstream",
+      "baselineSha256": "f20435ac2d45d83443de8fdc011af84b5e5492ed2be3789be2438fbcf75371bd",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [],
+      "evidence": {
+        "path": "runtime/patches/evidence/common-web-search-key-write-result.json",
+        "sha256": "892d1c4b9232e30f2d200530392709a1009b7150af0f7ae9de87c2549d97321c"
+      }
+    },
+    "web-table-pipes.diff": {
+      "status": "applied",
+      "baselineSha256": "53e3427a098e359b1c2433ecb596d95873b1db4798f662d7319c9be88d52467a",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "web-table-pipes.diff"
+      ]
+    },
+    "webserver-resource-abort.diff": {
+      "status": "applied",
+      "baselineSha256": "9d16431e4bdb45c418ec3db42df269b538ac77191a066deae904a061aff3c912",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "webserver-resource-abort.diff"
+      ]
+    },
+    "z-plugin-install-log-utf8.diff": {
+      "status": "applied",
+      "baselineSha256": "0fafaf082a004b815e92a80e00d7e073d50e418a1dce124e6405ddb27bdda401",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "z-plugin-install-log-utf8.diff",
+        "ios-common-merge-15.diff"
+      ]
+    },
+    "zz-direct-runtime.diff": {
+      "status": "applied",
+      "baselineSha256": "669d974ad97533a2d7532a2824086cf5085607d23bfce17d1ad6368eedb34f49",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zz-direct-runtime.diff",
+        "ios-common-merge-01.diff",
+        "ios-common-merge-17.diff",
+        "ios-common-merge-19.diff"
+      ]
+    },
+    "zzz-config-editor-path.diff": {
+      "status": "applied",
+      "baselineSha256": "1114e8dd73a4232c7051b0d37a6c7204f469b783001c700071a167f59bc61737",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzz-config-editor-path.diff"
+      ]
+    },
+    "zzz-fs-replace-all-count.diff": {
+      "status": "applied",
+      "baselineSha256": "e459265e72599c73672dde5f603500ea88f6da87483c5aecbe67866ca77f1809",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzz-fs-replace-all-count.diff"
+      ]
+    },
+    "zzz-title-cache-refresh.diff": {
+      "status": "applied",
+      "baselineSha256": "f3c2993a0b1b2b2b93310a7f204b34f8380ad702cf92240b8ed204fcade91e68",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzz-title-cache-refresh.diff",
+        "ios-common-merge-01.diff"
+      ]
+    },
+    "zzzz-plugin-config-readability.diff": {
+      "status": "applied",
+      "baselineSha256": "c846fa183e0615850f7920ee25bc0bc5a0f117d8b6640f1cc3bcc45308f5599d",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzz-plugin-config-readability.diff"
+      ]
+    },
+    "zzzzz-plugin-config-bundles.diff": {
+      "status": "applied",
+      "baselineSha256": "e5ee72e9f98274681b6d5e71c04e1618bc4e70b2c9bcfc98485ffea1eeaeda8e",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzz-plugin-config-bundles.diff"
+      ]
+    },
+    "zzzzzz-session-deletion.diff": {
+      "status": "applied",
+      "baselineSha256": "28093109d3027b06015f1cf4063e3469eb41c7c5231f642d60a98f9e3da22a2c",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzz-session-deletion.diff",
+        "ios-common-merge-00.diff",
+        "ios-common-merge-18.diff"
+      ]
+    },
+    "zzzzzzz-atomic-claim-write-failure.diff": {
+      "status": "applied",
+      "baselineSha256": "818a0b39cf2b51d58f8baeb1efedde242d9799ea4c126ae9fa59df6e0ae4ae7b",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzz-atomic-claim-write-failure.diff"
+      ]
+    },
+    "zzzzzzz-atomic-lock-write-failure.diff": {
+      "status": "applied",
+      "baselineSha256": "ef82ea646136bab46a9697a2af6838be0ab43c6804987498f7599b527381ed05",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzz-atomic-lock-write-failure.diff"
+      ]
+    },
+    "zzzzzzz-bundle-membership.diff": {
+      "status": "applied",
+      "baselineSha256": "b2d6e0fc92513269a6a98efa9890f3c4a1210dad07f783dc280e905c9697348c",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzz-bundle-membership.diff",
+        "ios-common-merge-15.diff"
+      ]
+    },
+    "zzzzzzz-domain-owner-dispose.diff": {
+      "status": "applied",
+      "baselineSha256": "815e4c4e98de70239d4476a19bac627bdc6bd0716c7202a7dfaa8cb4100da9a2",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzz-domain-owner-dispose.diff"
+      ]
+    },
+    "zzzzzzz-file-query-normalization.diff": {
+      "status": "applied",
+      "baselineSha256": "bdc111c5bab63260ea261532ad95cfda05ceae204d2f7a2252169cf2f603ecd3",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzz-file-query-normalization.diff"
+      ]
+    },
+    "zzzzzzz-file-reference-owner-dispose.diff": {
+      "status": "applied",
+      "baselineSha256": "cf7874c63c35d55bd458712dea26bca1f78cc566d84421e93499e8026def8ab4",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzz-file-reference-owner-dispose.diff"
+      ]
+    },
+    "zzzzzzz-grep-retention-preview.diff": {
+      "status": "applied",
+      "baselineSha256": "269dfeb085096232009610ff2bb06c15b435a2b9bcc88a5da67702b4a346e82a",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzz-grep-retention-preview.diff"
+      ]
+    },
+    "zzzzzzz-input-recovery.diff": {
+      "status": "applied",
+      "baselineSha256": "fd76661706e41a64bbd856b56d271e2e025ed24ac4c7dc34d989ed3858c4e601",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "fork-default-effort.diff",
+        "ios-common-merge-00.diff",
+        "ios-common-merge-01.diff",
+        "phone-model-minimum-reasoning.diff",
+        "session-format-error.diff",
+        "session-queue-steer-deletion.diff",
+        "zz-direct-runtime.diff",
+        "zzz-title-cache-refresh.diff",
+        "zzzzzzzz-model-defaults.diff",
+        "zzzzzzzzz-prompt-admission.diff",
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-session-cold-hint-stat.diff",
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-session-preset-resume-errors.diff"
+      ]
+    },
+    "zzzzzzz-job-follow-removal.diff": {
+      "status": "applied",
+      "baselineSha256": "b15715c5b6a120f727a0fa88e39826a8a35c734b5f6374c688e30c2008653df5",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzz-job-follow-removal.diff"
+      ]
+    },
+    "zzzzzzz-job-ring-trim.diff": {
+      "status": "applied",
+      "baselineSha256": "cade6b0b2d6b81e6596f1df60035b11124395a8b221c197f79771e5f98d55dbd",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzz-job-ring-trim.diff"
+      ]
+    },
+    "zzzzzzz-jsonl-root-check-retry.diff": {
+      "status": "applied",
+      "baselineSha256": "24664901eea65bac481a9f5c0662d717338015b26398b4510766cc92c7606531",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzz-jsonl-root-check-retry.diff"
+      ]
+    },
+    "zzzzzzz-mcp-resource-lookup.diff": {
+      "status": "applied",
+      "baselineSha256": "8dc5db0074f9d3af4ed1c04f64d9690a140b244878f65a84b5db6bd98ddabe0a",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzz-mcp-resource-lookup.diff"
+      ]
+    },
+    "zzzzzzz-piai-developer-tools.diff": {
+      "status": "applied",
+      "baselineSha256": "97291be19187a1bca386ea8baab847fc576e74068f1346043097c71932ec549d",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzz-piai-developer-tools.diff",
+        "ios-common-merge-08.diff"
+      ]
+    },
+    "zzzzzzz-plugin-list-index.diff": {
+      "status": "applied",
+      "baselineSha256": "d019b6b8aedd1ca5914ea2860943dddd9e73c850cc1b8e887b1087135231cfb9",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzz-plugin-list-index.diff",
+        "ios-common-merge-15.diff"
+      ]
+    },
+    "zzzzzzz-preset-owner-dispose.diff": {
+      "status": "applied",
+      "baselineSha256": "d777f6e93a93c7740a6f53525cdd7a5d664077af8729ad262da71d650e9a11e5",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzz-preset-owner-dispose.diff"
+      ]
+    },
+    "zzzzzzz-prompt-tool-order.diff": {
+      "status": "applied",
+      "baselineSha256": "b675ef688e59a8840c66e11fb7eb698a0bff2bec08d096e53d93a554e5137951",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzz-prompt-tool-order.diff"
+      ]
+    },
+    "zzzzzzz-query-open-retry.diff": {
+      "status": "applied",
+      "baselineSha256": "287a048b034f1dc6f0808c70eaffbb3ca3fbcafadfd9a471242f15d7ef8c81e1",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzz-query-open-retry.diff"
+      ]
+    },
+    "zzzzzzz-reference-drop-size.diff": {
+      "status": "applied",
+      "baselineSha256": "cf3011fe04bd84550a44b1ec76695c7b56e7383281448ac685b7b3a620b5f731",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzz-reference-drop-size.diff"
+      ]
+    },
+    "zzzzzzz-reference-encoding.diff": {
+      "status": "applied",
+      "baselineSha256": "ce4a482f281d065a4e8d1a4c2db70ea41ef42d42be75656d7be943341a62c391",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzz-reference-encoding.diff"
+      ]
+    },
+    "zzzzzzz-retainer-decode-copy.diff": {
+      "status": "applied",
+      "baselineSha256": "4d2ecee9d46bd0bfee96281a701dd7c09ed0ba28a7e34f1b08d77a8b426e365b",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzz-retainer-decode-copy.diff"
+      ]
+    },
+    "zzzzzzz-settings-local-redaction.diff": {
+      "status": "applied",
+      "baselineSha256": "c130a7ed8b211978cd8835b6d9f8d1f4fb2b93dfd27363c724c246057fa34f8b",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzz-settings-local-redaction.diff"
+      ]
+    },
+    "zzzzzzz-skill-watcher-recheck.diff": {
+      "status": "applied",
+      "baselineSha256": "f3f632bb04283cd81bd47d4e8d1a35b9e79792244cf3b3a404399a43540ac0d6",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzz-skill-watcher-recheck.diff"
+      ]
+    },
+    "zzzzzzz-spill-write-cleanup.diff": {
+      "status": "applied",
+      "baselineSha256": "af61dc04b80341b1bd5f9bfbecb1b35bfa84b1ab8c112130f94f0c5dc1663787",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzz-spill-write-cleanup.diff"
+      ]
+    },
+    "zzzzzzz-terminal-byte-length.diff": {
+      "status": "applied",
+      "baselineSha256": "6b935e19fa2f23638179160cd63b8d459c5deb3e9f13783b92f2cbae110cefb3",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzz-terminal-byte-length.diff"
+      ]
+    },
+    "zzzzzzz-time-zone-dedup.diff": {
+      "status": "applied",
+      "baselineSha256": "ad4f1e9aa4296f516f08685e850536196bfd42e7f6835e88dcd21ce3c34cf698",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzz-time-zone-dedup.diff"
+      ]
+    },
+    "zzzzzzz-web-fetch-redirect-cleanup.diff": {
+      "status": "applied",
+      "baselineSha256": "04f662eece47c522a3d97e0848a32651f7256ac53a9d597b363cf1bad881fa91",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzz-web-fetch-redirect-cleanup.diff"
+      ]
+    },
+    "zzzzzzz-workspace-observation-queue.diff": {
+      "status": "applied",
+      "baselineSha256": "edc430da9e54c96d001447c635f8093bd85093fd279520e61309b5fcc98fd32e",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzz-workspace-observation-queue.diff"
+      ]
+    },
+    "zzzzzzzz-model-defaults.diff": {
+      "status": "applied",
+      "baselineSha256": "7bad4aa932847baeb2b74a2b4b3aa82918c1e8bc2044ca18e012168b9b77172d",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzz-model-defaults.diff",
+        "ios-common-merge-01.diff"
+      ]
+    },
+    "zzzzzzzz-schedule-authorization.diff": {
+      "status": "applied",
+      "baselineSha256": "30617a66a09fa6b68b6a5d957f44b3e3580bb2f1d4f6fd0d46b71decab9116e9",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzz-schedule-authorization.diff"
+      ]
+    },
+    "zzzzzzzzz-credentials-disposal.diff": {
+      "status": "applied",
+      "baselineSha256": "8123b6f0d313071dcc07ad1ce4f82058106e5b0e31a35054b47c3fe2241d738e",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzz-credentials-disposal.diff",
+        "ios-common-merge-06.diff"
+      ]
+    },
+    "zzzzzzzzz-developer-header-lookup.diff": {
+      "status": "applied",
+      "baselineSha256": "88e9fd9859388853729f55bb9922c9edc7ac0f34202f00fd120bb8bcb64af1bc",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzz-developer-header-lookup.diff",
+        "ios-common-merge-18.diff"
+      ]
+    },
+    "zzzzzzzzz-job-result-bytes.diff": {
+      "status": "applied",
+      "baselineSha256": "7c565fd34313e7e410f7a415671b2f459dd69e5976a35ccbdda6a69436f2007f",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzz-job-result-bytes.diff"
+      ]
+    },
+    "zzzzzzzzz-materialize-temp.diff": {
+      "status": "applied",
+      "baselineSha256": "b04d5be307784a71d3edba501f23377feb109da8000b90d2bec220724d0622af",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzz-materialize-temp.diff"
+      ]
+    },
+    "zzzzzzzzz-plugin-detail-body-cancel.diff": {
+      "status": "applied",
+      "baselineSha256": "95a5d66345336291f42483105fe33b54a917f07cfd67e6597ac1b5efefd50446",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzz-plugin-detail-body-cancel.diff"
+      ]
+    },
+    "zzzzzzzzz-plugin-manager-metadata-inventory.diff": {
+      "status": "applied",
+      "baselineSha256": "6e30213cb5b52f4b77c3ea1fe07e68586a58f01f47463743863e3453c306c63d",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzz-plugin-manager-metadata-inventory.diff",
+        "ios-common-merge-15.diff"
+      ]
+    },
+    "zzzzzzzzz-prompt-admission.diff": {
+      "status": "applied",
+      "baselineSha256": "0c18535ab602c98c332431c07a50271207dc54b9bc77445b9f0157e4e266e2d9",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzz-prompt-admission.diff",
+        "ios-common-merge-01.diff"
+      ]
+    },
+    "zzzzzzzzz-schedule-run-cancel.diff": {
+      "status": "applied",
+      "baselineSha256": "49dd176b655d1d16ebc9c61898c4c83947d69a73f8f9b4d5355f2dfe3590c341",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzz-schedule-run-cancel.diff"
+      ]
+    },
+    "zzzzzzzzz-session-event-admission.diff": {
+      "status": "applied",
+      "baselineSha256": "22b87eaf32c8f67cea8fce190bc6b434a9ff9deed34533e1f4296e79e7f2b87e",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "ios-common-merge-18.diff",
+        "zzzzzz-session-deletion.diff",
+        "zzzzzzzzz-tool-history-lookup.diff"
+      ]
+    },
+    "zzzzzzzzz-session-id-membership.diff": {
+      "status": "applied",
+      "baselineSha256": "c0e84f517c66f831f35f37d676473ab5d6def5290c441dec020d6ab3aefeff5b",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzz-session-id-membership.diff"
+      ]
+    },
+    "zzzzzzzzz-session-live-fingerprint.diff": {
+      "status": "applied",
+      "baselineSha256": "cc618517a312c67bd82773b64f1157d08fce78a5c48313f322c064d19609d478",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzz-session-live-fingerprint.diff"
+      ]
+    },
+    "zzzzzzzzz-stats-attempt-token.diff": {
+      "status": "applied",
+      "baselineSha256": "1c82cc5a79b3c60573cce4f0bc3647b8b1d388a37dcef5eef1aedec57babc007",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzz-stats-attempt-token.diff"
+      ]
+    },
+    "zzzzzzzzz-subprocess-idle-read.diff": {
+      "status": "applied",
+      "baselineSha256": "5b3be26dd1dfdbdd09096a33370866713c3f8b0f34a456a6bde00e8eaee87105",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzz-subprocess-idle-read.diff"
+      ]
+    },
+    "zzzzzzzzz-subprocess-utf8-cursor.diff": {
+      "status": "applied",
+      "baselineSha256": "7d8747cc2b1132a88ab963f160b1815c79a84dc2f72fc50473b1fd5c5ed5cd40",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzz-subprocess-utf8-cursor.diff"
+      ]
+    },
+    "zzzzzzzzz-subprocess-zsingle-read.diff": {
+      "status": "applied",
+      "baselineSha256": "69e8b90866577345e3e76ad8dd831699a380646fc540ba9d1b41e593d08cce2a",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzz-subprocess-zsingle-read.diff"
+      ]
+    },
+    "zzzzzzzzz-subprocess-zzspill-write-all.diff": {
+      "status": "applied",
+      "baselineSha256": "4b4a81b9a5051ac22ab006053cd7f875c0b7751eb2f9f112b01a44606a44aed6",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzz-subprocess-zzspill-write-all.diff"
+      ]
+    },
+    "zzzzzzzzz-subprocess-zzzero-tail.diff": {
+      "status": "applied",
+      "baselineSha256": "a7032278486d63e7678a50a686902a6b1532fa1df4c8a4d967d8de05efdee08d",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzz-subprocess-zzzero-tail.diff"
+      ]
+    },
+    "zzzzzzzzz-terminal-tail.diff": {
+      "status": "applied",
+      "baselineSha256": "bfeec3149e9d174934b91731f567f31e85bbe7c0a1a0480036c2ce0721b8e9a2",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzz-terminal-tail.diff",
+        "ios-common-merge-20.diff"
+      ]
+    },
+    "zzzzzzzzz-tool-history-lookup.diff": {
+      "status": "applied",
+      "baselineSha256": "ee6b29b35f7034343d00ed29be59552298650d1bb92a5acc57a9bcefa881ebfe",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzz-tool-history-lookup.diff",
+        "ios-common-merge-18.diff"
+      ]
+    },
+    "zzzzzzzzz-workspace-domain-close.diff": {
+      "status": "applied",
+      "baselineSha256": "8fb0ea2c28268dcb0162f42bd635a3931cedae5d2ae7d77ffe1b9ef8ba0d6468",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzz-workspace-domain-close.diff"
+      ]
+    },
+    "zzzzzzzzzz-agent-team-input-recovery.diff": {
+      "status": "retired-upstream",
+      "baselineSha256": "531e20dde1294d7b6d484a2e6f326dccb734ebe7aaabad4fcddd3c7893facc07",
+      "reason": "target file removed upstream in rc.5; patch has nothing to apply to",
+      "mappedPatches": [],
+      "evidence": {
+        "path": "runtime/patches/evidence/zzzzzzzzzz-agent-team-input-recovery.json",
+        "sha256": "32eab23f47f080c08464a9a965aa68b0e2030efa91e50a9e13b3da143a4a8b1b"
+      }
+    },
+    "zzzzzzzzzz-plugin-manager-log-write-all.diff": {
+      "status": "applied",
+      "baselineSha256": "dc6982e8772b7c1432b789cef4d4e0eb1b698c55bd3b94a6c1c6777ba7d8044f",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "ios-common-merge-15.diff",
+        "ios-common-merge-16.diff",
+        "plugin-manager-active-run-guard.diff",
+        "plugin-manager-execa-lazy.diff",
+        "z-plugin-install-log-utf8.diff",
+        "zzzzzzz-bundle-membership.diff",
+        "zzzzzzz-plugin-list-index.diff",
+        "zzzzzzzzz-plugin-manager-metadata-inventory.diff",
+        "zzzzzzzzzzz-plugin-update-precondition.diff",
+        "zzzzzzzzzzzzzz-plugin-manager-lock-lifetime.diff"
+      ]
+    },
+    "zzzzzzzzzz-plugin-update-selection.diff": {
+      "status": "applied",
+      "baselineSha256": "db394bcd9a233921bb00e80e69d0398da43d6bd68393d101dc7704b40cf07083",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "ios-common-merge-15.diff",
+        "plugin-manager-active-run-guard.diff",
+        "plugin-manager-execa-lazy.diff",
+        "z-plugin-install-log-utf8.diff",
+        "zzzzzzz-bundle-membership.diff",
+        "zzzzzzz-plugin-list-index.diff",
+        "zzzzzzzzz-plugin-manager-metadata-inventory.diff",
+        "zzzzzzzzzzz-plugin-update-precondition.diff",
+        "zzzzzzzzzzzzzz-plugin-manager-lock-lifetime.diff"
+      ]
+    },
+    "zzzzzzzzzz-session-export-descendant-refs.diff": {
+      "status": "applied",
+      "baselineSha256": "c767ebcab4c5ebaff9ff86e403147efbfb14cbddc3fe6c92facddd2a194f2cd7",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzz-session-export-descendant-refs.diff"
+      ]
+    },
+    "zzzzzzzzzz-terminal-readiness-clock.diff": {
+      "status": "applied",
+      "baselineSha256": "5c2b0123389016c303abca34929eaf7d8fbb5a57560b219663ca2efe26f7a7f9",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "ios-common-merge-20.diff",
+        "zzzzzzzzz-terminal-tail.diff"
+      ]
+    },
+    "zzzzzzzzzz-workspace-watch-error.diff": {
+      "status": "applied",
+      "baselineSha256": "a6b11662abcb60761c299b6edf8e222795f1caf7a6dfea0fc1a1d0e8b32360f0",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzz-workspace-watch-error.diff"
+      ]
+    },
+    "zzzzzzzzzzz-plugin-operations-log-utf8.diff": {
+      "status": "applied",
+      "baselineSha256": "d8b5dc14f793540232feb442e5aa2b8b8f5873e02d12c98b1cd845a277da3635",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "ios-common-merge-16.diff"
+      ]
+    },
+    "zzzzzzzzzzz-plugin-update-precondition.diff": {
+      "status": "applied",
+      "baselineSha256": "c4d751d8ef30be6ab68910f706cecf7dcbc9de9c50e636d8f35426da96871688",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzz-plugin-update-precondition.diff",
+        "ios-common-merge-15.diff"
+      ]
+    },
+    "zzzzzzzzzzzz-plan-pending-restore.diff": {
+      "status": "applied",
+      "baselineSha256": "8668818d6d99c698bfa65edc96c2fa623ff25cf8ac0c43ab284a0a5783069aa2",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzz-plan-pending-restore.diff"
+      ]
+    },
+    "zzzzzzzzzzzz-plugin-update-hmr-selection.diff": {
+      "status": "applied",
+      "baselineSha256": "1a37515402e3d2aab35c3e11e9de70dcb2b9cceb77d78a4c7a645bce5bf4a7de",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "ios-common-merge-15.diff",
+        "plugin-manager-active-run-guard.diff",
+        "plugin-manager-execa-lazy.diff",
+        "z-plugin-install-log-utf8.diff",
+        "zzzzzzz-bundle-membership.diff",
+        "zzzzzzz-plugin-list-index.diff",
+        "zzzzzzzzz-plugin-manager-metadata-inventory.diff",
+        "zzzzzzzzzzz-plugin-update-precondition.diff",
+        "zzzzzzzzzzzzzz-plugin-manager-lock-lifetime.diff"
+      ]
+    },
+    "zzzzzzzzzzzzz-plan-failed-command-pending.diff": {
+      "status": "applied",
+      "baselineSha256": "f0e5c45be4479d783faf04b57f7c2d11971fd25407a8ae8e46882b3c4bcef7fb",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzz-plan-failed-command-pending.diff"
+      ]
+    },
+    "zzzzzzzzzzzzz-plugin-update-hmr-precondition.diff": {
+      "status": "applied",
+      "baselineSha256": "017a24f820cc7c0c7244f9390f344c8b699a4ea9ffb670dea5a91fa7205b4cb4",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "ios-common-merge-15.diff",
+        "plugin-manager-active-run-guard.diff",
+        "plugin-manager-execa-lazy.diff",
+        "z-plugin-install-log-utf8.diff",
+        "zzzzzzz-bundle-membership.diff",
+        "zzzzzzz-plugin-list-index.diff",
+        "zzzzzzzzz-plugin-manager-metadata-inventory.diff",
+        "zzzzzzzzzzz-plugin-update-precondition.diff",
+        "zzzzzzzzzzzzzz-plugin-manager-lock-lifetime.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzz-plugin-manager-lock-lifetime.diff": {
+      "status": "applied",
+      "baselineSha256": "46fc867c9848b727be54cad8456a93c2b7684e095aa597249bb8dabf43b0e316",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzzz-plugin-manager-lock-lifetime.diff",
+        "ios-common-merge-15.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzz-read-line-surrogate.diff": {
+      "status": "applied",
+      "baselineSha256": "518cdeb4ee76df03a089f51a525721048d1866abcd98f0ec92a39f7de72c7390",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzzzz-read-line-surrogate.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzz-workflow-result-unicode.diff": {
+      "status": "applied",
+      "baselineSha256": "a5ee9b5f90a519de2b16d2bd16811124acb2622305ae8b62c1fad5838ef384ed",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzzzz-workflow-result-unicode.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzz-read-line-cr-truncation.diff": {
+      "status": "applied",
+      "baselineSha256": "041cd890e409e18d223090f109f138865aedfdcd0dc377dfa3e2ed0f4ebb621b",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzzzzz-read-line-cr-truncation.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzz-web-fetch-unicode.diff": {
+      "status": "applied",
+      "baselineSha256": "6a829088387cd47c1cd8f10085e1a0540fb8dfa9725e30d68de56952041d1f35",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzzzzzz-web-fetch-unicode.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzz-skill-catalog-unicode.diff": {
+      "status": "applied",
+      "baselineSha256": "2e33b028dc079537a65aec760c6f622d71e16d93e0846fdb23b28617c14970ee",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzzzzzzz-skill-catalog-unicode.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzz-fs-text-bom.diff": {
+      "status": "applied",
+      "baselineSha256": "c11092a8cb9f5534e0d25c65c2b090e63893a5373c9ce4c86a9abf228e2cb94a",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzzzzzzzz-fs-text-bom.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzzz-session-list-isolation.diff": {
+      "status": "applied",
+      "baselineSha256": "5d3d427a208e68f46838f670af919b10fcdb67b65348c34f4da29d24398ba410",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzzzzzzzzz-session-list-isolation.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzzzz-turn-outline-unicode.diff": {
+      "status": "applied",
+      "baselineSha256": "ad812c5c2610229203a00b92e9c229e26af4ce88c5c337084a5a9d7ba7b2063c",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzzzzzzzzzz-turn-outline-unicode.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzzzzz-context-summary-unicode.diff": {
+      "status": "applied",
+      "baselineSha256": "e534fa308c7d748ef8308d4394c5cf17da67d048fbf50b1c4b437f96646002a8",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzzzzzzzzzzz-context-summary-unicode.diff",
+        "ios-common-merge-09.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzzzzzz-image-display-name-unicode.diff": {
+      "status": "applied",
+      "baselineSha256": "542f926f357550b9dd17d79a0d2da92dbc72a4c4da1c2d4ce3fcae86fb78bf1f",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzzzzzzzzzzzz-image-display-name-unicode.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzzzzzzz-ralph-result-unicode.diff": {
+      "status": "applied",
+      "baselineSha256": "0b886020dfb938fe87464c478d6ff51e4151259cf574713d9d3d840d19730ade",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzzzzzzzzzzzzz-ralph-result-unicode.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzzzzzzzz-repeat-json-own-key.diff": {
+      "status": "applied",
+      "baselineSha256": "9c70f9be01a81e39ab8f473b57c9818d0dcad45bf1a29543b1e9e7c486f5ca4b",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzzzzzzzzzzzzzz-repeat-json-own-key.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzzzzzzzzz-repeat-preview-unicode.diff": {
+      "status": "applied",
+      "baselineSha256": "a88f21144500f65edfdc4ff8f0d0bc24e67536a6a584b90d303b3d77ff229657",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzzzzzzzzzzzzzzz-repeat-preview-unicode.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzzzzzzzzzz-json-equality-own-keys.diff": {
+      "status": "applied",
+      "baselineSha256": "17eaa5e7cd952a9eb6df0e994e3f1f14c2bb488187a99a6450a1f863420c7dbc",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzz-json-equality-own-keys.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzzzzzzzzzz-workspace-recovery-index.diff": {
+      "status": "applied",
+      "baselineSha256": "ab59e1c04c002a5202c9c6200ff634b3047f7401e8b0900735f0bbae67a94892",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzz-workspace-recovery-index.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzzzzzzzzzzz-tool-result-codepoint-count.diff": {
+      "status": "applied",
+      "baselineSha256": "abc3552040227c6725d61ffd8a4a1dcd011ae455b8f9d43b8077494880b97add",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzzz-tool-result-codepoint-count.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzzzzzzzzzzzz-attachment-staging-error.diff": {
+      "status": "applied",
+      "baselineSha256": "52af64efb9807f962de0837ca41a9c59f407771982da26fcea3b9d17f6d2e3e6",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzzzz-attachment-staging-error.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-reference-retention-size.diff": {
+      "status": "applied",
+      "baselineSha256": "d3de9e771d000e77580309bd39d1f9194019a9341c92dab915b9f128bbc6eb94",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-reference-retention-size.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-search-snippet-window.diff": {
+      "status": "applied",
+      "baselineSha256": "6e2a558bbc9107b3cd1c589f30cb80f8bed5a9ae724249a63eda941e9ee76c0f",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-search-snippet-window.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-workspace-capture-recovery.diff": {
+      "status": "applied",
+      "baselineSha256": "b9ee3d7159dc75469aa49749c1531bd279f8aea75ed4c4167d05234c352358bd",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-workspace-capture-recovery.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-fs-parent-kind.diff": {
+      "status": "applied",
+      "baselineSha256": "7c002869f7880187b3c35d24469cf377377c59c776bb4e7fab49540b86b581f8",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "companion-find-drafts-files.diff",
+        "companion-notes-files.diff",
+        "companion-read-file-capacity.diff",
+        "companion-receipt-file-bytes.diff",
+        "fs-create-exclusive.diff",
+        "fs-create-link-denial.diff",
+        "fs-publication-short-names.diff",
+        "zz-direct-runtime.diff",
+        "zzz-fs-replace-all-count.diff",
+        "zzzzzzzzzzzzzzzzzzz-fs-text-bom.diff",
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-fs-line-style.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-fs-line-style.diff": {
+      "status": "applied",
+      "baselineSha256": "c295d69984e365859bcaf74713e6b30334b2f376cc590714677c3eaeacd56a42",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-fs-line-style.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-fs-patch-equal-width.diff": {
+      "status": "applied",
+      "baselineSha256": "4d5ac97e49773e85b88b8663cdfa5b421c1a9b6aeeb1e3539d9b410824ab302c",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-fs-patch-equal-width.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-instruction-encoding-reuse.diff": {
+      "status": "applied",
+      "baselineSha256": "176152a471cd073f06406c05a0aa898ffc8e6fde592665a377afcebaf689a3a6",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-instruction-encoding-reuse.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-str-editor-bom.diff": {
+      "status": "applied",
+      "baselineSha256": "0206e82c88f49ced9eae962f362f6b3c500d3e86c463e5b5f739f71dd76fc926",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "ios-common-merge-22.diff",
+        "str-editor-view-prefix.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-sqlite-document-count.diff": {
+      "status": "applied",
+      "baselineSha256": "9e79e939aa9c94f5e9d8ccbbbece2053d9040ed344c1d68f0515f2748c589e91",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-sqlite-document-count.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-session-lifecycle-enumeration.diff": {
+      "status": "applied",
+      "baselineSha256": "6c5910c3441ed20862a63708634e6c77a3e3f3ae209a8fe3693bf7b2b4b241c6",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-session-lifecycle-enumeration.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-session-cold-hint-stat.diff": {
+      "status": "applied",
+      "baselineSha256": "0c284c7cdb4a1a4d681a50191d68e1840d22d7698cdd4cb3ee5cbad3ebd0ed50",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-session-cold-hint-stat.diff",
+        "ios-common-merge-01.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-session-preset-resume-errors.diff": {
+      "status": "applied",
+      "baselineSha256": "9213c5400672a29a3a631fbe192b8b36039b6330b39b3c06466b18092cc15867",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-session-preset-resume-errors.diff",
+        "ios-common-merge-01.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-loader-entry-lifecycle.diff": {
+      "status": "applied",
+      "baselineSha256": "6b44e602583dfa098bdbc5d8efd0ba21e2208f9ed23a65888767cacb302b430d",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-loader-entry-lifecycle.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-loader-group-own-key.diff": {
+      "status": "applied",
+      "baselineSha256": "099b8a9281c51466711d3ce8aef9f800a6614881c89b0280bc3df5d2065b89f0",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-loader-group-own-key.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-phone-caller-bundle.diff": {
+      "status": "applied",
+      "baselineSha256": "49b737f78ad7f845d46cb3b24e81217d73cde101f2f8208993ab3c111396a7ee",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-phone-caller-bundle.diff",
+        "ios-common-merge-24.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-storage-json-postpublish.diff": {
+      "status": "applied",
+      "baselineSha256": "621e66e21489971796992756109e1dd25b0de7693b4f0c763445f3f929a2a5f3",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-storage-json-postpublish.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-credentials-record-own-key.diff": {
+      "status": "applied",
+      "baselineSha256": "71cb3670962b77aa0713a56427eafaa5827e430cd68a181114d84a4c1a0d1813",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "credentials-decimal-refs.diff",
+        "ios-common-merge-06.diff",
+        "zzzzzzzzz-credentials-disposal.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-piai-credential-wait-cancel.diff": {
+      "status": "applied",
+      "baselineSha256": "1cb15550b896f2fc1c2916f657132780deb3cdeb47f528f993f4d58d8b42526d",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-piai-credential-wait-cancel.diff",
+        "ios-common-merge-08.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-companion-recall-gates.diff": {
+      "status": "applied",
+      "baselineSha256": "32b8c030287b1db3b00a5c2bf30f67a17fce8f89313f3880c192cfb0ad95ac9c",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-companion-recall-gates.diff",
+        "ios-common-merge-00.diff",
+        "ios-common-merge-07.diff",
+        "ios-common-merge-09.diff",
+        "ios-common-merge-18.diff",
+        "ios-common-merge-24.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-phone-caller.diff": {
+      "status": "applied",
+      "baselineSha256": "44bcb917b62184e8920a8f145ebaba4ff80e8eddc53156d870e04953104eff70",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-phone-caller.diff",
+        "ios-common-merge-12.diff",
+        "ios-common-merge-13.diff",
+        "ios-common-merge-14.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-companion-signals.diff": {
+      "status": "applied",
+      "baselineSha256": "03607ee9d80819082e711e8eb66a05dca2595615a75a3259ad5bb5c5f6a0ea10",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "ios-common-merge-21.diff",
+        "ios-common-merge-23.diff",
+        "ios-common-merge-24.diff",
+        "phone-task-dispatch-seq.diff",
+        "tool-author-annotation-keys.diff",
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-phone-caller-bundle.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-phone-run-end.diff": {
+      "status": "applied",
+      "baselineSha256": "bfd80d57501b415747d075d55d9345658fdc39aa95c30e610d776d8375d788ec",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-phone-run-end.diff",
+        "ios-common-merge-12.diff",
+        "ios-common-merge-14.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-phone-run-end-schema.diff": {
+      "status": "applied",
+      "baselineSha256": "719a6a8baf7af6b9eb5efc242557f5105ae42ed52de487411973a661dd3f76ba",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "ios-common-merge-12.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-phone-run-end-retry.diff": {
+      "status": "applied",
+      "baselineSha256": "af950986e481a1e42641583154020f1b4fecbb93ccbce4b400861441444469df",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "ios-common-merge-12.diff"
+      ]
+    },
+    "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-phone-run-end-live-retry.diff": {
+      "status": "applied",
+      "baselineSha256": "55368a71683d6e82dfbf7392ef9af18c128ba39444bef21448e90c2033b687cc",
+      "reason": "rc.1 common patch re-applied in the rc.5 iOS chain; drifted files ride the ios-common-merge-* rebase patches which reproduce the three-way merged rc.5 content",
+      "mappedPatches": [
+        "ios-common-merge-12.diff"
+      ]
+    }
+  }
+}

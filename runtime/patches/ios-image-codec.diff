@@ -1,0 +1,97 @@
+--- node_modules/@deepseek-ai/dsh-attachment-local/lib/index.js
++++ node_modules/@deepseek-ai/dsh-attachment-local/lib/index.js
+@@ -116,6 +116,40 @@
+ /** Process-realm lazy access to Sharp's CommonJS-compatible entry. */
+ /** Load Sharp on the first raster operation and retain its callable export. */
+ const requireSharp = createLazyRequire("sharp", import.meta.url);
++// iOS image operations use the fixed HAP binding captured by preload.
++const iosEncodedImages = new WeakSet();
++const iosRequestImage = Symbol("iosRequestImage");
++let iosCacheProof;
++function requireIosImageCodec() {
++	const codec = globalThis[Symbol.for("dsh.go.ios.image-codec")];
++	if (codec?.protocolVersion !== 1 || typeof codec.identity !== "function" || typeof codec.probe !== "function" || typeof codec.detect !== "function" || typeof codec.encode !== "function") throw new AttachmentError("iOS 图像组件尚未就绪；普通文件仍可上传或保存。", "IOS_IMAGE_CODEC_UNAVAILABLE");
++	return codec;
++}
++function iosImageError(error, fallback, message) {
++	if (error instanceof AttachmentError) return error;
++	const known = ["IOS_IMAGE_CODEC_UNAVAILABLE", "INVALID_IMAGE", "IMAGE_TOO_MANY_PIXELS", "IMAGE_DIMENSION_TOO_LARGE", "ATTACHMENT_WRITE_FAILED"];
++	const code = known.includes(error?.code) ? error.code : error?.code === "IOS_IMAGE_CLEANUP_UNCONFIRMED" ? "ATTACHMENT_WRITE_FAILED" : fallback;
++	const mapped = new AttachmentError(code === "IOS_IMAGE_CODEC_UNAVAILABLE" ? "iOS 图像组件或必要能力尚未就绪。" : message, code, { cause: error });
++	if (typeof error?.code === "string") mapped.nativeCode = error.code;
++	return mapped;
++}
++async function callIosImage(method, args, fallback, message) {
++	try {
++		return await requireIosImageCodec()[method](...args);
++	} catch (error) {
++		throw iosImageError(error, fallback, message);
++	}
++}
++async function encodeIosImage(data, target) {
++	const image = await callIosImage("encode", [data, target], "ATTACHMENT_WRITE_FAILED", "Unable to convert image to the verified normalized form.");
++	iosEncodedImages.add(image);
++	return image;
++}
++function imageFileBytes(buffer) {
++	if (process.platform === "ios" && buffer.byteLength === buffer.buffer.byteLength) return new Uint8Array(buffer.buffer);
++	return new Uint8Array(buffer);
++}
++
+ //#endregion
+ //#region lib/types/image.js
+ /** Raster inspection: full decode at admission, header-only probe on verified reads. */
+@@ -165,6 +199,7 @@
+ * @returns verified format and dimensions.
+ */
+ async function probeImage(data) {
++	if (process.platform === "ios") return callIosImage("probe", [data], "INVALID_IMAGE", "Unsupported or malformed image data.");
+ 	const sharp = requireSharp();
+ 	try {
+ 		return await imageMetadata(sharp(data, {
+@@ -183,6 +218,7 @@
+ * @returns verified format and dimensions.
+ */
+ async function detectImage(data, limits) {
++	if (process.platform === "ios") return callIosImage("detect", [data, limits], "INVALID_IMAGE", "Unsupported or malformed image data.");
+ 	const sharp = requireSharp();
+ 	try {
+ 		const image = sharp(data, {
+@@ -253,6 +289,12 @@
+ * @returns verified provider-independent normalized bytes and metadata.
+ */
+ async function normalizeImage(data, detected, policy) {
++	if (process.platform === "ios") {
++		const { width, height } = initialDimensions(detected, policy);
++		const image = await encodeIosImage(data, { width, height, maxBytes: policy.maxBytes });
++		return { data: image.data, mediaType: image.mediaType, width: image.width, height: image.height };
++	}
++
+ 	if (canPassThroughNormalization(detected, data.byteLength, policy)) return {
+ 		data,
+ 		mediaType: detected.mediaType,
+@@ -596,7 +638,7 @@
+ 	const sha256 = ensureReference(ref);
+ 	let data;
+ 	try {
+-		data = new Uint8Array(await readFile(normalizedImagePath(root, ref), { signal }));
++		data = imageFileBytes(await readFile(normalizedImagePath(root, ref), { signal }));
+ 	} catch (error) {
+ 		signal?.throwIfAborted();
+ 		if (error instanceof Error && "code" in error && error.code === "ENOENT") throw new AttachmentError("Attachment object is missing.", "ATTACHMENT_NOT_FOUND");
+@@ -1021,6 +1063,15 @@
+ 		if (!Number.isSafeInteger(compressionConcurrency) || compressionConcurrency < 1 || compressionConcurrency > 8) throw new Error(`attachment-local: imageCompressionConcurrency must be an integer from 1 through 8`);
+ 		this.imageCompressionConcurrency = compressionConcurrency;
+ 		this.compression = new CompressionLimiter(compressionConcurrency);
++		if (process.platform === "ios") {
++			const owner = { active: true };
++			this[iosRequestImage] = (attachment, target, signal) => readRequestImage(this.cacheRoot, attachment, target, signal, owner);
++			ctx.effect(() => () => {
++				owner.active = false;
++				if (iosCacheProof?.owner === owner) iosCacheProof = void 0;
++			});
++		}
++
+ 	}
+ 	async validateImage(input) {
+ 		await this.compression.run(() => validateImageFile(input, this.imageLimits, this.normalizationPolicy));

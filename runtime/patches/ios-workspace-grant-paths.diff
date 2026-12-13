@@ -1,0 +1,80 @@
+# exact rebase of ios-workspace-grant-paths.diff onto the post-common rc.5 state (upstream rc.5 drift).
+--- a/node_modules/@deepseek-ai/dsh-workspace/lib/index.js
++++ b/node_modules/@deepseek-ai/dsh-workspace/lib/index.js
+@@ -1,10 +1,15 @@
+ import { randomUUID } from "node:crypto";
+-import { mkdir, realpath, stat } from "node:fs/promises";
++import { mkdir, realpath, stat as hostStat } from "node:fs/promises";
+ import { Service } from "@deepseek-ai/cordis";
+ import { posix, win32 } from "node:path";
+ import { z } from "zod";
+ import { brandString } from "@deepseek-ai/dsh-brand";
+ import { defineDomain, domainTable } from "@deepseek-ai/dsh-storage-domain";
++const iosWorkspacePaths = (process.platform === "ios" || process.env.DSH_GO_IOS) ? globalThis[Symbol.for("dsh.go.ios.workspace-paths")] : void 0;
++async function stat(path) {
++	return iosWorkspacePaths?.handles(path) ? iosWorkspacePaths.stat(path) : hostStat(path);
++}
++
+ //#region lib/types/paths.js
+ /**
+ * Path canonicalization for workspace identity.
+@@ -46,6 +51,7 @@
+ * @returns the canonical absolute path.
+ */
+ async function realpathNormalize(path) {
++	if (iosWorkspacePaths?.handles(path)) return await iosWorkspacePaths.realpath(path);
+ 	if (!fullyQualifiedWorkspacePath(path)) throw new TypeError(`Workspace path is not fully qualified: '${path}'`);
+ 	return await realpath(path);
+ }
+@@ -451,7 +457,7 @@
+ 			if (state.workspaceIds.length > 0 || state.archivedSessionIds.length > 0 || sessions.list().length > 0 || (await this.listStoredHeaders()).length > 0) return void 0;
+ 			const path = await resolveDirectory();
+ 			if (!fullyQualifiedWorkspacePath(path)) throw new TypeError(`Workspace path is not fully qualified: '${path}'`);
+-			await mkdir(path, { recursive: true });
++			if (!iosWorkspacePaths?.handles(path)) await mkdir(path, { recursive: true });
+ 			const canonical = await realpathNormalize(path);
+ 			if ((await this.listStoredHeaders()).length > 0 || sessions.list().length > 0) return void 0;
+ 			return this.createCanonical(canonical, defaultWorkspaceTitle(path), true);
+@@ -916,7 +922,8 @@
+ 			this.sessionPaths.set(header.id, path);
+ 			this.invalidSessionPaths.delete(header.id);
+ 		} catch (error) {
+-			if (fullyQualifiedWorkspacePath(header.cwd) && error instanceof Error && "code" in error && error.code === "ENOENT") this.missingSessionPaths.add(header.id);
++			if (iosWorkspacePaths?.isRoot(header.cwd)) this.sessionPaths.set(header.id, header.cwd);
++			else if (fullyQualifiedWorkspacePath(header.cwd) && error instanceof Error && "code" in error && error.code === "ENOENT") this.missingSessionPaths.add(header.id);
+ 			this.invalidSessionPaths.set(header.id, `cwd '${header.cwd}' does not resolve`);
+ 		}
+ 	}
+--- a/node_modules/@deepseek-ai/dsh-working-directory/lib/index.js
++++ b/node_modules/@deepseek-ai/dsh-working-directory/lib/index.js
+@@ -3,6 +3,7 @@
+ import z from "@deepseek-ai/schemastery";
+ import { z as z$1 } from "zod";
+ import { createUserMessage } from "@deepseek-ai/dsh-llm";
++const iosWorkspacePaths = (process.platform === "ios" || process.env.DSH_GO_IOS) ? globalThis[Symbol.for("dsh.go.ios.workspace-paths")] : void 0;
+ import { HarnessError } from "@deepseek-ai/dsh-error";
+ //#region lib/types/error.js
+ /** Machine-routable Session working-directory failures. @module */
+@@ -115,6 +116,22 @@
+ 			signal: control
+ 		}, async () => {
+ 			const current = this.get(agent.session);
++			if (iosWorkspacePaths?.handles(current)) {
++				let directory;
++				try { directory = await iosWorkspacePaths.directory(current, current, control); }
++				catch (error) {
++					if (!["ENOENT", "ENOTDIR"].includes(error.code) || error.reason === "ERR_WORKSPACE_REAUTHORIZATION_REQUIRED") throw error;
++					const original = agent.session.header.cwd ?? this.defaultDirectory;
++					const restored = await iosWorkspacePaths.directory(original, current, control);
++					this.commit(agent, restored, true, control);
++					return restored;
++				}
++				control.throwIfAborted();
++				agent.ctx.fiber.assertActive();
++				if (this.workingDirectoryProjectionHandle.stateOf(agent.session) === null) agent.session.append("working-directory/change", { cwd: directory });
++				return directory;
++			}
++
+ 			const target = await this.ctx.fs.resolve(current, { signal: control });
+ 			const info = await this.ctx.fs.stat(target, control);
+ 			control.throwIfAborted();

@@ -1,0 +1,93 @@
+# exact rebase for the ios chain; derived from the semantic merge of the rc.1 common chain onto the rc.5 lock tree (rc5-*-resolved). source: the three-way merge of the rc.1 common chain onto the exact rc.5 lock tarball (rc5-*-resolved / rc5-threeway merged)
+--- a/node_modules/@earendil-works/pi-ai/dist/api/openai-responses-shared.js
++++ b/node_modules/@earendil-works/pi-ai/dist/api/openai-responses-shared.js
+@@ -578,6 +578,31 @@
+             });
+         }
+     };
++    // The stream can fail before its terminal snapshot. Publish each cumulative
++    // observation to the partial message while retaining response identity.
++    const updateUsage = (response) => {
++        const usage = observeUsage(response?.id, response?.usage) ?? {};
++        const inputDetails = usage.input_tokens_details;
++        const cachedTokens = inputDetails?.cached_tokens || 0;
++        const cacheWriteTokens = inputDetails?.cache_write_tokens || 0;
++        output.usage = {
++            // OpenAI includes cached and cache-write tokens in input_tokens, so subtract both.
++            input: Math.max(0, (usage.input_tokens || 0) - cachedTokens - cacheWriteTokens),
++            output: usage.output_tokens || 0,
++            cacheRead: cachedTokens,
++            cacheWrite: cacheWriteTokens,
++            reasoning: usage.output_tokens_details?.reasoning_tokens || 0,
++            totalTokens: usage.total_tokens || 0,
++            cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, total: 0 },
++        };
++        calculateCost(model, output.usage);
++        if (options?.applyServiceTierPricing) {
++            const serviceTier = options.resolveServiceTier
++                ? options.resolveServiceTier(response?.service_tier, options.serviceTier)
++                : (response?.service_tier ?? options.serviceTier);
++            options.applyServiceTierPricing(output.usage, serviceTier);
++        }
++    };
+     const finalizeResponse = (response) => {
+         sawTerminalResponseEvent = true;
+         backfillReasoningSignatures(response.output ?? []);
+@@ -585,29 +610,7 @@
+         if (response?.id) {
+             output.responseId = response.id;
+         }
+-        const usage = observeUsage(response?.id, response?.usage);
+-        if (usage) {
+-            const inputDetails = usage.input_tokens_details;
+-            const cachedTokens = inputDetails?.cached_tokens || 0;
+-            const cacheWriteTokens = inputDetails?.cache_write_tokens || 0;
+-            output.usage = {
+-                // OpenAI includes cached and cache-write tokens in input_tokens, so subtract both.
+-                input: Math.max(0, (usage.input_tokens || 0) - cachedTokens - cacheWriteTokens),
+-                output: usage.output_tokens || 0,
+-                cacheRead: cachedTokens,
+-                cacheWrite: cacheWriteTokens,
+-                reasoning: usage.output_tokens_details?.reasoning_tokens || 0,
+-                totalTokens: usage.total_tokens || 0,
+-                cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, total: 0 },
+-            };
+-        }
+-        calculateCost(model, output.usage);
+-        if (options?.applyServiceTierPricing) {
+-            const serviceTier = options.resolveServiceTier
+-                ? options.resolveServiceTier(response?.service_tier, options.serviceTier)
+-                : (response?.service_tier ?? options.serviceTier);
+-            options.applyServiceTierPricing(output.usage, serviceTier);
+-        }
++        updateUsage(response);
+         // Map status to stop reason. For incomplete responses, retain the provider's
+         // specific reason so max-output truncation and content filtering stay distinct.
+         const status = response?.status;
+@@ -631,6 +634,9 @@
+         async next() {
+             try { return await iterator.next(); }
+             catch (error) {
++                // Codex raises its typed error before yielding the failed frame.
++                if (model.api === "openai-codex-responses" && error?.name === "CodexApiError" && error.payload?.type === "response.failed")
++                    updateUsage(error.payload.response);
+                 if (completedBeforeDisconnect && error instanceof TypeError && error.cause?.code === "UND_ERR_SOCKET")
+                     return { done: true };
+                 throw error;
+@@ -703,7 +709,7 @@
+             }
+         }
+         if (event.type === "response.created" || event.type === "response.in_progress") {
+-            observeUsage(event.response.id, event.response.usage);
++            updateUsage(event.response);
+         }
+         if (event.type === "response.created") {
+             output.responseId = event.response.id;
+@@ -856,6 +862,7 @@
+             throw new Error(`Error Code ${event.code}: ${event.message}` || "Unknown error");
+         }
+         else if (event.type === "response.failed") {
++            updateUsage(event.response);
+             sawTerminalResponseEvent = true;
+             output.rawStopReason = event.response?.status;
+             const error = event.response?.error;

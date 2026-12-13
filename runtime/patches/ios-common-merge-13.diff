@@ -1,0 +1,23 @@
+# exact rebase for the ios chain; derived from the semantic merge of the rc.1 common chain onto the rc.5 lock tree (rc5-*-resolved). source: the three-way merge of the rc.1 common chain onto the exact rc.5 lock tarball (rc5-*-resolved / rc5-threeway merged)
+--- a/node_modules/@deepseek-ai/dsh-mcp-client/lib/types/index.d.ts
++++ b/node_modules/@deepseek-ai/dsh-mcp-client/lib/types/index.d.ts
+@@ -42,6 +42,8 @@
+ export interface StdioConfig {
+     /** Selects child-process stdio transport. */
+     transport: 'stdio';
++    /** Managed local phone only; sends host caller metadata after server negotiation. */
++    dshGoPhoneCaller: boolean;
+     /**
+      * Stable local namespace for this server's model-facing tool names
+      * (`mcp__<serverName>__<rawName>`). Must match `[A-Za-z0-9_-]{1,32}` and be
+@@ -102,8 +104,8 @@
+ }
+ /** Configuration for one stdio or Streamable HTTP MCP server. */
+ export type Config = StdioConfig | StreamableHttpConfig;
+-type StdioConfigInput = Omit<StdioConfig, 'args' | 'env' | 'cwd' | 'toolCallTimeoutMs' | 'startupTimeoutMs' | 'failOnStartupError' | 'closeTimeoutMs' | 'expandTemplates'> & Partial<Pick<StdioConfig, 'args' | 'env' | 'cwd' | 'toolCallTimeoutMs' | 'startupTimeoutMs' | 'failOnStartupError' | 'closeTimeoutMs' | 'expandTemplates'>>;
+-type StreamableHttpConfigInput = Omit<StreamableHttpConfig, 'headers' | 'toolCallTimeoutMs' | 'startupTimeoutMs' | 'failOnStartupError' | 'closeTimeoutMs' | 'expandTemplates'> & Partial<Pick<StreamableHttpConfig, 'headers' | 'toolCallTimeoutMs' | 'startupTimeoutMs' | 'failOnStartupError' | 'closeTimeoutMs' | 'expandTemplates'>>;
++type StdioConfigInput = Omit<StdioConfig, 'args' | 'env' | 'cwd' | 'toolCallTimeoutMs' | 'dshGoPhoneCaller' | 'failOnStartupError' | 'closeTimeoutMs' | 'expandTemplates'> & Partial<Pick<StdioConfig, 'args' | 'env' | 'cwd' | 'toolCallTimeoutMs' | 'dshGoPhoneCaller' | 'failOnStartupError' | 'closeTimeoutMs' | 'expandTemplates'>>;
++type StreamableHttpConfigInput = Omit<StreamableHttpConfig, 'headers' | 'toolCallTimeoutMs' | 'dshGoPhoneCaller' | 'failOnStartupError' | 'closeTimeoutMs' | 'expandTemplates'> & Partial<Pick<StreamableHttpConfig, 'headers' | 'toolCallTimeoutMs' | 'dshGoPhoneCaller' | 'failOnStartupError' | 'closeTimeoutMs' | 'expandTemplates'>>;
+ type ConfigInput = StdioConfigInput | StreamableHttpConfigInput;
+ /**
+  * Reconnect-policy section schema, exported so a manager composing mcp-client

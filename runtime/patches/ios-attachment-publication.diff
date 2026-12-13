@@ -1,0 +1,14 @@
+# exact rebase of ios-attachment-publication.diff from rc5-ios-seam-review/candidates/attachment-boundary-only.NOT-full-publication.diff (three-way onto the post-common state).
+--- a/node_modules/@deepseek-ai/dsh-attachment-local/lib/index.js
++++ b/node_modules/@deepseek-ai/dsh-attachment-local/lib/index.js
+@@ -453,7 +453,9 @@
+ 	if (!durableHomes.has(home)) {
+ 		const directRoot = globalThis[Symbol.for("dsh.go.direct")]?.root;
+ 		const boundary = typeof directRoot === "string" && (home === directRoot || home.startsWith(directRoot + "/")) ? directRoot : parse(home).root;
+-		await ensureDurableDirectory(home, boundary);
++		const iosBoundary = process.platform === "ios"
++			? globalThis[Symbol.for("dsh.go.ios.publication")]?.attachmentHomeBoundary?.(home) : void 0;
++		await ensureDurableDirectory(home, iosBoundary ?? boundary);
+ 		durableHomes.add(home);
+ 	}
+ 	return home;

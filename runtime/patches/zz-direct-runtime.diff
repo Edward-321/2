@@ -1,0 +1,133 @@
+# strict portion of zz-direct-runtime.diff; drifted files ride the ios-common-merge-* rebase patches
+--- a/node_modules/@deepseek-ai/dsh-fs-local/lib/index.js
++++ b/node_modules/@deepseek-ai/dsh-fs-local/lib/index.js
+@@ -165,6 +165,9 @@
+ * @returns absolute display spelling shared by target resolution and no-follow metadata.
+ */
+ function localDisplayPath(cwd, path) {
++	const direct = globalThis[Symbol.for("dsh.go.direct")];
++	cwd = direct?.toHost(cwd) ?? cwd;
++	path = direct?.toHost(path) ?? path;
+ 	const absoluteCwd = isAbsolute(cwd) ? cwd : `${process.cwd()}${sep}${cwd}`;
+ 	const raw = isAbsolute(path) ? path : `${absoluteCwd}${sep}${path}`;
+ 	const physicalSpelling = /(?:^|[\\/])\.\.(?:[\\/]|$)/u.test(raw) ? raw : resolve(cwd, path);
+@@ -182,10 +185,16 @@
+ async function resolveLocalTarget(cwd, path) {
+ 	if (path.trim().length === 0) throw new FsError("file_path must be a non-empty string", "FS_NOT_FOUND");
+ 	const displayPath = localDisplayPath(cwd, path);
++	const direct = globalThis[Symbol.for("dsh.go.direct")];
++	const checkDirect = (resolved) => {
++		if (direct && (direct.requiresProot(resolved) || !direct.containsExecutionPath(resolved))) throw new FsError("this file needs compatible launch; stop the engine and turn off Direct engine", "FS_IO_ERROR");
++		return resolved;
++	};
++	checkDirect(displayPath);
+ 	try {
+ 		return {
+ 			displayPath,
+-			targetKey: FsTargetKey(await realpath$1(displayPath))
++			targetKey: FsTargetKey(checkDirect(await realpath$1(displayPath)))
+ 		};
+ 	} catch (error) {
+ 		/* v8 ignore next -- Windows reports this case as ENOENT and repairs it in the ancestor walk below. */
+@@ -195,7 +204,7 @@
+ 	const missing = [basename(displayPath)];
+ 	let ancestor = dirname(displayPath);
+ 	while (true) try {
+-		const realAncestor = await realpath$1(ancestor);
++		const realAncestor = checkDirect(await realpath$1(ancestor));
+ 		/* v8 ignore next -- POSIX rejects this traversal; Windows normalizes parent segments before filesystem lookup. */
+ 		if (missing.includes("..")) throw new FsError(`cannot resolve "${displayPath}": parent traversal crosses a missing directory`, "FS_NOT_FOUND");
+ 		/* v8 ignore start -- native Windows coverage exercises this repair; POSIX reports ENOTDIR before this point. */
+@@ -205,7 +214,7 @@
+ 		/* v8 ignore stop */
+ 		return {
+ 			displayPath,
+-			targetKey: FsTargetKey(join(realAncestor, ...missing))
++			targetKey: FsTargetKey(checkDirect(join(realAncestor, ...missing)))
+ 		};
+ 	} catch (error) {
+ 		/* v8 ignore next -- native Windows coverage exercises the FsError raised by the repair above. */
+--- a/node_modules/@deepseek-ai/dsh-working-directory/lib/index.js
++++ b/node_modules/@deepseek-ai/dsh-working-directory/lib/index.js
+@@ -96,7 +96,8 @@
+ 	* @returns its effective absolute directory.
+ 	*/
+ 	get(session) {
+-		return this.workingDirectoryProjectionHandle.stateOf(session) ?? this.defaultDirectory;
++		const directory = this.workingDirectoryProjectionHandle.stateOf(session) ?? this.defaultDirectory;
++		return globalThis[Symbol.for("dsh.go.direct")]?.toHost(directory) ?? directory;
+ 	}
+ 	/**
+ 	* Validate the current directory and restore the original project when it disappeared.
+--- a/node_modules/@deepseek-ai/dsh-home-paths/lib/index.js
++++ b/node_modules/@deepseek-ai/dsh-home-paths/lib/index.js
+@@ -82,7 +82,8 @@
+ */
+ function resolveRoot(configured, env, envName, fallback) {
+ 	const fromEnv = env[envName];
+-	return resolve(expandHomePath(configured ?? (fromEnv !== void 0 && fromEnv.trim().length > 0 ? fromEnv : fallback())));
++	const path = resolve(expandHomePath(configured ?? (fromEnv !== void 0 && fromEnv.trim().length > 0 ? fromEnv : fallback())));
++	return globalThis[Symbol.for("dsh.go.direct")]?.toHost(path) ?? path;
+ }
+ /**
+ * Label one resolved user-data root symbolically for user-facing display.
+--- a/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js
++++ b/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js
+@@ -4738,7 +4738,7 @@
+ function anchorInsertedPluginNames(patches, file) {
+ 	const base = dirname(resolve(file));
+ 	const visit = (entry) => {
+-		if (typeof entry.name === "string" && (isAbsolute(entry.name) || entry.name.startsWith("./") || entry.name.startsWith("../"))) entry.name = pathToFileURL(resolve(base, entry.name)).href;
++		if (typeof entry.name === "string" && (isAbsolute(entry.name) || entry.name.startsWith("./") || entry.name.startsWith("../"))) entry.name = pathToFileURL(globalThis[Symbol.for("dsh.go.direct")]?.toHost(resolve(base, entry.name)) ?? resolve(base, entry.name)).href;
+ 		if (entry.group && Array.isArray(entry.config)) entry.config.forEach(visit);
+ 	};
+ 	for (const patch of patches) patch.insert?.forEach(visit);
+--- a/node_modules/@deepseek-ai/dsh-sandbox/lib/index.js
++++ b/node_modules/@deepseek-ai/dsh-sandbox/lib/index.js
+@@ -242,6 +242,7 @@
+ *   outcome; inventing a fallback would grant a path the caller never named).
+ */
+ function canonicalPath(path) {
++	path = globalThis[Symbol.for("dsh.go.direct")]?.toHost(path) ?? path;
+ 	try {
+ 		return realpathSync.native(path);
+ 	} catch {
+--- a/node_modules/@deepseek-ai/dsh-skill-filesystem/lib/index.js
++++ b/node_modules/@deepseek-ai/dsh-skill-filesystem/lib/index.js
+@@ -75,13 +75,13 @@
+ 		this.includeDefaultRoots = config.includeDefaultRoots ?? true;
+ 		this.dshHome = resolveDshHome(config.dshHome);
+ 		this.agentsHome = resolveAgentsHome(config.agentsHome);
+-		this.customSkillDirs = (config.customSkillDirs ?? []).map((root) => resolve(root));
++		this.customSkillDirs = (config.customSkillDirs ?? []).map((root) => globalThis[Symbol.for("dsh.go.direct")]?.toHost(resolve(root)) ?? resolve(root));
+ 		this.watchManager = new SkillWatchManager(ctx, control.invalidate, resolveWatchConfig(config));
+ 		control.signal.addEventListener("abort", () => {
+ 			this.dispose();
+ 		}, { once: true });
+ 		const bundledSkillDir = config.bundledSkillDir ?? (this.includeDefaultRoots ? process.env.DSH_BUNDLED_SKILL_DIR : void 0);
+-		this.bundledSkillDir = bundledSkillDir === void 0 ? void 0 : resolve(bundledSkillDir);
++		this.bundledSkillDir = bundledSkillDir === void 0 ? void 0 : globalThis[Symbol.for("dsh.go.direct")]?.toHost(resolve(bundledSkillDir)) ?? resolve(bundledSkillDir);
+ 	}
+ 	/**
+ 	* Discover local skill summaries for a cwd-sensitive workspace.
+@@ -160,7 +160,7 @@
+ 	async roots(cwd) {
+ 		const roots = [];
+ 		if (this.includeDefaultRoots && cwd !== void 0) {
+-			const projectRoot = await findProjectRoot(resolve(cwd), optionalFileSystem(this.ctx));
++			const projectRoot = await findProjectRoot(globalThis[Symbol.for("dsh.go.direct")]?.toHost(resolve(cwd)) ?? resolve(cwd), optionalFileSystem(this.ctx));
+ 			roots.push({
+ 				path: join(projectRoot, ".dsh/skills"),
+ 				source: "project-dsh",
+--- a/node_modules/@deepseek-ai/dsh-api-session-controller/lib/index.js
++++ b/node_modules/@deepseek-ai/dsh-api-session-controller/lib/index.js
+@@ -416,7 +416,8 @@
+ 	}
+ 	async createAgent(sessionId, cwd, composition) {
+ 		try {
+-			await mkdir(cwd, { recursive: true });
++			const direct = globalThis[Symbol.for("dsh.go.direct")];
++			await mkdir(direct ? await direct.prepareDirectory(cwd) : cwd, { recursive: true });
+ 		} catch (error) {
+ 			throw new Error(`failed to ensure project directory "${cwd}": ${String(error)}`, { cause: error });
+ 		}

@@ -1,0 +1,149 @@
+# strict portion of provider-discovery-headers.diff; drifted files ride the ios-common-merge-* rebase patches
+--- a/node_modules/@deepseek-ai/dsh-llm/lib/index.js
++++ b/node_modules/@deepseek-ai/dsh-llm/lib/index.js
+@@ -1874,12 +1874,14 @@
+ 	let _listProviders_decorators;
+ 	let _listConfigurableProviders_decorators;
+ 	let _remoteDiscoverModels_decorators;
++	let _remoteDiscoverModelsWithHeaders_decorators;
+ 	return class LlmRuntime extends _classSuper {
+ 		static {
+ 			const _metadata = typeof Symbol === "function" && Symbol.metadata ? Object.create(_classSuper[Symbol.metadata] ?? null) : void 0;
+ 			_listProviders_decorators = [Remote];
+ 			_listConfigurableProviders_decorators = [Remote];
+ 			_remoteDiscoverModels_decorators = [Remote("discoverModels")];
++			_remoteDiscoverModelsWithHeaders_decorators = [Remote("discoverModelsWithHeaders")];
+ 			__esDecorate(this, null, _listProviders_decorators, {
+ 				kind: "method",
+ 				name: "listProviders",
+@@ -1910,6 +1912,17 @@
+ 				access: {
+ 					has: (obj) => "remoteDiscoverModels" in obj,
+ 					get: (obj) => obj.remoteDiscoverModels
++				},
++				metadata: _metadata
++			}, null, _instanceExtraInitializers);
++			__esDecorate(this, null, _remoteDiscoverModelsWithHeaders_decorators, {
++				kind: "method",
++				name: "remoteDiscoverModelsWithHeaders",
++				static: false,
++				private: false,
++				access: {
++					has: (obj) => "remoteDiscoverModelsWithHeaders" in obj,
++					get: (obj) => obj.remoteDiscoverModelsWithHeaders
+ 				},
+ 				metadata: _metadata
+ 			}, null, _instanceExtraInitializers);
+@@ -2143,6 +2156,17 @@
+ 					...request.baseURL === void 0 ? {} : { baseURL: request.baseURL }
+ 				}, { cause: error });
+ 			}
++		}
++		/**
++		* Interrogate a draft with explicit request headers. A separate Remote entry
++		* lets older Hosts reject this capability instead of stripping the field.
++		* @param settingsNs - namespace whose registered discovery serves this draft.
++		* @param request - endpoint, protocol, one-shot credential and request headers.
++		* @param signal - caller cancellation supplied by the Remote carrier.
++		* @returns advertised models in endpoint order.
++		*/
++		remoteDiscoverModelsWithHeaders(settingsNs, request, signal) {
++			return this.remoteDiscoverModels(settingsNs, request, signal);
+ 		}
+ 		/**
+ 		* Resolve the retry policy captured when one provider route was registered.
+--- a/node_modules/@deepseek-ai/dsh-llm/lib/types/index.js
++++ b/node_modules/@deepseek-ai/dsh-llm/lib/types/index.js
+@@ -240,15 +240,18 @@
+     let _listProviders_decorators;
+     let _listConfigurableProviders_decorators;
+     let _remoteDiscoverModels_decorators;
++    let _remoteDiscoverModelsWithHeaders_decorators;
+     return class LlmRuntime extends _classSuper {
+         static {
+             const _metadata = typeof Symbol === "function" && Symbol.metadata ? Object.create(_classSuper[Symbol.metadata] ?? null) : void 0;
+             _listProviders_decorators = [Remote];
+             _listConfigurableProviders_decorators = [Remote];
+             _remoteDiscoverModels_decorators = [Remote('discoverModels')];
++            _remoteDiscoverModelsWithHeaders_decorators = [Remote('discoverModelsWithHeaders')];
+             __esDecorate(this, null, _listProviders_decorators, { kind: "method", name: "listProviders", static: false, private: false, access: { has: obj => "listProviders" in obj, get: obj => obj.listProviders }, metadata: _metadata }, null, _instanceExtraInitializers);
+             __esDecorate(this, null, _listConfigurableProviders_decorators, { kind: "method", name: "listConfigurableProviders", static: false, private: false, access: { has: obj => "listConfigurableProviders" in obj, get: obj => obj.listConfigurableProviders }, metadata: _metadata }, null, _instanceExtraInitializers);
+             __esDecorate(this, null, _remoteDiscoverModels_decorators, { kind: "method", name: "remoteDiscoverModels", static: false, private: false, access: { has: obj => "remoteDiscoverModels" in obj, get: obj => obj.remoteDiscoverModels }, metadata: _metadata }, null, _instanceExtraInitializers);
++            __esDecorate(this, null, _remoteDiscoverModelsWithHeaders_decorators, { kind: "method", name: "remoteDiscoverModelsWithHeaders", static: false, private: false, access: { has: obj => "remoteDiscoverModelsWithHeaders" in obj, get: obj => obj.remoteDiscoverModelsWithHeaders }, metadata: _metadata }, null, _instanceExtraInitializers);
+             if (_metadata) Object.defineProperty(this, Symbol.metadata, { enumerable: true, configurable: true, writable: true, value: _metadata });
+         }
+         adapters = (__runInitializers(this, _instanceExtraInitializers), new Map());
+@@ -528,6 +531,17 @@
+                     ...request.baseURL === undefined ? {} : { baseURL: request.baseURL },
+                 }, { cause: error });
+             }
++        }
++        /**
++         * Interrogate a draft with explicit request headers. A separate Remote entry
++         * lets older Hosts reject this capability instead of stripping the field.
++         * @param settingsNs - namespace whose registered discovery serves this draft.
++         * @param request - endpoint, protocol, one-shot credential and request headers.
++         * @param signal - caller cancellation supplied by the Remote carrier.
++         * @returns advertised models in endpoint order.
++         */
++        remoteDiscoverModelsWithHeaders(settingsNs, request, signal) {
++            return this.remoteDiscoverModels(settingsNs, request, signal);
+         }
+         /**
+          * Resolve the retry policy captured when one provider route was registered.
+--- a/node_modules/@deepseek-ai/dsh-llm/lib/types/index.d.ts
++++ b/node_modules/@deepseek-ai/dsh-llm/lib/types/index.d.ts
+@@ -336,6 +336,15 @@
+      */
+     remoteDiscoverModels(settingsNs: string, request: LlmModelDiscoveryRequest, signal: AbortSignal): Promise<LlmDiscoveredModel[]>;
+     /**
++     * Interrogate a draft with explicit request headers. A separate Remote entry
++     * lets older Hosts reject this capability instead of stripping the field.
++     * @param settingsNs - namespace whose registered discovery serves this draft.
++     * @param request - endpoint, protocol, one-shot credential and request headers.
++     * @param signal - caller cancellation supplied by the Remote carrier.
++     * @returns advertised models in endpoint order.
++     */
++    remoteDiscoverModelsWithHeaders(settingsNs: string, request: LlmModelDiscoveryRequest, signal: AbortSignal): Promise<LlmDiscoveredModel[]>;
++    /**
+      * Resolve the retry policy captured when one provider route was registered.
+      * @param provider - registered provider route to inspect.
+      * @returns the provider-owned policy, with normal defaults already resolved.
+--- a/node_modules/@deepseek-ai/dsh-llm/lib/types/types.d.ts
++++ b/node_modules/@deepseek-ai/dsh-llm/lib/types/types.d.ts
+@@ -292,6 +292,11 @@
+     api?: string;
+     /** Credential for this interrogation alone; the harness never stores it. */
+     apiKey?: string;
++    /** Request headers for this interrogation only; omission uses the stored profile, and an empty list clears it. */
++    headers?: Array<{
++        name: string;
++        value: string;
++    }>;
+ }
+ /** Provider-side discovery request with operation-local cancellation attached. */
+ export interface LlmModelDiscoveryOperation extends LlmModelDiscoveryRequest {
+--- a/node_modules/@deepseek-ai/dsh-llm/lib/typert.remote-client.d.ts
++++ b/node_modules/@deepseek-ai/dsh-llm/lib/typert.remote-client.d.ts
+@@ -9,11 +9,13 @@
+ declare module '@deepseek-ai/dsh-typert-protocol' {
+   interface TypertRemoteNamespace$6c6c6d {
+     discoverModels: (settingsNs: string, request: LlmModelDiscoveryRequest, signal?: AbortSignal) => Promise<RemoteResult<LlmDiscoveredModel[]>>
++    discoverModelsWithHeaders: (settingsNs: string, request: LlmModelDiscoveryRequest, signal?: AbortSignal) => Promise<RemoteResult<LlmDiscoveredModel[]>>
+     listConfigurableProviders: () => Promise<RemoteResult<LlmConfigurableProvider[]>>
+     listProviders: () => Promise<RemoteResult<LlmProviderInfo[]>>
+   }
+   interface TypertRemoteMap {
+     'llm/discoverModels': (settingsNs: string, request: LlmModelDiscoveryRequest, signal?: AbortSignal) => Promise<RemoteResult<LlmDiscoveredModel[]>>
++    'llm/discoverModelsWithHeaders': (settingsNs: string, request: LlmModelDiscoveryRequest, signal?: AbortSignal) => Promise<RemoteResult<LlmDiscoveredModel[]>>
+     'llm/listConfigurableProviders': () => Promise<RemoteResult<LlmConfigurableProvider[]>>
+     'llm/listProviders': () => Promise<RemoteResult<LlmProviderInfo[]>>
+   }
+@@ -24,6 +26,7 @@
+ 
+ export declare const TYPERT_REMOTE: TypertRemoteInfo<{
+   readonly 'llm/discoverModels': TypertRemoteMethod<{ readonly 'settingsNs': string; readonly 'request': LlmModelDiscoveryRequest }, LlmDiscoveredModel[]>
++  readonly 'llm/discoverModelsWithHeaders': TypertRemoteMethod<{ readonly 'settingsNs': string; readonly 'request': LlmModelDiscoveryRequest }, LlmDiscoveredModel[]>
+   readonly 'llm/listConfigurableProviders': TypertRemoteMethod<{  }, LlmConfigurableProvider[]>
+   readonly 'llm/listProviders': TypertRemoteMethod<{  }, LlmProviderInfo[]>
+ }>

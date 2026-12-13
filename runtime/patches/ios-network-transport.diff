@@ -1,0 +1,43 @@
+# exact rebase of ios-network-transport.diff from rc5-ios-seam-review/candidates/network-transport-rebased.diff (three-way onto the post-common state).
+--- a/node_modules/@deepseek-ai/dsh-http-proxy/lib/index.js
++++ b/node_modules/@deepseek-ai/dsh-http-proxy/lib/index.js
+@@ -394,7 +394,39 @@
+ * @param options - optional dispatcher overrides; `allowH2` unset keeps undici's own default.
+ * @returns the dispatcher to install, owning every per-origin agent its factory created.
+ */
++function iosNetwork() {
++	if (process.platform !== "ios" && globalThis[Symbol.for("dsh.go.ios.sim")] !== true) return void 0;
++	const network = globalThis[Symbol.for("dsh.go.ios.net")];
++	if (!network) throw Object.assign(new Error("iOS network preload is required"), { code: "ERR_IOS_NET_PRELOAD_MISSING" });
++	return network;
++}
+ async function createPolicyDispatcher(policy, options = {}) {
++	const network = iosNetwork();
++	if (network) {
++		const dispatchers = new Map();
++		let closed = false;
++		return {
++			dispatch(options, handler) {
++				if (closed) {
++					const error = Object.assign(new Error("HTTP transport is closed"), { code: "UND_ERR_CLOSED" });
++					queueMicrotask(() => {
++						if (typeof handler.onResponseError === "function") handler.onResponseError(null, error);
++						else handler.onError(error);
++					});
++					return false;
++				}
++				const proxy = proxyForUrl(policy, new URL(options.origin));
++				let dispatcher = dispatchers.get(proxy);
++				if (!dispatcher) {
++					dispatcher = network.createDispatcher({ proxyEnv: proxy === void 0 ? {} : { http_proxy: proxy, https_proxy: proxy, no_proxy: "" } });
++					dispatchers.set(proxy, dispatcher);
++				}
++				return dispatcher.dispatch(options, handler);
++			},
++			close() { closed = true; return Promise.all([...dispatchers.values()].map((dispatcher) => dispatcher.close())); },
++			destroy(error) { closed = true; return Promise.all([...dispatchers.values()].map((dispatcher) => dispatcher.destroy(error))); }
++		};
++	}
+ 	const { Agent, Pool, ProxyAgent } = await import("undici");
+ 	const h2 = h2Options(options);
+ 	return new Agent({

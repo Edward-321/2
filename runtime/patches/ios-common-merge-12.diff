@@ -1,0 +1,100 @@
+# exact rebase for the ios chain; derived from the semantic merge of the rc.1 common chain onto the rc.5 lock tree (rc5-*-resolved). source: the three-way merge of the rc.1 common chain onto the exact rc.5 lock tarball (rc5-*-resolved / rc5-threeway merged)
+--- a/node_modules/@deepseek-ai/dsh-mcp-client/lib/index.js
++++ b/node_modules/@deepseek-ai/dsh-mcp-client/lib/index.js
+@@ -1,9 +1,8 @@
+ import z from "@deepseek-ai/schemastery";
+ import { scopeOf } from "@deepseek-ai/dsh-scope";
+ import { MAX_TIMER_DELAY_MS } from "@deepseek-ai/dsh-timeout";
+-import { Client, StreamableHTTPClientTransport, specTypeSchemas } from "@modelcontextprotocol/client";
+-import { assertNever, deepEqualJson } from "@deepseek-ai/dsh-util-values";
+-import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
++import { Client, ProtocolError, SdkError, SdkErrorCode, StreamableHTTPClientTransport, specTypeSchemas } from "@modelcontextprotocol/client";
++import { assertNever, deepEqualJson } from "@deepseek-ai/dsh-util-values";import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
+ import { scrubbedParentEnv } from "@deepseek-ai/dsh-subprocess";
+ import { createHash } from "node:crypto";
+ import { isDeepStrictEqual } from "node:util";
+@@ -494,6 +493,7 @@
+ 						arguments: args
+ 					}, {
+ 						signal: AbortSignal.any([execution.signal, opts.signal]),
++						...(opts.dshGoPhoneCaller && execution.phoneCaller !== void 0 && client.getServerCapabilities()?.experimental?.["dsh-go/phone-caller"]?.v === 1) ? { _meta: { ["dsh-go/phone-caller"]: { v: 1, ...execution.phoneCaller, callId: execution.callId, ...(client.getServerCapabilities()?.experimental?.["dsh-go/phone-caller"]?.runLifecycle === 1 ? { runLifecycle: 1 } : {}) } } } : {},
+ 						timeout: opts.toolCallTimeoutMs,
+ 						toolDefinition: tool
+ 					});
+@@ -859,7 +859,44 @@
+ 	let settling = Promise.resolve();
+ 	let reconnectTimer;
+ 	let failedAttempts = 0;
+-	let closureFailure;
++const removePhoneEnd = opts.dshGoPhoneCaller ? ctx.on("dsh-go/phone-run-end", ({ sessionId, runId, completion }) => {
++		const run = phoneRuns.get(phoneKey({ sessionId, runId }));
++		if (run === void 0 || run.completion !== void 0) return;
++		run.completion = completion;
++		deliverPhoneEnds();
++	}) : void 0;
++	const phoneEndUndelivered = new Set([SdkErrorCode.NotConnected, SdkErrorCode.ConnectionClosed, SdkErrorCode.SendFailed, SdkErrorCode.RequestTimeout]);
++	function schedulePhoneEndRetry() {
++		if (disposed || phoneEndRetryTimer !== void 0 || client === void 0 || connectedAt === void 0) return;
++		phoneEndRetryTimer = setTimeout(() => {
++			phoneEndRetryTimer = void 0;
++			deliverPhoneEnds();
++		}, 1000);
++		phoneEndRetryTimer.unref();
++	}
++	function deliverPhoneEnds() {
++		const generation = client;
++		if (disposed || generation === void 0 || connectedAt === void 0 || generation.getServerCapabilities()?.experimental?.["dsh-go/phone-caller"]?.runLifecycle !== 1) return;
++		for (const [key, run] of phoneRuns) {
++			if (run.completion === void 0 || run.sending) continue;
++			run.sending = true;
++			generation.request({ method: "dsh-go/phone-run-end", params: { v: 1, sessionId: run.sessionId, runId: run.runId, completion: run.completion } }, specTypeSchemas.EmptyResult, { timeout: config.toolCallTimeoutMs }).then(() => {
++				if (phoneRuns.get(key) === run) phoneRuns.delete(key);
++			}, (error) => {
++				run.sending = false;
++				if (phoneRuns.get(key) !== run) return;
++				if (ProtocolError.isInstance(error) || SdkError.isInstance(error) && !phoneEndUndelivered.has(error.code)) {
++					phoneRuns.delete(key);
++					ctx.logger.warn(`${label}: phone run end refused: ${String(error)}`);
++					return;
++				}
++				ctx.logger.warn(`${label}: phone run end unacknowledged (${String(error)}); retained for retry`);
++				if (client !== generation) deliverPhoneEnds();
++				else schedulePhoneEndRetry();
++			});
++		}
++	}
++		let closureFailure;
+ 	let checkingCredentials;
+ 	let credentialsDirty = false;
+ 	const isCurrent = (record) => !disposed && current === record && !record.wire.lifetime.signal.aborted;
+@@ -1085,6 +1122,7 @@
+ 			ctx.logger.warn(`${label}: connection attempt failed: ${diagnostic(error, "startup")}`);
+ 			scheduleReconnect(diagnostic(error, "startup"));
+ 		}
++		deliverPhoneEnds();
+ 	}
+ 	settling = Promise.resolve().then(connectGeneration);
+ 	return {
+@@ -1116,7 +1154,13 @@
+ 		} },
+ 		async dispose() {
+ 			disposed = true;
+-			readiness.resolve({ error: /* @__PURE__ */ new Error("MCP client disposed") });
++removePhoneEnd?.();
++			if (phoneEndRetryTimer !== void 0) {
++				clearTimeout(phoneEndRetryTimer);
++				phoneEndRetryTimer = void 0;
++			}
++			phoneRuns.clear();
++						readiness.resolve({ error: /* @__PURE__ */ new Error("MCP client disposed") });
+ 			lifetime.abort(/* @__PURE__ */ new Error("MCP client disposed"));
+ 			stopTimers();
+ 			const record = current;
+@@ -1433,6 +1477,7 @@
+ });
+ const Config = z.union([z.object({
+ 	transport: z.const("stdio"),
++	dshGoPhoneCaller: z.boolean().default(false),
+ 	serverName: z.string().required().pattern(SERVER_NAME_PATTERN),
+ 	command: z.string().required(),
+ 	args: z.array(String).default([]),

@@ -1,0 +1,109 @@
+# exact rebase for the ios chain; derived from the semantic merge of the rc.1 common chain onto the rc.5 lock tree (rc5-*-resolved). source: the three-way merge of the rc.1 common chain onto the exact rc.5 lock tarball (rc5-*-resolved / rc5-threeway merged)
+--- a/node_modules/@deepseek-ai/dsh-api-session-controller/lib/typert.host.js
++++ b/node_modules/@deepseek-ai/dsh-api-session-controller/lib/typert.host.js
+@@ -1507,7 +1507,8 @@
+ }), z.record(z.string(), z.json()).readonly()).readonly(),
+ })]))
+ let _deepseek_ai_dsh_api_session_controller_session_prompt_parameter_0$schema$value
+-const _deepseek_ai_dsh_api_session_controller_session_prompt_parameter_0$schema = () => (_deepseek_ai_dsh_api_session_controller_session_prompt_parameter_0$schema$value ??= z.object({
++const _deepseek_ai_dsh_api_session_controller_session_prompt_parameter_0$schema = () => (_deepseek_ai_dsh_api_session_controller_session_prompt_parameter_0$schema$value ??= z.union([z.object({
++  'kind': z.literal("user").optional().readonly(),
+   'requestId': z.string().readonly().describe('Client-minted identity persisted on the accepted inbox input, including empty continuation.'),
+   'sessionId': z.string().readonly(),
+   'mode': z.union([z.literal("queue"), z.literal("steer")]).readonly(),
+@@ -1524,7 +1525,18 @@
+   'receiptId': z.string().readonly(),
+ })])).readonly().describe('Non-whitespace text or attachments; an empty array continues an eligible failed idle Session.'),
+   'clientTimeZone': z.string().readonly().optional(),
+-}))
++}), z.object({
++  'kind': z.literal("companion-screen-line").readonly(),
++  'sessionId': z.string().readonly(),
++  'id': z.string().readonly(),
++  'text': z.string().readonly(),
++  'saidAtUtc': z.number().readonly(),
++  'saw': z.string().readonly().optional(),
++  'source': z.object({
++  'provider': z.string().readonly(),
++  'model': z.string().readonly(),
++}).readonly(),
++})]))
+ let _deepseek_ai_dsh_api_session_controller_session_prompt_result$schema$value
+ const _deepseek_ai_dsh_api_session_controller_session_prompt_result$schema = () => (_deepseek_ai_dsh_api_session_controller_session_prompt_result$schema$value ??= z.object({
+   'accepted': z.literal(true).readonly(),
+@@ -1795,7 +1807,8 @@
+   'sessionId': z.string().readonly(),
+ }))
+ let _deepseek_ai_dsh_api_session_controller_session_prompt_parameter_0_strict$schema$value
+-const _deepseek_ai_dsh_api_session_controller_session_prompt_parameter_0_strict$schema = () => (_deepseek_ai_dsh_api_session_controller_session_prompt_parameter_0_strict$schema$value ??= z.strictObject({
++const _deepseek_ai_dsh_api_session_controller_session_prompt_parameter_0_strict$schema = () => (_deepseek_ai_dsh_api_session_controller_session_prompt_parameter_0_strict$schema$value ??= z.union([z.strictObject({
++  'kind': z.literal("user").optional().readonly(),
+   'requestId': z.string().readonly().describe('Client-minted identity persisted on the accepted inbox input, including empty continuation.'),
+   'sessionId': z.string().readonly(),
+   'mode': z.union([z.literal("queue"), z.literal("steer")]).readonly(),
+@@ -1812,7 +1825,18 @@
+   'receiptId': z.string().readonly(),
+ })])).readonly().describe('Non-whitespace text or attachments; an empty array continues an eligible failed idle Session.'),
+   'clientTimeZone': z.string().readonly().optional(),
+-}))
++}), z.strictObject({
++  'kind': z.literal("companion-screen-line").readonly(),
++  'sessionId': z.string().readonly(),
++  'id': z.string().readonly(),
++  'text': z.string().readonly(),
++  'saidAtUtc': z.number().readonly(),
++  'saw': z.string().readonly().optional(),
++  'source': z.strictObject({
++  'provider': z.string().readonly(),
++  'model': z.string().readonly(),
++}).readonly(),
++})]))
+ let _deepseek_ai_dsh_api_session_controller_session_rename_parameter_0_strict$schema$value
+ const _deepseek_ai_dsh_api_session_controller_session_rename_parameter_0_strict$schema = () => (_deepseek_ai_dsh_api_session_controller_session_rename_parameter_0_strict$schema$value ??= z.strictObject({
+   'sessionId': z.string().readonly(),
+@@ -2417,24 +2441,24 @@
+     },
+     'session/prompt': {
+       service: 'sessionController',
+-      description: 'Admit one prompt after explicitly resuming its Session.',
++      description: 'Admit a user prompt, or an already-spoken full-companion line from the host owner.',
+       invocation: { kind: 'direct' },
+       parameters: [
+         {
+           name: 'request',
+-          description: 'Session identity, prompt content, source metadata, and delivery mode.',
++          description: 'Ordinary prompt fields, or a disjoint companion-screen-line request without user content.',
+           source: 'json',
+           codec: {
+             mode: 'strict',
+             typeSymbol: '@deepseek-ai/dsh-api-session-controller/types#SessionPromptRequest',
+             create: _deepseek_ai_dsh_api_session_controller_session_prompt_parameter_0$schema,
+-            jsonSchema: {"type":"object","properties":{"requestId":{"type":"string","description":"Client-minted identity persisted on the accepted inbox input, including empty continuation."},"sessionId":{"type":"string"},"mode":{"type":"string","enum":["queue","steer"]},"content":{"type":"array","items":{"oneOf":[{"type":"object","properties":{"type":{"type":"string","const":"text"},"text":{"type":"string"}},"required":["type","text"],"additionalProperties":true},{"type":"object","properties":{"type":{"type":"string","const":"image"},"mediaType":{"type":"string","enum":["image/png","image/jpeg","image/webp","image/gif"]},"data":{"type":"string"},"name":{"type":"string"}},"required":["type","mediaType","data"],"additionalProperties":true},{"type":"object","properties":{"type":{"type":"string","const":"file"},"receiptId":{"type":"string"}},"required":["type","receiptId"],"additionalProperties":true}]},"description":"Non-whitespace text or attachments; an empty array continues an eligible failed idle Session."},"clientTimeZone":{"type":"string"}},"required":["requestId","sessionId","mode","content"],"additionalProperties":true},
++            jsonSchema: {"oneOf":[{"type":"object","properties":{"kind":{"type":"string","const":"user"},"requestId":{"type":"string","description":"Client-minted identity persisted on the accepted inbox input, including empty continuation."},"sessionId":{"type":"string"},"mode":{"type":"string","enum":["queue","steer"]},"content":{"type":"array","items":{"oneOf":[{"type":"object","properties":{"type":{"type":"string","const":"text"},"text":{"type":"string"}},"required":["type","text"],"additionalProperties":true},{"type":"object","properties":{"type":{"type":"string","const":"image"},"mediaType":{"type":"string","enum":["image/png","image/jpeg","image/webp","image/gif"]},"data":{"type":"string"},"name":{"type":"string"}},"required":["type","mediaType","data"],"additionalProperties":true},{"type":"object","properties":{"type":{"type":"string","const":"file"},"receiptId":{"type":"string"}},"required":["type","receiptId"],"additionalProperties":true}]},"description":"Non-whitespace text or attachments; an empty array continues an eligible failed idle Session."},"clientTimeZone":{"type":"string"}},"required":["requestId","sessionId","mode","content"],"additionalProperties":true},{"type":"object","properties":{"kind":{"type":"string","const":"companion-screen-line"},"sessionId":{"type":"string"},"id":{"type":"string"},"text":{"type":"string"},"saidAtUtc":{"type":"number"},"saw":{"type":"string"},"source":{"type":"object","properties":{"provider":{"type":"string"},"model":{"type":"string"}},"required":["provider","model"],"additionalProperties":true}},"required":["kind","sessionId","id","text","saidAtUtc","source"],"additionalProperties":true}]},
+           },
+           strictCodec: {
+             mode: 'strict',
+             typeSymbol: '@deepseek-ai/dsh-api-session-controller/types#SessionPromptRequest',
+             create: _deepseek_ai_dsh_api_session_controller_session_prompt_parameter_0_strict$schema,
+-            jsonSchema: {"type":"object","properties":{"requestId":{"type":"string","description":"Client-minted identity persisted on the accepted inbox input, including empty continuation."},"sessionId":{"type":"string"},"mode":{"type":"string","enum":["queue","steer"]},"content":{"type":"array","items":{"oneOf":[{"type":"object","properties":{"type":{"type":"string","const":"text"},"text":{"type":"string"}},"required":["type","text"],"additionalProperties":false},{"type":"object","properties":{"type":{"type":"string","const":"image"},"mediaType":{"type":"string","enum":["image/png","image/jpeg","image/webp","image/gif"]},"data":{"type":"string"},"name":{"type":"string"}},"required":["type","mediaType","data"],"additionalProperties":false},{"type":"object","properties":{"type":{"type":"string","const":"file"},"receiptId":{"type":"string"}},"required":["type","receiptId"],"additionalProperties":false}]},"description":"Non-whitespace text or attachments; an empty array continues an eligible failed idle Session."},"clientTimeZone":{"type":"string"}},"required":["requestId","sessionId","mode","content"],"additionalProperties":false},
++            jsonSchema: {"oneOf":[{"type":"object","properties":{"kind":{"type":"string","const":"user"},"requestId":{"type":"string","description":"Client-minted identity persisted on the accepted inbox input, including empty continuation."},"sessionId":{"type":"string"},"mode":{"type":"string","enum":["queue","steer"]},"content":{"type":"array","items":{"oneOf":[{"type":"object","properties":{"type":{"type":"string","const":"text"},"text":{"type":"string"}},"required":["type","text"],"additionalProperties":false},{"type":"object","properties":{"type":{"type":"string","const":"image"},"mediaType":{"type":"string","enum":["image/png","image/jpeg","image/webp","image/gif"]},"data":{"type":"string"},"name":{"type":"string"}},"required":["type","mediaType","data"],"additionalProperties":false},{"type":"object","properties":{"type":{"type":"string","const":"file"},"receiptId":{"type":"string"}},"required":["type","receiptId"],"additionalProperties":false}]},"description":"Non-whitespace text or attachments; an empty array continues an eligible failed idle Session."},"clientTimeZone":{"type":"string"}},"required":["requestId","sessionId","mode","content"],"additionalProperties":false},{"type":"object","properties":{"kind":{"type":"string","const":"companion-screen-line"},"sessionId":{"type":"string"},"id":{"type":"string"},"text":{"type":"string"},"saidAtUtc":{"type":"number"},"saw":{"type":"string"},"source":{"type":"object","properties":{"provider":{"type":"string"},"model":{"type":"string"}},"required":["provider","model"],"additionalProperties":false}},"required":["kind","sessionId","id","text","saidAtUtc","source"],"additionalProperties":false}]},
+           },
+         },
+       ],
+@@ -3801,7 +3825,15 @@
+           },
+           {
+             "name": "SessionPromptRequest",
+-            "declaration": "export interface SessionPromptRequest {\n    readonly requestId: SessionRequestId;\n    readonly sessionId: SessionId;\n    readonly mode: 'queue' | 'steer';\n    readonly content: readonly PromptContentPart[];\n    readonly clientTimeZone?: string;\n}"
++            "declaration": "export type SessionPromptRequest = SessionUserPromptRequest | SessionCompanionScreenLineRequest;"
++          },
++          {
++            "name": "SessionUserPromptRequest",
++            "declaration": "export interface SessionUserPromptRequest {\n    readonly kind?: 'user';\n    readonly requestId: SessionRequestId;\n    readonly sessionId: SessionId;\n    readonly mode: 'queue' | 'steer';\n    readonly content: readonly PromptContentPart[];\n    readonly clientTimeZone?: string;\n}"
++          },
++          {
++            "name": "SessionCompanionScreenLineRequest",
++            "declaration": "export interface SessionCompanionScreenLineRequest {\n    readonly kind: 'companion-screen-line';\n    readonly sessionId: SessionId;\n    readonly id: string;\n    readonly text: string;\n    readonly saidAtUtc: number;\n    readonly saw?: string;\n    readonly source: { readonly provider: string; readonly model: string; };\n}"
+           },
+           {
+             "name": "SessionPromptValue",

@@ -1,0 +1,35 @@
+# exact rebase for the ios chain; derived from the semantic merge of the rc.1 common chain onto the rc.5 lock tree (rc5-*-resolved). source: the three-way merge of the rc.1 common chain onto the exact rc.5 lock tarball (rc5-*-resolved / rc5-threeway merged)
+--- a/node_modules/@deepseek-ai/dsh-api-session-controller/lib/types/types.d.ts
++++ b/node_modules/@deepseek-ai/dsh-api-session-controller/lib/types/types.d.ts
+@@ -311,8 +311,20 @@
+ export interface SessionForkValue {
+     readonly sessionId: SessionId;
+ }
+-/** Session prompt request. */
+-export interface SessionPromptRequest {
++/** A user prompt or an owner-authored, already-spoken companion line. */
++export type SessionPromptRequest = SessionUserPromptRequest | SessionCompanionScreenLineRequest;
++export interface SessionCompanionScreenLineRequest {
++    readonly kind: 'companion-screen-line';
++    readonly sessionId: SessionId;
++    readonly id: string;
++    readonly text: string;
++    readonly saidAtUtc: number;
++    readonly saw?: string;
++    readonly source: { readonly provider: string; readonly model: string; };
++}
++/** Ordinary user prompt; omission of kind preserves the existing wire contract. */
++export interface SessionUserPromptRequest {
++    readonly kind?: 'user';
+     /** Client-minted identity persisted on the accepted inbox input, including empty continuation. */
+     readonly requestId: SessionRequestId;
+     readonly sessionId: SessionId;
+@@ -321,7 +333,7 @@
+     readonly content: readonly PromptContentPart[];
+     readonly clientTimeZone?: string;
+ }
+-/** Receipt after one prompt enters the target Agent inbox. */
++/** Admission acknowledgement; companion lines can be queued or silently dropped with their retired owner. */
+ export interface SessionPromptValue {
+     readonly accepted: true;
+ }

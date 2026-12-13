@@ -1,0 +1,120 @@
+# exact rebase for the ios chain; derived from the semantic merge of the rc.1 common chain onto the rc.5 lock tree (rc5-*-resolved). source: the three-way merge of the rc.1 common chain onto the exact rc.5 lock tarball (rc5-*-resolved / rc5-threeway merged)
+--- a/node_modules/@earendil-works/pi-ai/dist/api/openai-completions.js
++++ b/node_modules/@earendil-works/pi-ai/dist/api/openai-completions.js
+@@ -16,6 +16,7 @@
+ import { appendGrammarToolInputJsonDelta, closeGrammarToolInputJson, createGrammarToolInputProperties, getGrammarToolInput, getJsonSchemaToolParameters, resolveGrammarConstrainedSampling, resolveJsonSchemaStrictSampling, } from "./constrained-sampling.js";
+ import { buildCopilotDynamicHeaders, hasCopilotVisionInput } from "./github-copilot-headers.js";
+ import { appendOpenAIReasoningDetail, decodeLegacyToolCallReasoningDetail, decodeThinkingSignature, encodeThinkingSignature, OPENAI_COMPLETIONS_REASONING_FIELDS, parseOpenAIReasoningDetail, } from "./openai-completions-reasoning.js";
++import { cumulativeOpenAIUsage } from "./openai-responses-shared.js";
+ import { clampOpenAIPromptCacheKey } from "./openai-prompt-cache.js";
+ import { buildBaseOptions, clampThinkingBudgetToAnswerRoom, resolveSamplingParams, thinkingBudgetForLevel, } from "./simple-options.js";
+ import { transformMessages } from "./transform-messages.js";
+@@ -280,6 +281,8 @@
+                 }
+                 return { block, state };
+             };
++            const observeUsage = cumulativeOpenAIUsage();
++            let lastUsage;
+             for await (const chunk of openaiStream) {
+                 await options?.onProviderStreamEvent?.(chunk, model);
+                 if (!chunk || typeof chunk !== "object")
+@@ -290,17 +293,18 @@
+                 if (typeof chunk.model === "string" && chunk.model.length > 0 && chunk.model !== model.id) {
+                     output.responseModel ||= chunk.model;
+                 }
+-                if (chunk.usage) {
+-                    output.usage = parseChunkUsage(chunk.usage, model);
+-                }
+                 const choice = Array.isArray(chunk.choices) ? chunk.choices[0] : undefined;
++                // Some compatible providers attach usage to the choice instead.
++                const usage = chunk.usage ?? choice?.usage;
++                if (usage || chunk.id) {
++                    const current = observeUsage(chunk.id, usage);
++                    if (current !== lastUsage) {
++                        output.usage = parseChunkUsage(current ?? {}, model);
++                        lastUsage = current;
++                    }
++                }
+                 if (!choice)
+                     continue;
+-                // Fallback: some providers (e.g., Moonshot) return usage
+-                // in choice.usage instead of the standard chunk.usage
+-                if (!chunk.usage && choice.usage) {
+-                    output.usage = parseChunkUsage(choice.usage, model);
+-                }
+                 if (isOpenRouter) {
+                     nativeFinishReason = readOpenRouterNativeFinishReason(choice) ?? nativeFinishReason;
+                 }
+@@ -380,6 +384,9 @@
+                     if (choice?.delta?.tool_calls) {
+                         for (const toolCall of choice.delta.tool_calls) {
+                             const { block, state } = ensureToolCallBlock(toolCall);
++                            const signature = toolCall.extra_content?.google?.thought_signature;
++                            if (compat.googleToolSignatures && !block.thoughtSignature && typeof signature === "string" && signature.length > 0)
++                                block.thoughtSignature = signature;
+                             if (!block.id && toolCall.id) {
+                                 block.id = toolCall.id;
+                                 toolCallBlocksById.set(toolCall.id, block);
+@@ -970,6 +977,9 @@
+                     return {
+                         id: tc.id,
+                         type: "function",
++                        ...(compat.googleToolSignatures && tc.thoughtSignature && !parseLegacyEncryptedReasoningDetail(tc.thoughtSignature)
++                            ? { extra_content: { google: { thought_signature: tc.thoughtSignature } } }
++                            : {}),
+                         function: {
+                             name: tc.name,
+                             arguments: JSON.stringify(tc.arguments),
+@@ -1200,6 +1210,32 @@
+     const isAntLing = provider === "ant-ling" || baseUrl.includes("api.ant-ling.com");
+     const isCerebras = provider === "cerebras" || baseUrl.includes("cerebras.ai");
+     const isDeepSeek = provider === "deepseek" || baseUrl.toLowerCase().includes("deepseek.com");
++    // Google's OpenAI endpoint and Mistral's native endpoint reject store.
++    // Keep other compatibility defaults and explicit model.compat overrides.
++    let isGoogleOpenAI = false;
++    let isMistralNative = false;
++    let isDashScopeOpenAI = false;
++    try {
++        const url = new URL(baseUrl);
++        isGoogleOpenAI = url.protocol === "https:" &&
++            url.hostname === "generativelanguage.googleapis.com" && url.port === "" &&
++            (url.pathname === "/v1beta/openai" || url.pathname === "/v1beta/openai/");
++        isMistralNative = url.protocol === "https:" &&
++            url.hostname === "api.mistral.ai" && url.port === "" &&
++            (url.pathname === "/v1" || url.pathname === "/v1/");
++        // DashScope/Qianwen Chat uses system instructions, including on reasoning models.
++        isDashScopeOpenAI = url.protocol === "https:" && url.port === "" &&
++            (((url.hostname === "dashscope.aliyuncs.com" || url.hostname === "dashscope-intl.aliyuncs.com" ||
++                url.hostname === "cn-hongkong.dashscope.aliyuncs.com" ||
++                url.hostname === "maas.qianwenaiapi.com" || url.hostname === "cn-beijing.maas.qianwenaiapi.com" ||
++                /^[^.]+\.[^.]+\.maas\.aliyuncs\.com$/.test(url.hostname)) &&
++                (url.pathname === "/compatible-mode/v1" || url.pathname === "/compatible-mode/v1/")) ||
++                ((url.hostname === "coding.dashscope.aliyuncs.com" || url.hostname === "coding-intl.dashscope.aliyuncs.com") &&
++                    (url.pathname === "/v1" || url.pathname === "/v1/")));
++    }
++    catch {
++        // Leave invalid URL handling to the existing client path.
++    }
+     const isNonStandard = isNvidia ||
+         isCerebras ||
+         provider === "xai" ||
+@@ -1228,8 +1264,9 @@
+     const isOpenAI = provider === "openai" || baseUrl.includes("api.openai.com");
+     const cacheControlFormat = provider === "openrouter" && model.id.startsWith("anthropic/") ? "anthropic" : undefined;
+     return {
+-        supportsStore: !isNonStandard,
+-        supportsDeveloperRole: isOpenAI,
++        googleToolSignatures: isGoogleOpenAI,
++        supportsStore: !isNonStandard && !isGoogleOpenAI && !isMistralNative,
++        supportsDeveloperRole: !isDashScopeOpenAI && isOpenAI,
+         supportsReasoningEffort: !isGrok && !isZai && !isMoonshot && !isTogether && !isCloudflareAiGateway && !isNvidia && !isAntLing,
+         supportsUsageInStreaming: true,
+         supportsFinishReason: true,
+@@ -1280,6 +1317,7 @@
+     if (!model.compat)
+         return detected;
+     return {
++        googleToolSignatures: detected.googleToolSignatures,
+         supportsStore: model.compat.supportsStore ?? detected.supportsStore,
+         supportsDeveloperRole: model.compat.supportsDeveloperRole ?? detected.supportsDeveloperRole,
+         supportsReasoningEffort: model.compat.supportsReasoningEffort ?? detected.supportsReasoningEffort,

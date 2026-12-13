@@ -1,0 +1,70 @@
+# strict portion of phone-model-minimum-reasoning.diff; drifted files ride the ios-common-merge-* rebase patches
+--- a/node_modules/@deepseek-ai/dsh-llm/lib/types/types.d.ts
++++ b/node_modules/@deepseek-ai/dsh-llm/lib/types/types.d.ts
+@@ -400,6 +400,7 @@
+      * Adapter-configured default materialized into requests when callers omit
+      * an effort. Absence preserves the provider's own default.
+      */
++    readonly minimum?: { readonly effort: string; readonly maxTokens: number; readonly adaptive?: boolean };
+     defaultEffort?: ReasoningEffortId;
+ }
+ /**
+--- a/node_modules/@deepseek-ai/dsh-api-session-controller/lib/index.js
++++ b/node_modules/@deepseek-ai/dsh-api-session-controller/lib/index.js
+@@ -537,6 +537,7 @@
+ 						name: effort.name,
+ 						...effort.description === void 0 ? {} : { description: effort.description }
+ 					})),
++					...resolved.reasoning.minimum === void 0 ? {} : { minimum: resolved.reasoning.minimum },
+ 					...resolved.reasoning.defaultEffort === void 0 ? {} : { defaultEffort: resolved.reasoning.defaultEffort }
+ 				};
+ 				return {
+--- a/node_modules/@deepseek-ai/dsh-api-session-controller/lib/types/catalog.js
++++ b/node_modules/@deepseek-ai/dsh-api-session-controller/lib/types/catalog.js
+@@ -22,6 +22,7 @@
+                             name: effort.name,
+                             ...(effort.description === undefined ? {} : { description: effort.description }),
+                         })),
++                        ...(resolved.reasoning.minimum === undefined ? {} : { minimum: resolved.reasoning.minimum }),
+                         ...(resolved.reasoning.defaultEffort === undefined
+                             ? {}
+                             : { defaultEffort: resolved.reasoning.defaultEffort }),
+--- a/node_modules/@deepseek-ai/dsh-api-session-controller/lib/types/types.d.ts
++++ b/node_modules/@deepseek-ai/dsh-api-session-controller/lib/types/types.d.ts
+@@ -93,6 +93,7 @@
+ /** Selectable reasoning metadata for one exact model route. */
+ export interface ModelReasoning {
+     readonly efforts: readonly ModelReasoningEffort[];
++    readonly minimum?: { readonly effort: string; readonly maxTokens: number; readonly adaptive?: boolean };
+     readonly defaultEffort?: string;
+ }
+ /** One model displayed inside its provider group. */
+--- a/node_modules/@deepseek-ai/dsh-api-session-controller/lib/typert.host.js
++++ b/node_modules/@deepseek-ai/dsh-api-session-controller/lib/typert.host.js
+@@ -919,6 +919,7 @@
+   'name': z.string().readonly(),
+   'description': z.string().readonly().optional(),
+ })).readonly(),
++  'minimum': z.object({ 'effort': z.string(), 'maxTokens': z.number(), 'adaptive': z.boolean().optional() }).readonly().optional(),
+   'defaultEffort': z.string().readonly().optional(),
+ }).readonly().optional(),
+   'badge': z.object({
+@@ -3412,7 +3413,7 @@
+           },
+           {
+             "name": "ModelReasoning",
+-            "declaration": "export interface ModelReasoning {\n    readonly efforts: readonly ModelReasoningEffort[];\n    readonly defaultEffort?: string;\n}"
++            "declaration": "export interface ModelReasoning {\n    readonly efforts: readonly ModelReasoningEffort[];\n    readonly minimum?: { readonly effort: string; readonly maxTokens: number; readonly adaptive?: boolean };\n    readonly defaultEffort?: string;\n}"
+           },
+           {
+             "name": "ModelReasoningEffort",
+--- a/node_modules/@deepseek-ai/dsh-api-session-controller/lib/typert.remote-client.js
++++ b/node_modules/@deepseek-ai/dsh-api-session-controller/lib/typert.remote-client.js
+@@ -919,6 +919,7 @@
+   'name': z.string().readonly(),
+   'description': z.string().readonly().optional(),
+ })).readonly(),
++  'minimum': z.object({ 'effort': z.string(), 'maxTokens': z.number(), 'adaptive': z.boolean().optional() }).readonly().optional(),
+   'defaultEffort': z.string().readonly().optional(),
+ }).readonly().optional(),
+   'badge': z.object({

@@ -1,0 +1,37 @@
+# exact rebase for the ios chain; derived from the semantic merge of the rc.1 common chain onto the rc.5 lock tree (rc5-*-resolved). source: the three-way merge of the rc.1 common chain onto the exact rc.5 lock tarball (rc5-*-resolved / rc5-threeway merged)
+--- a/node_modules/@deepseek-ai/dsh-api-session-controller/lib/index.js
++++ b/node_modules/@deepseek-ai/dsh-api-session-controller/lib/index.js
+@@ -938,7 +938,7 @@
+ 					});
+ 					if (this.ctx.agents.get(agent.id) !== agent) throw new RemoteError("session/not-found", `session "${agent.id}" was disposed during prompt admission`, { sessionId: agent.id });
+ 					// A concurrent retry may have committed while attachment admission awaited.
+-					if (hasPromptRequest(agent, request.requestId)) return { accepted: true };
++					if (this.hasPromptRequest(agent.session, request.requestId)) return { accepted: true };
+ 					const binding = __addDisposableResource$5(env_2, this.ctx.fileUploads.bindPrompt(agent, admission.receiptIds, request.requestId), false);
+ 					if (request.mode === "steer") agent.steer(message);
+ 					else agent.followup(message);
+@@ -4215,6 +4215,24 @@
+ 		*/
+ 		async prompt(request, signal) {
+ 			signal.throwIfAborted();
++			if (request.kind === "companion-screen-line") {
++				const peer = this.ctx.invocation?.peer;
++				if (peer?.principal.kind !== "owner") throw new RemoteError("remote-access/denied", "Screen lines require the host owner", {
++					action: "session/prompt", reason: "owner-required"
++				});
++				const screenLines = this.ctx.get("dshGoCompanionScreenLines");
++				if (screenLines === void 0) throw new RemoteError("gateway/service-unavailable", "Companion screen lines are unavailable", {});
++				const { kind, ...line } = request;
++				let result;
++				try {
++					result = await screenLines.append(line, () => !signal.aborted && !peer.signal.aborted);
++				} catch (error) {
++					if (error?.code === "companion/invalid-request" && error.status === 400) throw new RemoteError(error.code, error.message, { status: 400 });
++					throw error;
++				}
++				if (result.status === "dropped") throw new RemoteError("companion/screen-line-dropped", "Companion screen line was dropped", {});
++				return { accepted: true };
++			}
+ 			if (request.content.length > 0 && !hasPromptContent(request.content)) throw new RemoteError("gateway/bad-request", "prompt content must include non-whitespace text or an attachment", {});
+ 			const clientTimeZone = request.clientTimeZone === void 0 ? void 0 : canonicalClientTimeZone(request.clientTimeZone);
+ 			if (request.clientTimeZone !== void 0 && clientTimeZone === void 0) throw new RemoteError("session/invalid-time-zone", "clientTimeZone must be UTC or a valid IANA Area/Location name", { value: request.clientTimeZone });

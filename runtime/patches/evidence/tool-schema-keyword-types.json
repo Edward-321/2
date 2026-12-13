@@ -1,0 +1,11 @@
+{
+ "patch": "tool-schema-keyword-types.diff",
+ "dshVersion": "0.2.2-rc.5",
+ "status": "retired-upstream",
+ "reason": "the target module/file no longer exists in the rc.5 lock tree; the upstream rc.5 package split or removed it, so the patch has no file to apply to",
+ "missingFiles": [
+  "node_modules/@deepseek-ai/dsh-tools/lib/shared-DTdn5dXO.js"
+ ],
+ "rc5TreeFiles": 138,
+ "lockSha256": "00b05b91157554b11e6379c09d89965c2b00b747c109a772eafe2822c1296e94"
+}

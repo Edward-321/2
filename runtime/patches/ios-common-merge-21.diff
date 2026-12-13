@@ -1,0 +1,25 @@
+# exact rebase for the ios chain; derived from the semantic merge of the rc.1 common chain onto the rc.5 lock tree (rc5-*-resolved). source: the three-way merge of the rc.1 common chain onto the exact rc.5 lock tarball (rc5-*-resolved / rc5-threeway merged)
+--- a/node_modules/@deepseek-ai/dsh-tool-bash/lib/index.js
++++ b/node_modules/@deepseek-ai/dsh-tool-bash/lib/index.js
+@@ -1,3 +1,4 @@
++export const dshGoCompanionResultVersion = 1;
+ import z from "@deepseek-ai/schemastery";
+ import { isAbsolute, sep } from "node:path";
+ import { TOOL_ABORTED, ToolArgsError, ToolContextUnavailableError, defineTool } from "@deepseek-ai/dsh-tools";
+@@ -514,7 +515,7 @@
+ 				...stopped !== void 0 ? { stopped } : {}
+ 			};
+ 		};
+-		return defineTool({
++		const definition = defineTool({
+ 			name: "bash",
+ 			description: bashDescription(),
+ 			parameters: {
+@@ -741,6 +742,7 @@
+ 			presentCall: presentBashCall,
+ 			presentResult: presentBashResult
+ 		});
++		return ctx.tools.dshGoCompanionResults?.bash(definition) ?? definition;
+ 	};
+ 	if (!backgroundEnabled) {
+ 		ctx.tools.register(bashTool(void 0));

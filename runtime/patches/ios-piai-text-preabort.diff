@@ -1,0 +1,10 @@
+--- node_modules/@deepseek-ai/dsh-llm-pi-ai/lib/index.js
++++ node_modules/@deepseek-ai/dsh-llm-pi-ai/lib/index.js
+@@ -1376,6 +1376,7 @@
+ 	return false;
+ }
+ function textOnlyContext(options, supportsMidConvoSystemMessages, onReplayDegrade, prefixDigests) {
++	options.signal?.throwIfAborted();
+ 	assertSupportedHistory(options.messages);
+ 	const split = splitSystemPrompt(options);
+ 	const toolNames = /* @__PURE__ */ new Map();

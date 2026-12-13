@@ -1,0 +1,52 @@
+# strict portion of zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-phone-run-end.diff; drifted files ride the ios-common-merge-* rebase patches
+--- a/node_modules/@deepseek-ai/dsh-tools/lib/types/batch.js
++++ b/node_modules/@deepseek-ai/dsh-tools/lib/types/batch.js
+@@ -11,6 +11,7 @@
+  * @module dsh-tools/batch
+  */
+ import { randomUUID } from 'node:crypto';
++import { emitAgentEvent } from '@deepseek-ai/dsh-agent';
+ import { ToolBatchExecutionError } from "./executor.js";
+ import { TOOL_ABORTED_BEFORE_DISPATCH } from "./contracts.js";
+ import { createToolResultMessage } from '@deepseek-ai/dsh-llm';
+@@ -32,7 +33,20 @@
+     let phoneCaller;
+     if (agent !== undefined && input.log !== undefined) {
+         let epoch = phoneAgentEpochs.get(agent);
+-        if (epoch === undefined) phoneAgentEpochs.set(agent, epoch = randomUUID());
++        if (epoch === undefined) {
++            phoneAgentEpochs.set(agent, epoch = randomUUID());
++            const session = agent.session;
++            const sessionId = session.id;
++            const capturedEpoch = epoch;
++            agent.ctx.on('session/event', (subject, event) => {
++                if (subject !== session || event.type !== 'turn/end') return;
++                emitAgentEvent(agent.ctx, agent, 'dsh-go/phone-run-end', {
++                    sessionId, runId: `${capturedEpoch}:${event.data.turn}`,
++                    completion: event.data.reason?.kind === 'completed' ? 'completed'
++                        : ['aborted', 'error', 'blocked', 'max-tokens'].includes(event.data.reason?.kind) ? 'other' : 'unknown',
++                });
++            });
++        }
+         phoneCaller = Object.freeze({ sessionId: agent.session.id, runId: `${epoch}:${input.log.turn}` });
+     }
+     if (maxParallelToolCalls !== undefined && (!Number.isInteger(maxParallelToolCalls) || maxParallelToolCalls < 1)) {
+--- a/node_modules/@deepseek-ai/dsh-tools/lib/types/events.d.ts
++++ b/node_modules/@deepseek-ai/dsh-tools/lib/types/events.d.ts
+@@ -1,9 +1,16 @@
+ /** Tool contribution changes and shared execution policy events. @module */
++import type { Agent } from '@deepseek-ai/dsh-agent';
+ import type { Scoped } from '@deepseek-ai/dsh-scope';
+ import type { ToolExecution, ToolDispatchExecution, ToolExecutionResult, PreToolDecision, PostToolDecision } from './contracts.ts';
+ import type { ToolsService } from './index.ts';
+ declare module '@deepseek-ai/cordis' {
+     interface Events {
++        /** Managed phone lifecycle, derived from the captured Agent epoch and real session turn/end.
++         * @mode emit
++         */
++        'dsh-go/phone-run-end'(this: Scoped<Agent>, payload: {
++            agent: Agent; sessionId: string; runId: string; completion: 'completed' | 'other' | 'unknown';
++        }): Promise<void> | void;
+         /**
+          * Allow, deny, cancel, or ask before dispatch. `next()` delegates to allow;
+          * `cancel` selects the canonical pre-dispatch cancellation result, and missing

@@ -1,0 +1,54 @@
+--- a/node_modules/@deepseek-ai/dsh-plugin-manager/lib/index.js
++++ b/node_modules/@deepseek-ai/dsh-plugin-manager/lib/index.js
+@@ -19,6 +19,10 @@
+ import { homedir } from "node:os";
+ import { isAlias, isMap, isNode, isScalar, isSeq, parseDocument, visit } from "yaml";
+ import hostedGitInfo from "hosted-git-info";
++const IOS_PLUGIN_INSTALL_MESSAGE = "[IOS_PLUGIN_INSTALL_UNAVAILABLE] iOS 本机不支持安装、更新或卸载插件包；可启停随包插件，或连接电脑管理插件。";
++function requirePackageManager() {
++	if (process.platform === "ios") throw Object.assign(new Error(IOS_PLUGIN_INSTALL_MESSAGE), { code: "ERR_IOS_PLUGIN_INSTALL_UNAVAILABLE" });
++}
+ //#region lib/types/bundle-detail.js
+ /**
+ * Detail documents of profile bundles: an installed bundle's `meta.detail` file or README from its directory, and an
+@@ -628,6 +632,7 @@
+ * The diagnostic file is closed on return or rejection, including preparation and spawn failures.
+ */
+ async function runProfilePnpm(context, args, options) {
++	requirePackageManager();
+ 	const env_1 = {
+ 		stack: [],
+ 		error: void 0,
+@@ -952,6 +957,7 @@
+ * @returns The registry URL as pnpm printed it, or null when pnpm did not answer with one.
+ */
+ async function readProfileRegistry(dir, options) {
++	requirePackageManager();
+ 	const result = await execa(options.command ?? "pnpm", [
+ 		...options.args ?? [],
+ 		"config",
+@@ -991,6 +997,7 @@
+ * @returns pnpm's exit, output, and how the lookup ended.
+ */
+ async function viewProfilePackage(dir, spec, options) {
++	requirePackageManager();
+ 	const result = await execa(options.command ?? "pnpm", [
+ 		...options.args ?? [],
+ 		"view",
+@@ -2357,7 +2364,7 @@
+ 			return {
+ 				...this.configuredRegistries,
+ 				fallbackRegistries: [...this.configuredRegistries.fallbackRegistries],
+-				resolved: await readProfileRegistry(this.profile.dir, {
++				resolved: process.platform === "ios" ? null : await readProfileRegistry(this.profile.dir, {
+ 					...this.profile.packageManager ?? { command: this.pnpmCommand },
+ 					timeoutMs: this.inspectTimeoutMs
+ 				})
+@@ -2370,6 +2377,7 @@
+ 		* @returns The package the spec names, or why it is refused.
+ 		*/
+ 		async inspect(spec, options, signal) {
++			requirePackageManager();
+ 			let parsed;
+ 			try {
+ 				parsed = parseInstallSpec(spec);

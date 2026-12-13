@@ -1,0 +1,35 @@
+# strict portion of companion-screen-empty-piai.diff; drifted files ride the ios-common-merge-* rebase patches
+--- a/node_modules/@earendil-works/pi-ai/dist/api/anthropic-messages.js
++++ b/node_modules/@earendil-works/pi-ai/dist/api/anthropic-messages.js
+@@ -445,7 +445,7 @@
+         reader.releaseLock();
+     }
+ }
+-async function* iterateAnthropicEvents(response, signal) {
++async function* iterateAnthropicEvents(response, signal, unverifiedFrame) {
+     if (!response.body) {
+         throw new Error("Attempted to iterate over an Anthropic response with no body");
+     }
+@@ -456,10 +456,13 @@
+             throw new Error(sse.data);
+         }
+         if (!ANTHROPIC_MESSAGE_EVENTS.has(sse.event ?? "")) {
++            // A skipped frame can invalidate an empty-response receipt even though it produces no model event.
++            unverifiedFrame?.(sse.event, sse.data);
+             continue;
+         }
+         try {
+             const event = parseJsonWithRepair(sse.data);
++            if (event.type !== sse.event) unverifiedFrame?.();
+             if (event.type === "message_start") {
+                 sawMessageStart = true;
+             }
+@@ -602,7 +605,7 @@
+                 const open = openBlocks.get(anthropicIndex);
+                 return open === undefined ? undefined : { ...open, block: output.content[open.contentIndex] };
+             };
+-            for await (const event of iterateAnthropicEvents(response, options?.signal)) {
++            for await (const event of iterateAnthropicEvents(response, options?.signal, options?.onProviderStreamEvent?.[Symbol.for("dsh-go.unverifiedAnthropicFrame")])) {
+                 await options?.onProviderStreamEvent?.(event, model);
+                 if (event.type === "message_start") {
+                     output.responseId = event.message.id;

@@ -1,0 +1,8 @@
+{
+ "patch": "tool-schema-intrinsic-source.diff",
+ "status": "absorbed-upstream",
+ "reason": "change is a no-op on the rc.5 base (target file equals base hash after the strict common chain)",
+ "files": [
+  "node_modules/@deepseek-ai/dsh-tools/lib/shared-DTdn5dXO.js"
+ ]
+}

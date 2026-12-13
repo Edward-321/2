@@ -1,0 +1,3 @@
+#include "Generated.xcconfig"
+#include? "../PhoneSelfRunnerNative/PhoneSelfRunner.xcconfig"
+#include "IOS17.xcconfig"

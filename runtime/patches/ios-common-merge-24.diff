@@ -1,0 +1,132 @@
+# exact rebase for the ios chain; derived from the semantic merge of the rc.1 common chain onto the rc.5 lock tree (rc5-*-resolved). source: the three-way merge of the rc.1 common chain onto the exact rc.5 lock tarball (rc5-*-resolved / rc5-threeway merged)
+--- a/node_modules/@deepseek-ai/dsh-tools/lib/pipeline.js
++++ b/node_modules/@deepseek-ai/dsh-tools/lib/pipeline.js
+@@ -1,6 +1,7 @@
++export const dshGoCompanionResultVersion = 1;
+ import { c as APPROVAL_CANCELLED, d as APPROVAL_UNAVAILABLE, l as APPROVAL_ERROR_NAME, n as TOOL_ABORTED, o as ToolNotFoundError, r as TOOL_ABORTED_BEFORE_DISPATCH, s as ToolOutputError, u as APPROVAL_REJECTED, v as validateJsonSchemaValue, y as ToolBatchExecutionError } from "./shared-DGx6D7zk.js";
+ import { scopeTarget } from "@deepseek-ai/dsh-scope";
+-import { HarnessError, createToolResultMessage } from "@deepseek-ai/dsh-llm";
++import { dshGoRecall, HarnessError, createToolResultMessage } from "@deepseek-ai/dsh-llm";
+ import { assertNever, deepFreeze, snapshotJsonValue } from "@deepseek-ai/dsh-util-values";
+ import { randomUUID } from "node:crypto";
+ import { emitAgentEvent } from "@deepseek-ai/dsh-agent";
+@@ -51,7 +52,7 @@
+ 		phoneCaller = Object.freeze({ sessionId: agent.session.id, runId: `${epoch}:${input.log.turn}` });
+ 	}
+ 	if (maxParallelToolCalls !== void 0 && (!Number.isInteger(maxParallelToolCalls) || maxParallelToolCalls < 1)) throw new RangeError("maxParallelToolCalls must be a positive integer");
+-	const settlement = new BatchSettlement(input);
++	const settlement = new BatchSettlement(input, pipeline.tools.dshGoCompanionResults, phoneCaller?.runId);
+ 	try {
+ 		const planned = toolCalls.map((block) => ({
+ 			block,
+@@ -207,13 +208,16 @@
+ 	input;
+ 	results = [];
+ 	contexts = [];
+-	constructor(input) {
++	constructor(input, companionResults, phoneRunId) {
+ 		this.input = input;
+-	}
+-	start(block) {
++		this.phoneRunId = phoneRunId;
++		this.companionResults = companionResults;
++	}
++	start(block, skipped = false) {
+ 		if (this.input.log === void 0) return void 0;
+ 		const { agent, log: { turn, step } } = this.input;
+ 		return agent.session.append("tool/call", {
++			...!skipped && block.name === "mcp__phone__task" && this.phoneRunId !== void 0 ? { phoneRunId: this.phoneRunId } : {},
+ 			turn,
+ 			step,
+ 			callId: block.id,
+@@ -224,7 +228,9 @@
+ 	commit(block, result, callSeq) {
+ 		if (this.input.log !== void 0) {
+ 			const { agent, log: { turn, step } } = this.input;
+-			agent.session.append("tool/result", {
++			const session = agent.session;
++			result = this.companionResults?.beforeCommit(agent, session, block, result) ?? result;
++			const event = session.append("tool/result", {
+ 				turn,
+ 				step,
+ 				message: createToolResultMessage({
+@@ -238,6 +244,7 @@
+ 				surfaceOp: "append",
+ 				sourceEventSeqs: [callSeq]
+ 			});
++			this.companionResults?.committed(agent, session, block, result, event);
+ 		}
+ 		this.results.push({
+ 			callId: block.id,
+@@ -259,7 +266,7 @@
+ 					code: TOOL_ABORTED_BEFORE_DISPATCH
+ 				}
+ 			}
+-		}, this.start(block));
++		}, this.start(block, true));
+ 	}
+ 	result(concluded = this.results.some(({ result }) => result.concludesTurn === true)) {
+ 		return {
+@@ -277,6 +284,7 @@
+ * for complete calls, including a single-call batch.
+ */
+ var ToolExecutionPipeline = class {
++	dshGoRecallVersion = 1;
+ 	ctx;
+ 	source;
+ 	tools;
+@@ -286,6 +294,8 @@
+ 		this.tools = ctx.tools;
+ 	}
+ 	get(name, scope, toolSet) {
++		// Every resolver may run plugin code, including later batch classification.
++		if (scope !== void 0) dshGoRecall.guardSession(this.ctx, { sessionId: scope.id, agent: scope, operation: "tool" });
+ 		return this.source.get === void 0 ? this.tools.executable(name, scope, toolSet) : this.source.get(name, scope, toolSet);
+ 	}
+ 	resolveExecution(name, scope, nested, toolSet) {
+@@ -360,6 +370,8 @@
+ 				...base,
+ 				arguments: deepFreeze(detached)
+ 			};
++			dshGoRecall.captureTool(execution, agent);
++			this.tools.dshGoCompanionResults?.capture(execution, visible);
+ 			this.deferredContexts.set(execution, deferredContexts);
+ 			this.contentFinalizers.set(execution, finalizerFor());
+ 			if (!rejected) this.contentProjectors.set(execution, capturedProjector);
+@@ -501,8 +513,12 @@
+ 		}
+ 		exec.signal = signal;
+ 		try {
++			// An around-execute await must not reach a plugin-owned tool-set view.
++			dshGoRecall.guardTool(this.ctx, exec);
+ 			const tool = this.resolveExecution(exec.name, exec.agent, exec.parent !== void 0, exec.toolSet);
+ 			if (!tool) throw new ToolNotFoundError(exec.name);
++			// Final synchronous guard: an around-execute wrapper may have awaited.
++			dshGoRecall.guardTool(this.ctx, exec);
+ 			state.bodyInvoked = true;
+ 			const returned = await tool.execute(exec.arguments, exec);
+ 			const result = this.createSuccessResult(exec, tool, returned);
+@@ -600,6 +616,7 @@
+ 		} catch (error) {
+ 			finalResult = this.materializeFinalResult(toolErrorResult(error));
+ 		}
++		finalResult = this.tools.dshGoCompanionResults?.finalize(exec, finalResult) ?? finalResult;
+ 		this.notifyResult(exec, finalResult);
+ 		return finalResult;
+ 	}
+@@ -713,6 +730,7 @@
+ 		const additionalContexts = [...result.additionalContexts ?? [], ...decisionContexts];
+ 		if (Object.hasOwn(decision, "value")) {
+ 			if (result.isError) throw new TypeError("tools/post-execute cannot replace the value of a failed result");
++			dshGoRecall.guardTool(this.ctx, exec);
+ 			const tool = this.resolveExecution(exec.name, exec.agent, exec.parent !== void 0, exec.toolSet);
+ 			if (tool === void 0) throw new ToolNotFoundError(exec.name);
+ 			const replaced = this.createSuccessResult(exec, tool, decision.value);
+@@ -776,6 +794,7 @@
+ 			...result.meta !== void 0 ? { meta: result.meta } : {},
+ 			...result.additionalContexts !== void 0 ? { additionalContexts: result.additionalContexts } : {}
+ 		});
++		dshGoRecall.guardTool(this.ctx, exec);
+ 		const tool = this.resolveExecution(exec.name, exec.agent, exec.parent !== void 0, exec.toolSet);
+ 		if (tool === void 0) throw new ToolNotFoundError(exec.name);
+ 		const normalized = this.createSuccessResult(exec, tool, result.value);

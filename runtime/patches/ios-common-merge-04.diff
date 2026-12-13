@@ -1,0 +1,23 @@
+# exact rebase for the ios chain; derived from the semantic merge of the rc.1 common chain onto the rc.5 lock tree (rc5-*-resolved). source: the three-way merge of the rc.1 common chain onto the exact rc.5 lock tarball (rc5-*-resolved / rc5-threeway merged)
+--- a/node_modules/@deepseek-ai/dsh-api-session-controller/lib/types/commands.d.ts
++++ b/node_modules/@deepseek-ai/dsh-api-session-controller/lib/types/commands.d.ts
+@@ -2,8 +2,8 @@
+ import type { Context } from '@deepseek-ai/cordis';
+ import type { MessageSource } from '@deepseek-ai/dsh-llm';
+ import { ApiSessionAgentController } from './agent.ts';
+-import type { SessionAttachmentRequest, SessionAttachmentValue, SessionCancelRequest, SessionCancelValue, SessionCreateRequest, SessionCreateValue, SessionForkRequest, SessionForkValue, SessionPromptRequest, SessionPromptValue, SessionRenameRequest, SessionRenameValue, SessionSelectModelRequest, SessionSelectModelValue, SessionUpdateQueueRequest, SessionUpdateQueueValue } from './types.ts';
+-type PromptContentCandidate = SessionPromptRequest['content'][number] | Extract<SessionUpdateQueueRequest['action'], {
++import type { SessionAttachmentRequest, SessionAttachmentValue, SessionCancelRequest, SessionCancelValue, SessionCreateRequest, SessionCreateValue, SessionForkRequest, SessionForkValue, SessionUserPromptRequest, SessionPromptValue, SessionRenameRequest, SessionRenameValue, SessionSelectModelRequest, SessionSelectModelValue, SessionUpdateQueueRequest, SessionUpdateQueueValue } from './types.ts';
++type PromptContentCandidate = SessionUserPromptRequest['content'][number] | Extract<SessionUpdateQueueRequest['action'], {
+     readonly kind: 'edit';
+ }>['content'][number];
+ /**
+@@ -62,7 +62,7 @@
+      * @param source - caller metadata recorded on the accepted ordinary or retry user message.
+      * @returns acknowledgement that the Agent accepted the prompt.
+      */
+-    prompt(request: SessionPromptRequest, source: MessageSource): Promise<SessionPromptValue>;
++    prompt(request: SessionUserPromptRequest, source: MessageSource): Promise<SessionPromptValue>;
+     /** Recover first input acceptance, including claimed or removed messages, from unseen log entries. */
+     private hasPromptRequest;
+     private requireModel;

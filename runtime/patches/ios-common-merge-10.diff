@@ -1,0 +1,159 @@
+# exact rebase for the ios chain; derived from the semantic merge of the rc.1 common chain onto the rc.5 lock tree (rc5-*-resolved). source: the three-way merge of the rc.1 common chain onto the exact rc.5 lock tarball (rc5-*-resolved / rc5-threeway merged)
+--- a/node_modules/@deepseek-ai/dsh-llm/lib/typert.host.js
++++ b/node_modules/@deepseek-ai/dsh-llm/lib/typert.host.js
+@@ -11,9 +11,34 @@
+   'baseURL': z.string().optional().describe('Endpoint to interrogate. Optional because a route the adapter already describes needs none; a route it does not must supply one.'),
+   'api': z.string().optional().describe('Wire protocol the endpoint speaks, when the draft names one.'),
+   'apiKey': z.string().optional().describe('Credential for this interrogation alone; the harness never stores it.'),
++  'headers': z.array(z.object({
++  'name': z.string(),
++  'value': z.string(),
++})).optional().describe('Request headers for this interrogation only; omission uses the stored profile, and an empty list clears it.'),
+ }))
+ let _deepseek_ai_dsh_llm_llm_discoverModels_result$schema$value
+ const _deepseek_ai_dsh_llm_llm_discoverModels_result$schema = () => (_deepseek_ai_dsh_llm_llm_discoverModels_result$schema$value ??= z.array(z.object({
++  'id': z.string().describe('Model id the endpoint accepts.'),
++  'name': z.string().optional().describe('Human-readable name when the endpoint supplies one.'),
++  'contextWindow': z.number().optional().describe('Maximum combined request and response context, when disclosed.'),
++  'maxTokens': z.number().optional().describe('Maximum output tokens, when disclosed.'),
++  'inputModalities': z.array(z.union([z.literal("text"), z.literal("image")])).optional().describe('Accepted input types when disclosed by the catalog or endpoint; absent means unknown.'),
++})))
++let _deepseek_ai_dsh_llm_llm_discoverModelsWithHeaders_parameter_0$schema$value
++const _deepseek_ai_dsh_llm_llm_discoverModelsWithHeaders_parameter_0$schema = () => (_deepseek_ai_dsh_llm_llm_discoverModelsWithHeaders_parameter_0$schema$value ??= z.string())
++let _deepseek_ai_dsh_llm_llm_discoverModelsWithHeaders_parameter_1$schema$value
++const _deepseek_ai_dsh_llm_llm_discoverModelsWithHeaders_parameter_1$schema = () => (_deepseek_ai_dsh_llm_llm_discoverModelsWithHeaders_parameter_1$schema$value ??= z.object({
++  'provider': z.string().optional().describe('Route the draft is editing, when it edits an existing one. A route whose adapter already knows its models answers from that knowledge instead of asking the endpoint — the adapter\'s own registry is the better answer, and it costs no network call.'),
++  'baseURL': z.string().optional().describe('Endpoint to interrogate. Optional because a route the adapter already describes needs none; a route it does not must supply one.'),
++  'api': z.string().optional().describe('Wire protocol the endpoint speaks, when the draft names one.'),
++  'apiKey': z.string().optional().describe('Credential for this interrogation alone; the harness never stores it.'),
++  'headers': z.array(z.object({
++  'name': z.string(),
++  'value': z.string(),
++})).optional().describe('Request headers for this interrogation only; omission uses the stored profile, and an empty list clears it.'),
++}))
++let _deepseek_ai_dsh_llm_llm_discoverModelsWithHeaders_result$schema$value
++const _deepseek_ai_dsh_llm_llm_discoverModelsWithHeaders_result$schema = () => (_deepseek_ai_dsh_llm_llm_discoverModelsWithHeaders_result$schema$value ??= z.array(z.object({
+   'id': z.string().describe('Model id the endpoint accepts.'),
+   'name': z.string().optional().describe('Human-readable name when the endpoint supplies one.'),
+   'contextWindow': z.number().optional().describe('Maximum combined request and response context, when disclosed.'),
+@@ -48,6 +73,23 @@
+   'baseURL': z.string().optional().describe('Endpoint to interrogate. Optional because a route the adapter already describes needs none; a route it does not must supply one.'),
+   'api': z.string().optional().describe('Wire protocol the endpoint speaks, when the draft names one.'),
+   'apiKey': z.string().optional().describe('Credential for this interrogation alone; the harness never stores it.'),
++  'headers': z.array(z.strictObject({
++  'name': z.string(),
++  'value': z.string(),
++})).optional().describe('Request headers for this interrogation only; omission uses the stored profile, and an empty list clears it.'),
++}))
++let _deepseek_ai_dsh_llm_llm_discoverModelsWithHeaders_parameter_0_strict$schema$value
++const _deepseek_ai_dsh_llm_llm_discoverModelsWithHeaders_parameter_0_strict$schema = () => (_deepseek_ai_dsh_llm_llm_discoverModelsWithHeaders_parameter_0_strict$schema$value ??= z.string())
++let _deepseek_ai_dsh_llm_llm_discoverModelsWithHeaders_parameter_1_strict$schema$value
++const _deepseek_ai_dsh_llm_llm_discoverModelsWithHeaders_parameter_1_strict$schema = () => (_deepseek_ai_dsh_llm_llm_discoverModelsWithHeaders_parameter_1_strict$schema$value ??= z.strictObject({
++  'provider': z.string().optional().describe('Route the draft is editing, when it edits an existing one. A route whose adapter already knows its models answers from that knowledge instead of asking the endpoint — the adapter\'s own registry is the better answer, and it costs no network call.'),
++  'baseURL': z.string().optional().describe('Endpoint to interrogate. Optional because a route the adapter already describes needs none; a route it does not must supply one.'),
++  'api': z.string().optional().describe('Wire protocol the endpoint speaks, when the draft names one.'),
++  'apiKey': z.string().optional().describe('Credential for this interrogation alone; the harness never stores it.'),
++  'headers': z.array(z.strictObject({
++  'name': z.string(),
++  'value': z.string(),
++})).optional().describe('Request headers for this interrogation only; omission uses the stored profile, and an empty list clears it.'),
+ }))
+ 
+ const $remote = createTypertRemoteInfo({
+@@ -84,13 +126,13 @@
+             mode: 'strict',
+             typeSymbol: '@deepseek-ai/dsh-llm/types#LlmModelDiscoveryRequest',
+             create: _deepseek_ai_dsh_llm_llm_discoverModels_parameter_1$schema,
+-            jsonSchema: {"type":"object","properties":{"provider":{"type":"string","description":"Route the draft is editing, when it edits an existing one. A route whose adapter already knows its models answers from that knowledge instead of asking the endpoint — the adapter's own registry is the better answer, and it costs no network call."},"baseURL":{"type":"string","description":"Endpoint to interrogate. Optional because a route the adapter already describes needs none; a route it does not must supply one."},"api":{"type":"string","description":"Wire protocol the endpoint speaks, when the draft names one."},"apiKey":{"type":"string","description":"Credential for this interrogation alone; the harness never stores it."}},"required":[],"additionalProperties":true},
++            jsonSchema: {"type":"object","properties":{"provider":{"type":"string","description":"Route the draft is editing, when it edits an existing one. A route whose adapter already knows its models answers from that knowledge instead of asking the endpoint — the adapter's own registry is the better answer, and it costs no network call."},"baseURL":{"type":"string","description":"Endpoint to interrogate. Optional because a route the adapter already describes needs none; a route it does not must supply one."},"api":{"type":"string","description":"Wire protocol the endpoint speaks, when the draft names one."},"apiKey":{"type":"string","description":"Credential for this interrogation alone; the harness never stores it."},"headers":{"type":"array","items":{"type":"object","properties":{"name":{"type":"string"},"value":{"type":"string"}},"required":["name","value"],"additionalProperties":true},"description":"Request headers for this interrogation only; omission uses the stored profile, and an empty list clears it."}},"required":[],"additionalProperties":true},
+           },
+           strictCodec: {
+             mode: 'strict',
+             typeSymbol: '@deepseek-ai/dsh-llm/types#LlmModelDiscoveryRequest',
+             create: _deepseek_ai_dsh_llm_llm_discoverModels_parameter_1_strict$schema,
+-            jsonSchema: {"type":"object","properties":{"provider":{"type":"string","description":"Route the draft is editing, when it edits an existing one. A route whose adapter already knows its models answers from that knowledge instead of asking the endpoint — the adapter's own registry is the better answer, and it costs no network call."},"baseURL":{"type":"string","description":"Endpoint to interrogate. Optional because a route the adapter already describes needs none; a route it does not must supply one."},"api":{"type":"string","description":"Wire protocol the endpoint speaks, when the draft names one."},"apiKey":{"type":"string","description":"Credential for this interrogation alone; the harness never stores it."}},"required":[],"additionalProperties":false},
++            jsonSchema: {"type":"object","properties":{"provider":{"type":"string","description":"Route the draft is editing, when it edits an existing one. A route whose adapter already knows its models answers from that knowledge instead of asking the endpoint — the adapter's own registry is the better answer, and it costs no network call."},"baseURL":{"type":"string","description":"Endpoint to interrogate. Optional because a route the adapter already describes needs none; a route it does not must supply one."},"api":{"type":"string","description":"Wire protocol the endpoint speaks, when the draft names one."},"apiKey":{"type":"string","description":"Credential for this interrogation alone; the harness never stores it."},"headers":{"type":"array","items":{"type":"object","properties":{"name":{"type":"string"},"value":{"type":"string"}},"required":["name","value"],"additionalProperties":false},"description":"Request headers for this interrogation only; omission uses the stored profile, and an empty list clears it."}},"required":[],"additionalProperties":false},
+           },
+         },
+       ],
+@@ -103,6 +145,57 @@
+         jsonSchema: {"type":"array","items":{"type":"object","properties":{"id":{"type":"string","description":"Model id the endpoint accepts."},"name":{"type":"string","description":"Human-readable name when the endpoint supplies one."},"contextWindow":{"type":"number","description":"Maximum combined request and response context, when disclosed."},"maxTokens":{"type":"number","description":"Maximum output tokens, when disclosed."},"inputModalities":{"type":"array","items":{"type":"string","enum":["text","image"]},"description":"Accepted input types when disclosed by the catalog or endpoint; absent means unknown."}},"required":["id"],"additionalProperties":true}},
+       },
+       sourceLocation: {"file":"packages/llm/llm/src/index.ts","line":658,"column":9},
++    },
++    'llm/discoverModelsWithHeaders': {
++      service: 'llm',
++      description: 'Interrogate a draft with explicit request headers. A separate Remote entry lets older Hosts reject this capability instead of stripping the field.',
++      implementation: 'remoteDiscoverModelsWithHeaders',
++      invocation: { kind: 'direct' },
++      parameters: [
++        {
++          name: 'settingsNs',
++          description: 'namespace whose registered discovery serves this draft.',
++          source: 'json',
++          codec: {
++            mode: 'strict',
++            typeSymbol: '@deepseek-ai/dsh-llm#llm/discoverModelsWithHeaders:settingsNs',
++            create: _deepseek_ai_dsh_llm_llm_discoverModelsWithHeaders_parameter_0$schema,
++            jsonSchema: {"type":"string"},
++          },
++          strictCodec: {
++            mode: 'strict',
++            typeSymbol: '@deepseek-ai/dsh-llm#llm/discoverModelsWithHeaders:settingsNs',
++            create: _deepseek_ai_dsh_llm_llm_discoverModelsWithHeaders_parameter_0_strict$schema,
++            jsonSchema: {"type":"string"},
++          },
++        },
++        {
++          name: 'request',
++          description: 'endpoint, protocol, one-shot credential and request headers.',
++          source: 'json',
++          codec: {
++            mode: 'strict',
++            typeSymbol: '@deepseek-ai/dsh-llm/types#LlmModelDiscoveryRequest',
++            create: _deepseek_ai_dsh_llm_llm_discoverModelsWithHeaders_parameter_1$schema,
++            jsonSchema: {"type":"object","properties":{"provider":{"type":"string","description":"Route the draft is editing, when it edits an existing one. A route whose adapter already knows its models answers from that knowledge instead of asking the endpoint — the adapter's own registry is the better answer, and it costs no network call."},"baseURL":{"type":"string","description":"Endpoint to interrogate. Optional because a route the adapter already describes needs none; a route it does not must supply one."},"api":{"type":"string","description":"Wire protocol the endpoint speaks, when the draft names one."},"apiKey":{"type":"string","description":"Credential for this interrogation alone; the harness never stores it."},"headers":{"type":"array","items":{"type":"object","properties":{"name":{"type":"string"},"value":{"type":"string"}},"required":["name","value"],"additionalProperties":true},"description":"Request headers for this interrogation only; omission uses the stored profile, and an empty list clears it."}},"required":[],"additionalProperties":true},
++          },
++          strictCodec: {
++            mode: 'strict',
++            typeSymbol: '@deepseek-ai/dsh-llm/types#LlmModelDiscoveryRequest',
++            create: _deepseek_ai_dsh_llm_llm_discoverModelsWithHeaders_parameter_1_strict$schema,
++            jsonSchema: {"type":"object","properties":{"provider":{"type":"string","description":"Route the draft is editing, when it edits an existing one. A route whose adapter already knows its models answers from that knowledge instead of asking the endpoint — the adapter's own registry is the better answer, and it costs no network call."},"baseURL":{"type":"string","description":"Endpoint to interrogate. Optional because a route the adapter already describes needs none; a route it does not must supply one."},"api":{"type":"string","description":"Wire protocol the endpoint speaks, when the draft names one."},"apiKey":{"type":"string","description":"Credential for this interrogation alone; the harness never stores it."},"headers":{"type":"array","items":{"type":"object","properties":{"name":{"type":"string"},"value":{"type":"string"}},"required":["name","value"],"additionalProperties":false},"description":"Request headers for this interrogation only; omission uses the stored profile, and an empty list clears it."}},"required":[],"additionalProperties":false},
++          },
++        },
++      ],
++      cancellation: { parameter: 'signal' },
++      result: {
++        mode: 'strict',
++        typeSymbol: '@deepseek-ai/dsh-llm#llm/discoverModelsWithHeaders:result',
++        create: _deepseek_ai_dsh_llm_llm_discoverModelsWithHeaders_result$schema,
++        description: 'advertised models in endpoint order.',
++        jsonSchema: {"type":"array","items":{"type":"object","properties":{"id":{"type":"string","description":"Model id the endpoint accepts."},"name":{"type":"string","description":"Human-readable name when the endpoint supplies one."},"contextWindow":{"type":"number","description":"Maximum combined request and response context, when disclosed."},"maxTokens":{"type":"number","description":"Maximum output tokens, when disclosed."},"inputModalities":{"type":"array","items":{"type":"string","enum":["text","image"]},"description":"Accepted input types when disclosed by the catalog or endpoint; absent means unknown."}},"required":["id"],"additionalProperties":true}},
++      },
++      sourceLocation: {"file":"packages/llm/llm/src/index.ts","line":672,"column":3},
+     },
+     'llm/listConfigurableProviders': {
+       service: 'llm',
+@@ -204,6 +297,13 @@
+           },
+           {
+             "kind": "method",
++            "name": "remoteDiscoverModelsWithHeaders",
++            "signature": "@Remote('discoverModelsWithHeaders') remoteDiscoverModelsWithHeaders( settingsNs: string, request: LlmModelDiscoveryRequest, signal: AbortSignal, ): Promise<LlmDiscoveredModel[]>",
++            "summary": "Interrogate a draft with explicit request headers.",
++            "jsDoc": "/**\n * Interrogate a draft with explicit request headers. A separate Remote entry\n * lets older Hosts reject this capability instead of stripping the field.\n * @param settingsNs - namespace whose registered discovery serves this draft.\n * @param request - endpoint, protocol, one-shot credential and request headers.\n * @param signal - caller cancellation supplied by the Remote carrier.\n * @returns advertised models in endpoint order.\n */"
++          },
++          {
++            "kind": "method",
+             "name": "providerRetryPolicy",
+             "signature": "providerRetryPolicy(provider: string): ResolvedRetryPolicy",
+             "summary": "Resolve the retry policy captured when one provider route was registered.",
+@@ -433,7 +533,7 @@
+           },
+           {
+             "name": "LlmModelDiscoveryRequest",
+-            "declaration": "export interface LlmModelDiscoveryRequest {\n    provider?: string;\n    baseURL?: string;\n    api?: string;\n    apiKey?: string;\n}"
++            "declaration": "export interface LlmModelDiscoveryRequest {\n    provider?: string;\n    baseURL?: string;\n    api?: string;\n    apiKey?: string;\n    headers?: Array<{ name: string; value: string; }>;\n}"
+           },
+           {
+             "name": "LlmModelInfo",

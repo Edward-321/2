@@ -1,0 +1,12 @@
+# exact rebase for the ios chain; derived from the semantic merge of the rc.1 common chain onto the rc.5 lock tree (rc5-*-resolved). source: the three-way merge of the rc.1 common chain onto the exact rc.5 lock tarball (rc5-*-resolved / rc5-threeway merged)
+--- a/node_modules/@deepseek-ai/dsh-mcp-client/lib/types/tools.d.ts
++++ b/node_modules/@deepseek-ai/dsh-mcp-client/lib/types/tools.d.ts
+@@ -28,6 +28,8 @@
+      * @returns the text with secret values replaced.
+      */
+     redact?: (text: string) => string;
++    dshGoPhoneCaller?: boolean;
++    onPhoneCall?: (client: any, caller: Readonly<{ sessionId: string; runId: string }>) => void;
+ }
+ /** Registration failed after the prior generation was removed and partial registrations were rolled back. */
+ export declare class McpToolRegistrationError extends McpLocalError {

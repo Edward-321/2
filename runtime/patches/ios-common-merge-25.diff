@@ -1,0 +1,133 @@
+# exact rebase for the ios chain; derived from the semantic merge of the rc.1 common chain onto the rc.5 lock tree (rc5-*-resolved). source: the three-way merge of the rc.1 common chain onto the exact rc.5 lock tarball (rc5-*-resolved / rc5-threeway merged)
+--- a/node_modules/@deepseek-ai/dsh-web-deepseek-api/lib/index.js
++++ b/node_modules/@deepseek-ai/dsh-web-deepseek-api/lib/index.js
+@@ -83,9 +83,10 @@
+ 	throwIfSearchAborted(signal);
+ 	recordRequest?.(endpoint);
+ 	throwIfSearchAborted(signal);
++	options.companionObserver?.guard();
+ 	let response;
+ 	try {
+-		response = await fetch(endpoint, {
++		response = await companionLookupFetch(options.companionObserver, endpoint, {
+ 			method: "POST",
+ 			redirect: "error",
+ 			headers: {
+@@ -102,6 +103,7 @@
+ 		if (signal?.aborted === true || isAbortError(error)) throw searchAborted(signal, error);
+ 		throw searchEndpointError(guidance, endpoint, `DeepSeek web request failed: ${String(error)}`, error);
+ 	}
++	options.companionObserver?.observe({ type: "http", status: response.status, atMs: Date.now() });
+ 	if (!response.ok) {
+ 		const status = response.status;
+ 		let message = `DeepSeek API error (HTTP ${status})`;
+@@ -127,10 +129,22 @@
+ 	try {
+ 		const payload = await response.json();
+ 		throwIfSearchAborted(signal);
++		options.companionObserver?.observe({ type: "provider-result", raw: structuredClone(payload) });
+ 		return decode(payload);
+ 	} catch (error) {
+ 		if (signal?.aborted === true || isAbortError(error)) throw searchAborted(signal, error);
+ 		throw searchEndpointError(guidance, endpoint, error instanceof WebError ? error.message : `DeepSeek returned an unprocessable response body: ${String(error)}`, error);
++	}
++}
++/** The optional task observer sees invocation, never a claim of remote billing. */
++function companionLookupFetch(observer, endpoint, init) {
++	if (observer === void 0) return fetch(endpoint, init);
++	throwIfSearchAborted(init.signal);
++	const atMs = Date.now();
++	try {
++		return fetch(endpoint, init);
++	} finally {
++		observer.observe({ type: "dispatch", atMs, boundary: "fetch-invoked" });
+ 	}
+ }
+ /** Replace endpoint guidance with sign-in guidance when DeepSeek rejects the account token. */
+@@ -513,6 +527,78 @@
+ 	if (prompt === void 0) return void 0;
+ 	return prompt.content.flatMap((block) => block.type === "text" ? [block.text] : []).join("\n");
+ }
++/** A fixed direct-call entry point owned by this live plugin configuration. */
++function installCompanionLookup(ctx, config) {
++	const web = ctx.web[Symbol.for("cordis.original")] ?? ctx.web;
++	const snapshot = (kind, llmProvider) => {
++		const prefix = CAPABILITY[kind].prefix;
++		const own = { baseURL: config[`${prefix}BaseURL`].get(), ref: config[`${prefix}ApiKeyEnv`].get(), billing: config[`${prefix}Billing`].get() };
++		const target = resolveTarget(ctx, kind, own, llmProvider);
++		return { kind, own, target };
++	};
++	const unchanged = (value) => {
++		const prefix = CAPABILITY[value.kind].prefix;
++		return config[`${prefix}BaseURL`].get() === value.own.baseURL &&
++			config[`${prefix}ApiKeyEnv`].get() === value.own.ref &&
++			config[`${prefix}Billing`].get() === value.own.billing;
++	};
++	let alive = true;
++	const capability = async (llmProvider) => {
++		const search = snapshot("search", llmProvider), fetch = snapshot("fetch", llmProvider);
++		const searchReady = alive && await isDeepSeekWebAuthReady(search.target.auth, CAPABILITY.search.path);
++		const fetchReady = alive && await isDeepSeekWebAuthReady(fetch.target.auth, CAPABILITY.fetch.path);
++		return Object.freeze({ search: Boolean(searchReady && alive && unchanged(search)), fetch: Boolean(fetchReady && alive && unchanged(fetch)),
++			physicalDispatch: "fetch-invoked", maxPhysicalRequests: 1 });
++	};
++	const prepare = (request, signal, observer) => {
++		if (!isRecord(request) || !["search", "fetch"].includes(request.kind) ||
++			typeof request.llmProvider !== "string" || request.llmProvider.length === 0 ||
++			Object.keys(request).some((key) => !["kind", "llmProvider", request.kind === "search" ? "query" : "url"].includes(key)) ||
++			typeof observer?.guard !== "function" || typeof observer.observe !== "function") {
++			throw new WebError("Invalid companion lookup controls", "WEB_COMPANION_INVALID");
++		}
++		const kind = request.kind, value = request[kind === "search" ? "query" : "url"], llmProvider = request.llmProvider;
++		if (typeof value !== "string" || value.trim().length === 0 ||
++			kind === "search" && Array.from(value).length > 128) {
++			throw new WebError("Invalid companion lookup input", "WEB_COMPANION_INVALID");
++		}
++		if (kind === "fetch") {
++			let url;
++			try { url = new URL(value); } catch {}
++			if (value.length > 8192 || !url || !["http:", "https:"].includes(url.protocol) || !url.hostname || url.username || url.password) {
++				throw new WebError("Invalid companion lookup URL", "WEB_COMPANION_INVALID");
++			}
++		}
++		const settings = snapshot(kind, llmProvider);
++		const guard = () => {
++			throwIfSearchAborted(signal);
++			if (!alive || !unchanged(settings)) throw new WebError("Companion lookup configuration changed", "WEB_COMPANION_STALE");
++			const checked = observer.guard();
++			if (checked != null && typeof checked.then === "function") throw new WebError("Lookup guard must be synchronous", "WEB_COMPANION_INVALID");
++		};
++		guard();
++		const options = { ...settings.target.auth, guidance: settings.target.guidance, count: 5,
++			companionObserver: { guard, observe: observer.observe } };
++		const provider = kind === "search" ? new DeepSeekSearchApiProvider(() => options) : new DeepSeekFetchApiProvider(() => options);
++		if (!provider.available()) throw new WebError("Direct companion lookup is unavailable", "WEB_PROVIDER_UNAVAILABLE");
++		let used = false;
++		return Object.freeze({ invoke: () => {
++			if (used) throw new WebError("Companion lookup handle already used", "WEB_COMPANION_USED");
++			used = true;
++			guard();
++			return kind === "search" ? provider.search({ query: value, maxResults: 5 }, signal) : provider.fetch({ url: value }, signal);
++		} });
++	};
++	ctx.effect(() => {
++		web.companionLookupCapability = capability;
++		web.prepareCompanionLookupCall = prepare;
++		return () => {
++			alive = false;
++			if (web.companionLookupCapability === capability) delete web.companionLookupCapability;
++			if (web.prepareCompanionLookupCall === prepare) delete web.prepareCompanionLookupCall;
++		};
++	}, "dsh-go: companion direct lookup");
++}
+ /**
+ * Register the Search API and Fetch API providers over one live settings section. Each operation reads one settings
+ * snapshot and the route of the initiating Session's latest model request; each `ready()` call reads one settings
+@@ -554,6 +640,7 @@
+ 		ready: ready("fetch"),
+ 		fetch: (request, signal) => fetchApi.fetch(request, signal)
+ 	});
++	installCompanionLookup(ctx, config);
+ }
+ /**
+ * Resolve the ordered credentials and endpoint guidance of one capability without reading credential values. Route
