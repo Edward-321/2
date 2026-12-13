@@ -1,0 +1,10 @@
+name: iOS compile resolver stub
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  noop:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "stub - real ios-compile.yml on cloud/dsh-rc5-ios17-20261213"
