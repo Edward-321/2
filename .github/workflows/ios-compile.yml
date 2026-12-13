@@ -299,6 +299,14 @@ jobs:
           path: ${{ runner.temp }}/ish-*.log
           if-no-files-found: ignore
 
+      - name: Keep the composition import report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ios-import-report
+          path: ${{ github.workspace }}/../engine-work/**/imports.json
+          if-no-files-found: ignore
+
       - name: Compile the native pieces for the simulator
         if: ${{ !inputs.regression_only && !inputs.archive_only }}
         run: |
