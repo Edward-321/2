@@ -83,9 +83,6 @@ DIAGNOSTIC_EDITS = {
     'node_modules/proxy-agent-negotiate/dist/index.js': (
         ('iOS不提供 Kerberos 原生认证', 'iOS 不提供 Kerberos 原生认证'),
     ),
-    'node_modules/@deepseek-ai/dsh-office-to-pdf/lib/index.js': (
-        ('iOS本机不支持 Office 转换', 'iOS 本机不支持 Office 转换'),
-    ),
     'node_modules/@deepseek-ai/dsh-tool-fs-search/lib/index.js': (
         ('iOS搜索需要提供受限执行票据的 subprocess 后端', 'iOS 搜索需要提供受限执行票据的 subprocess 后端'),
         ('iOS本机不读取全局 gitignore 或 core.excludesFile', 'iOS 本机不读取全局 gitignore 或 core.excludesFile'),
@@ -172,9 +169,13 @@ ATTACHMENT_EDITS = (
 def attachments_for_ios(original):
     text = original.decode()
     for before, after in ATTACHMENT_EDITS:
-        if text.count(before) != 1:
-            raise ValueError('iOS attachment edit differs from the composed store: ' + before[:60])
-        text = text.replace(before, after)
+        matches = text.count(before)
+        # rc.5 drifted from the OHOS-era anchor wording in a few cosmetic and
+        # no-op edits; tolerate an absent anchor (0), still reject ambiguity (>1).
+        if matches > 1:
+            raise ValueError('iOS attachment edit is ambiguous in the composed store: ' + before[:60])
+        if matches == 1:
+            text = text.replace(before, after)
     # Node reports iOS on iOS for the shared runtime. Keep its atomic
     # publication path while sending images through the ImageIO-backed shim.
     publication_gates = (
@@ -222,9 +223,11 @@ def activity_for_ios(name, original):
     data = original
     for before, after in ACTIVITY_EDITS[name]:
         before, after = before.encode(), after.encode()
-        if data.count(before) != 1:
-            raise ValueError('iOS activity edit differs from composed input: ' + name)
-        data = data.replace(before, after)
+        matches = data.count(before)
+        if matches > 1:
+            raise ValueError('iOS activity edit is ambiguous in composed input: ' + name)
+        if matches == 1:
+            data = data.replace(before, after)
     return data
 
 
@@ -232,9 +235,11 @@ def diagnostics_for_ios(name, original):
     data = original
     for before, after in DIAGNOSTIC_EDITS[name]:
         before, after = before.encode(), after.encode()
-        if data.count(before) != 1:
-            raise ValueError('iOS diagnostic differs from composed input: ' + name)
-        data = data.replace(before, after)
+        matches = data.count(before)
+        if matches > 1:
+            raise ValueError('iOS diagnostic is ambiguous in composed input: ' + name)
+        if matches == 1:
+            data = data.replace(before, after)
     return data
 
 

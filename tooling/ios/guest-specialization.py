@@ -24,9 +24,9 @@ EDITS = {'runtime/mobile/process/index.mjs': (('  get temporaryRoot() { return t
                                                          '\t\t...exec.agent === void 0 ? {} : { iosGuestWorkspaceRoot: '
                                                          'exec.agent.session.header.cwd },\n'
                                                          '\t\tsignal: exec.signal'),),
- 'node_modules/@deepseek-ai/dsh-fs-local/lib/index.js': (('import { FileSystem, FsError, FsTargetKey, FsVersion } from '
+ 'node_modules/@deepseek-ai/dsh-fs-local/lib/index.js': (('import { FileSystem, FsError, FsTargetKey, FsVersion, fsErrorFromErrno } from '
                                                           '"@deepseek-ai/dsh-fs";',
-                                                          'import { FileSystem, FsError, FsTargetKey, FsVersion } from '
+                                                          'import { FileSystem, FsError, FsTargetKey, FsVersion, fsErrorFromErrno } from '
                                                           '"@deepseek-ai/dsh-fs";\n'
                                                           'const guestFilePath = (...args) => '
                                                           "globalThis[Symbol.for('dsh.go.ios.guest.owner')]?.filePath?.(...args) "
@@ -47,9 +47,9 @@ EDITS = {'runtime/mobile/process/index.mjs': (('  get temporaryRoot() { return t
                                                           '"FS_ABORTED");\n'
                                                           '\t\tpath = guestFilePath(path, opts, '
                                                           'this.ctx.get("subprocess"), { followFinalLink: false });')),
- 'node_modules/@deepseek-ai/dsh-tool-fs-search/lib/index.js': (('import { isAbsolute, join, parse, relative, sep } '
+ 'node_modules/@deepseek-ai/dsh-tool-fs-search/lib/index.js': (('import { isAbsolute, relative, sep } '
                                                                 'from "node:path";',
-                                                                'import { isAbsolute, join, parse, relative, sep } '
+                                                                'import { isAbsolute, relative, sep } '
                                                                 'from "node:path";\n'
                                                                 'const guestFilePath = (...args) => '
                                                                 "globalThis[Symbol.for('dsh.go.ios.guest.owner')]?.filePath?.(...args) "
@@ -211,8 +211,8 @@ EDITS = {'runtime/mobile/process/index.mjs': (('  get temporaryRoot() { return t
                                                            'import z from "@deepseek-ai/schemastery";'),
                                                           ('。没有系统进程、PTY、Python 或 WASM；',
                                                            '。当前虚拟 shell 本身没有系统进程、PTY、Python 或 WASM；'),
-                                                          (' + ohos;',
-                                                           " + (ohos ? (guestMetadata ? '' : ohos + '\\n') + "
+                                                          (' + ios;',
+                                                           " + (ios ? (guestMetadata ? '' : ios + '\\n') + "
                                                            "guestDescription(guestMetadata) : "
                                                            "'');"))}
 # Root grants exist only in exact installed-iOS replacements. Default modules stay byte-identical.
