@@ -1214,7 +1214,7 @@
       "0.2.2-rc.1": {},
       "0.2.2-rc.5": {
         "node_modules/@deepseek-ai/dsh-attachment-local/lib/index.js": {
-          "after": "f8f6950b8c1e04b96339bde8b8c4e34c312e8d9b499bc26748eee4267ff8754a",
+          "after": "8fa6640d5fc67f3a0ae59af0cffef353c0f363bc4c320674db018de9c339f7ae",
           "before": "1d1abfa3541310a9b68ce9c8b866a8ed15647bac53e3874f1b0fb170553c4678"
         },
         "node_modules/@deepseek-ai/dsh-experimental-speech-to-text-sensevoice/lib/index.js": {

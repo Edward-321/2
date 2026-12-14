@@ -6,7 +6,7 @@
 -const requireSharp = createLazyRequire("sharp", import.meta.url);
 +const loadSharp = createLazyRequire("sharp", import.meta.url);
 +function requireSharp() {
-+	if (process.platform === "ios") throw new AttachmentError("iOS 本机尚无可用的图像解码/重编码库；请连接电脑处理图像。普通文件仍可上传或保存。", "IOS_IMAGE_CODEC_UNAVAILABLE");
++	if (process.platform === "ios") throw new AttachmentError("iOS本机尚无可用的图像解码/重编码库；请连接电脑处理图像。普通文件仍可上传或保存。", "IOS_IMAGE_CODEC_UNAVAILABLE");
 +	return loadSharp();
 +}
  //#endregion
