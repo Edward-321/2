@@ -522,7 +522,15 @@ def assemble(args):
             str(args.esbuild_prefix), str(allowlist), str(args.imports_report)]
         imports = subprocess.run(imports_command, capture_output=True, text=True, timeout=180)
         if imports.returncode:
-            raise ValueError(f'Packaged import resolution refused; report {args.imports_report}: {imports.stdout} {imports.stderr}')
+            detail = ''
+            try:
+                report = json.loads(Path(args.imports_report).read_text())
+                detail = '\n'.join(
+                    f"{e.get('kind','')}: {e.get('importer','')} :: {e.get('specifier','')} — {e.get('message','')}"
+                    for e in report.get('errors', []))
+            except Exception:
+                pass
+            raise ValueError(f'Packaged import resolution refused; report {args.imports_report}: {imports.stdout} {imports.stderr}\n{detail}')
         shutil.copyfile(args.imports_report, staging / 'imports-report.json')
         payload = sorted(composer.payload.values(), key=lambda row: row['path'])
         for entry in required:
