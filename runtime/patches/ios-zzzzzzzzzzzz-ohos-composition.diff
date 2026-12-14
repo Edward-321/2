@@ -9,8 +9,8 @@
 +	if (process.platform === "ios") throw new AttachmentError("iOS 本机尚无可用的图像解码/重编码库；请连接电脑处理图像。普通文件仍可上传或保存。", "IOS_IMAGE_CODEC_UNAVAILABLE");
 +	return loadSharp();
 +}
- // iOS image operations use the fixed HAP binding captured by preload.
- const iosEncodedImages = new WeakSet();
+ //#endregion
+ //#region lib/types/image.js
 --- a/node_modules/@deepseek-ai/dsh-experimental-speech-to-text-sensevoice/lib/index.js
 +++ b/node_modules/@deepseek-ai/dsh-experimental-speech-to-text-sensevoice/lib/index.js
 @@ -198,5 +198,6 @@

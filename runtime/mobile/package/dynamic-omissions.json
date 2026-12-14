@@ -33,7 +33,7 @@
     "importer": "node_modules/@deepseek-ai/dsh-fs-local/lib/index.js",
     "specifier": "koffi",
     "occurrences": 1,
-    "importerSha256": "d1842c861ec82da1e48b0a79629f9122c75fba7dd569dde3aa0d3c259dc59dbc",
+    "importerSha256": "eac93d34db79b3d96554aba5c458386c3f9355a69aca1087005c3b835a5480e3",
     "reason": "The fixed filesystem implementation enters Win32 ACL helpers only when process.platform is win32; OHOS takes the POSIX/publication branch."
   },
   {
@@ -51,38 +51,38 @@
     "reason": "This is the Win32 dialog worker, started only by the win32 driver selector. Arbitrarily importing this private worker is outside the product entrypoint contract."
   },
   {
+    "importer": "node_modules/@deepseek-ai/dsh-office-to-pdf/lib/index.js",
+    "specifier": "@deepseek-ai/libreoffice-kit",
+    "occurrences": 1,
+    "importerSha256": "3cc19074929316c8d511ab757fbfd76eb6019de7e13de8dea0999b371c593f0e",
+    "reason": "convertBytes throws the explicit OHOS unavailable error before constructing or loading the converter; tested through its real consumer."
+  },
+  {
     "importer": "node_modules/@deepseek-ai/dsh-session-persistence-jsonl/lib/index.js",
     "specifier": "koffi",
     "occurrences": 1,
-    "importerSha256": "d74321fafd48b39ba1ffafcfd0d65e67a1fc982e3ea8f17bd161e5b4d0ae0ed8",
+    "importerSha256": "e41aefd237a3dea1a2a0a3c530d6ebdb192d8612e0ab85169b99b514bcd766ea",
     "reason": "The fixed session implementation selects Win32 semaphore/MoveFileEx only for win32; OHOS uses the linked publication owner and main-thread lock path."
   },
   {
     "importer": "node_modules/@deepseek-ai/dsh-session-persistence-jsonl/lib/worker.cjs",
     "specifier": "koffi",
     "occurrences": 1,
-    "importerSha256": "d327c584cfa2730a9a0fc4e98dafbad36b59d55ba1456798dfcd3cdffa7525ee",
+    "importerSha256": "c5c8ccb7a661ef343e9d0c792d8d5cba376ed783ea48c6489fe90eab264ae321",
     "reason": "Win32 helpers in this worker are selected only by its fixed platform branches; OHOS does not enter them."
+  },
+  {
+    "importer": "node_modules/@deepseek-ai/dsh-tool-fs-search/lib/index.js",
+    "specifier": "@vscode/ripgrep",
+    "occurrences": 1,
+    "importerSha256": "3c1ae6b6eb3765e21e2fe1197c9bd3bf779d38627473257c6aae0b3a2834d0f6",
+    "reason": "getRgPath returns the virtual rg token immediately on ios, before the native binary import; the actual strict grep round covers this path."
   },
   {
     "importer": "node_modules/proxy-agent-negotiate/dist/index.js",
     "specifier": "kerberos",
     "occurrences": 1,
-    "importerSha256": "56f33d231c16933054a0dddc665abdc8514d952c84fa96b245e841875d05f5e5",
+    "importerSha256": "d5317cfa41996c379958f5fbb9d90a282edc30bf9f8d67981f1b06d37e2131f6",
     "reason": "The OH-only patch throws OHOS_PROXY_NEGOTIATE_UNAVAILABLE before this import on ios; real hook invocation is covered by the composition test."
-  },
-  {
-    "importer": "node_modules/@deepseek-ai/dsh-util-ripgrep/lib/index.js",
-    "specifier": "@vscode/ripgrep",
-    "occurrences": 1,
-    "importerSha256": "58f06ddafed1680885a933bcdb0afa638bf08d5bd9b9689e39cfd82daf7f5822",
-    "reason": "getRgPath returns the virtual rg token immediately on ios before the native binary import; the actual strict grep round covers this path."
-  },
-  {
-    "importer": "node_modules/openai/providers/bedrock/aws.mjs",
-    "specifier": "@smithy/hash-node",
-    "occurrences": 1,
-    "importerSha256": "48a405bc490b6d218ef04616a8e0afe1b09c6913e7a91abd2ecf7b319fc9c756",
-    "reason": "The AWS Bedrock provider is an optional openai peer dependency not installed on iOS; this static import is reachable only when the Bedrock runtime is selected, which the iOS engine never does."
   }
 ]

@@ -792,11 +792,19 @@
         }
       }
     },
+    "ios-atomic-publication.diff": {
+      "0.2.2-rc.5": {
+        "node_modules/@deepseek-ai/dsh-attachment-local/lib/index.js": {
+          "after": "b981ef6b2d6e17bff2d7e13f7fe1fa6ea25f357b201d4f25cfae7697c633a534",
+          "before": "22f9c119b1292dadea7de70465a43fce1fb9fc25c6a3fa93c2132555f26934ae"
+        }
+      }
+    },
     "ios-attachment-publication.diff": {
       "0.2.2-rc.5": {
         "node_modules/@deepseek-ai/dsh-attachment-local/lib/index.js": {
-          "after": "3ea51e4109d1b869dca230cc1ec386893f31e0574a8862d82e628a0cee3fe174",
-          "before": "215adb2d83bf08d5ea3349f0ee5f950d3914831a1c8cf99bfbfeebeec1a71310"
+          "after": "22f9c119b1292dadea7de70465a43fce1fb9fc25c6a3fa93c2132555f26934ae",
+          "before": "3c17ef1ee80f8e1c9dc9229df4dd680e63387af750a4d26c3d9d056841e2911d"
         }
       }
     },
@@ -1051,8 +1059,8 @@
     "ios-image-codec.diff": {
       "0.2.2-rc.5": {
         "node_modules/@deepseek-ai/dsh-attachment-local/lib/index.js": {
-          "after": "215adb2d83bf08d5ea3349f0ee5f950d3914831a1c8cf99bfbfeebeec1a71310",
-          "before": "3c17ef1ee80f8e1c9dc9229df4dd680e63387af750a4d26c3d9d056841e2911d"
+          "after": "1d1abfa3541310a9b68ce9c8b866a8ed15647bac53e3874f1b0fb170553c4678",
+          "before": "b981ef6b2d6e17bff2d7e13f7fe1fa6ea25f357b201d4f25cfae7697c633a534"
         }
       }
     },
@@ -1206,8 +1214,8 @@
       "0.2.2-rc.1": {},
       "0.2.2-rc.5": {
         "node_modules/@deepseek-ai/dsh-attachment-local/lib/index.js": {
-          "after": "c7c2027e501cddbe9db5b6bdd00ce8ed203c31f8bbf01f893620945e5dfb94d4",
-          "before": "3ea51e4109d1b869dca230cc1ec386893f31e0574a8862d82e628a0cee3fe174"
+          "after": "f8f6950b8c1e04b96339bde8b8c4e34c312e8d9b499bc26748eee4267ff8754a",
+          "before": "1d1abfa3541310a9b68ce9c8b866a8ed15647bac53e3874f1b0fb170553c4678"
         },
         "node_modules/@deepseek-ai/dsh-experimental-speech-to-text-sensevoice/lib/index.js": {
           "after": "ac170cee5d5ce4e7084f40c4cc2ce446db9ffd6a02bd6941f3f9cd550736e6e7",
@@ -5385,7 +5393,8 @@
       "piai-responses-completed-disconnect.diff",
       "piai-responses-completed-text-parts.diff",
       "ios-ohos-hap-native-libraries.diff",
-      "ios-zzzzzzzzzzzz-ohos-composition.diff"
+      "ios-zzzzzzzzzzzz-ohos-composition.diff",
+      "ios-atomic-publication.diff"
     ],
     "ohos": [
       "cordis-effect-dispose-completion.diff",

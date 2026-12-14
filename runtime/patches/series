@@ -282,7 +282,6 @@ ios-common-merge-27.diff
 ios-common-merge-28.diff
 ios-common-merge-29.diff
 ios-common-merge-30.diff
-ios-image-codec.diff
 ios-ios-forge-github-unavailable.diff
 ios-ios-inspector-unavailable.diff
 ios-ios-jobs-active.diff
@@ -300,7 +299,9 @@ ios-ios-plugin-locale-bom.diff
 ios-network-transport.diff
 ios-virtual-process.diff
 ios-attachment-publication.diff
+ios-atomic-publication.diff
 ios-ohos-hap-native-libraries.diff
+ios-image-codec.diff
 ios-zzzzzzzzzzzz-ohos-composition.diff
 ohos-attachment-diagnostic.diff
 ohos-attachment-publication.diff
