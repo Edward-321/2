@@ -64,6 +64,12 @@ export async function auditImports(payload, esbuildPrefix, exceptions = []) {
   for (const entry of imports.filter(row => row.missing && !row.kind.startsWith('require-'))) {
     const exception = exceptions.find(item => item.importer === entry.importer && item.specifier === entry.specifier);
     if (entry.kind !== 'dynamic-import' || !exception) {
+      // 静态 import 豁免：仅当 allowlist 明确声明该导入可豁免，且文件哈希与记录一致时放行。
+      if (entry.kind === 'import-statement' && exception &&
+          exception.importerSha256 === sha256(readFileSync(join(root, entry.importer))) && exception.reason) {
+        used.add(exception);
+        continue;
+      }
       errors.push({ ...entry, message: 'Unresolved static import or unlisted dynamic import' });
       continue;
     }

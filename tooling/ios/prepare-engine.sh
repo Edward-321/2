@@ -98,7 +98,7 @@ cleanup() {
   [[ -n "$LINKED" ]] && rm -f "$LINKED"
   rm -rf "$STEP"
 }
-trap 'cp "$STEP/imports.json" "${RUNNER_TEMP:-$WORK}/imports.json" 2>/dev/null || true; cleanup' EXIT
+trap cleanup EXIT
 "$NODE" "$PROCESS/build-rg-regex.mjs" "$TOOLS" >/dev/null
 REGEX="$(find "$PROCESS/build" -name 're2js-unicode.mjs' | head -1)"
 
