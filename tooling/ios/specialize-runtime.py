@@ -80,12 +80,8 @@ DIAGNOSTIC_EDITS = {
          '// Framework executables are fixed native addons, loaded explicitly with process.dlopen.'),
         ('This native product is not packaged for iOS', 'This native product is not packaged for iOS'),
     ),
-    'node_modules/proxy-agent-negotiate/dist/index.js': (
-        ('iOS不提供 Kerberos 原生认证', 'iOS 不提供 Kerberos 原生认证'),
-    ),
     'node_modules/@deepseek-ai/dsh-tool-fs-search/lib/index.js': (
-        ('iOS搜索需要提供受限执行票据的 subprocess 后端', 'iOS 搜索需要提供受限执行票据的 subprocess 后端'),
-        ('iOS本机不读取全局 gitignore 或 core.excludesFile', 'iOS 本机不读取全局 gitignore 或 core.excludesFile'),
+        ('鸿蒙本机不读取全局 gitignore 或 core.excludesFile', 'iOS 本机不读取全局 gitignore 或 core.excludesFile'),
     ),
     'node_modules/@deepseek-ai/dsh-session-persistence-jsonl/lib/index.js': (
         ('iOS publication preload is required', 'iOS publication preload is required'),
@@ -93,21 +89,6 @@ DIAGNOSTIC_EDITS = {
     ),
     'node_modules/@deepseek-ai/dsh-attachment-local/lib/index.js': (
         ('iOS publication preload is required', 'iOS publication preload is required'),
-    ),
-    'node_modules/@deepseek-ai/dsh-tool-bash/lib/index.js': (
-        ('iOS本机使用虚拟 shell', 'iOS 本机使用虚拟 shell'),
-    ),
-    'node_modules/@deepseek-ai/dsh-skill-office/lib/index.js': (
-        ('iOS本机不提供 LibreOffice 转换、重算或渲染运行时', 'iOS 本机不提供 LibreOffice 转换、重算或渲染运行时'),
-    ),
-    'node_modules/@deepseek-ai/dsh-experimental-speech-to-text-sensevoice/lib/index.js': (
-        ('iOS本机不提供 Sherpa 语音模型', 'iOS 本机不提供 Sherpa 语音模型'),
-    ),
-    'node_modules/@deepseek-ai/dsh-plugin-manager/lib/index.js': (
-        ('iOS本机不支持安装、更新或卸载插件包', 'iOS 本机不支持安装、更新或卸载插件包'),
-    ),
-    'node_modules/@deepseek-ai/dsh-plugin-manager/lib/types/operations.js': (
-        ('iOS本机不支持安装、更新或卸载插件包', 'iOS 本机不支持安装、更新或卸载插件包'),
     ),
     'runtime/mobile/process/git-index.mjs': (
         ('OHOS Git currently supports index version 2 and 3', 'iOS Git currently supports index version 2 and 3'),
@@ -120,20 +101,8 @@ DIAGNOSTIC_EDITS = {
         ("    argv, env, stdin: streamStdin, stdout: true, stderr: true,", "    argv, env: workerEnvironment(env), stdin: streamStdin, stdout: true, stderr: true,"),
         ('Node scripts require the inherited OHOS product preload', 'Node scripts require the inherited iOS product preload'),
     ),
-    'runtime/mobile/net/bootstrap.mjs': (
-        ('OHOS network bootstrap requires the locked DSH 0.2.2-rc.1 entry with Undici 8.11.2', 'iOS network bootstrap requires the locked DSH 0.2.2-rc.1 entry with Undici 8.11.2'),
-        ('OHOS network bootstrap was initialized for another DSH entry', 'iOS network bootstrap was initialized for another DSH entry'),
-        ('OHOS DSH network preload must run before the first Undici/global-dispatcher API import', 'iOS DSH network preload must run before the first Undici/global-dispatcher API import'),
-    ),
-    'node_modules/@deepseek-ai/dsh-http-proxy/lib/index.js': (
-        ('OHOS network preload is required', 'iOS network preload is required'),
-        ('OHOS DSH network bootstrap is required before proxy installation', 'iOS DSH network bootstrap is required before proxy installation'),
-    ),
     'node_modules/@deepseek-ai/dsh-workspace-changes/lib/index.js': (
         ('OHOS workspace snapshots require the subprocess private temporaryRoot', 'iOS workspace snapshots require the subprocess private temporaryRoot'),
-    ),
-    'node_modules/@deepseek-ai/dsh-web-fetch-http/lib/index.js': (
-        ('OHOS network preload is required', 'iOS network preload is required'),
     ),
 }
 DIAGNOSTIC_EDITS = {name: tuple((before, after) for before, after in edits if before != after)
@@ -169,13 +138,9 @@ ATTACHMENT_EDITS = (
 def attachments_for_ios(original):
     text = original.decode()
     for before, after in ATTACHMENT_EDITS:
-        matches = text.count(before)
-        # rc.5 drifted from the OHOS-era anchor wording in a few cosmetic and
-        # no-op edits; tolerate an absent anchor (0), still reject ambiguity (>1).
-        if matches > 1:
-            raise ValueError('iOS attachment edit is ambiguous in the composed store: ' + before[:60])
-        if matches == 1:
-            text = text.replace(before, after)
+        if text.count(before) != 1:
+            raise ValueError('iOS attachment edit differs from the composed store: ' + before[:60])
+        text = text.replace(before, after)
     # Node reports iOS on iOS for the shared runtime. Keep its atomic
     # publication path while sending images through the ImageIO-backed shim.
     publication_gates = (
@@ -212,10 +177,6 @@ ACTIVITY_EDITS = {
         ('\t\t\t\t\td.signal.addEventListener("abort", onAbort, { once: true });',
          '\t\t\t\t\tif (d.signal.aborted) onAbort();\n\t\t\t\t\telse d.signal.addEventListener("abort", onAbort, { once: true });'),
     ),
-    'node_modules/@deepseek-ai/dsh-timeout/lib/index.js': (
-        ('code === "TOOL_TIMEOUT" || code === "BASH_TIMEOUT"',
-         'code === "TOOL_TIMEOUT" || code === "BASH_TIMEOUT" || code === "TASK_WAIT_TIMEOUT"'),
-    ),
 }
 
 
@@ -223,11 +184,9 @@ def activity_for_ios(name, original):
     data = original
     for before, after in ACTIVITY_EDITS[name]:
         before, after = before.encode(), after.encode()
-        matches = data.count(before)
-        if matches > 1:
-            raise ValueError('iOS activity edit is ambiguous in composed input: ' + name)
-        if matches == 1:
-            data = data.replace(before, after)
+        if data.count(before) != 1:
+            raise ValueError('iOS activity edit differs from composed input: ' + name)
+        data = data.replace(before, after)
     return data
 
 
@@ -235,11 +194,9 @@ def diagnostics_for_ios(name, original):
     data = original
     for before, after in DIAGNOSTIC_EDITS[name]:
         before, after = before.encode(), after.encode()
-        matches = data.count(before)
-        if matches > 1:
-            raise ValueError('iOS diagnostic is ambiguous in composed input: ' + name)
-        if matches == 1:
-            data = data.replace(before, after)
+        if data.count(before) != 1:
+            raise ValueError('iOS diagnostic differs from composed input: ' + name)
+        data = data.replace(before, after)
     return data
 
 
