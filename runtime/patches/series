@@ -303,6 +303,7 @@ ios-atomic-publication.diff
 ios-ohos-hap-native-libraries.diff
 ios-image-codec.diff
 ios-zzzzzzzzzzzz-ohos-composition.diff
+ios-ohos-lifecycle.diff
 ohos-attachment-diagnostic.diff
 ohos-attachment-publication.diff
 ohos-forge-github-unavailable.diff

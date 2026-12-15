@@ -86,7 +86,7 @@ def transforms():
 \t}
 \tasync initializeAgent(ownerCtx, options) {''')
     add('dsh-agent-loop', '\t\t\tassertAgentOptions(agentOptions);', '''\t\t\townerCtx.get("sessionPersistence")?.dshGoDeletion?.assertAdmit(id);
-\t\t\tif (parentAgent !== void 0) ownerCtx.get("sessionPersistence")?.dshGoDeletion?.assertAdmit(parentAgent.id);
+\t\t\tif (typeof parentAgent !== "undefined" && parentAgent !== void 0) ownerCtx.get("sessionPersistence")?.dshGoDeletion?.assertAdmit(parentAgent.id);
 \t\t\tassertAgentOptions(agentOptions);''')
     add('dsh-agent-loop', '\t\t\tconst agent = machine;\n\t\t\tassertLive();',
         '\t\t\tconst agent = machine;\n\t\t\tagent.dshGoDispose = dispose;\n\t\t\tassertLive();')
