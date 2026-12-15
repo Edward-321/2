@@ -19,6 +19,7 @@ import 'package:path_provider/path_provider.dart';
 
 import '../phone/phone_channel.dart';
 import '../speech/deepseek_speech.dart';
+import '../speech/speech_out.dart' show SpeechChunker;
 import 'companion_agent_phone_tools.dart' show companionPhoneWindow;
 import 'companion_voice_source.dart';
 

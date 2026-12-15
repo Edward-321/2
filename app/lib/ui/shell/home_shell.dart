@@ -361,7 +361,6 @@ class _HomeShellState extends ConsumerState<HomeShell> with TickerProviderStateM
                       else ...[
                         const BackgroundPauseHost(),
                       ],
-                      ],
                       // Daily update check + install resume (draws nothing).
                       const UpdateLaunchCheck(),
                       // The voice model chosen during setup: download, resume, ready / failed notices (draws nothing).
