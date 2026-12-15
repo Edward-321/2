@@ -1150,14 +1150,6 @@
         }
       }
     },
-    "ios-plugin-install-refusal.diff": {
-      "0.2.2-rc.5": {
-        "node_modules/@deepseek-ai/dsh-plugin-manager/lib/index.js": {
-          "after": "6149a3fbd5a7efa11ed47d523f5b0f94eb5c63a3eda0d2c766737f21d0808a91",
-          "before": "d61acdb6a8820525cf8d1d99477868706ad5450ab9fcf4e8c14c10d60902891e"
-        }
-      }
-    },
     "ios-search-confinement.diff": {
       "0.2.2-rc.5": {
         "node_modules/@deepseek-ai/dsh-tool-fs-search/lib/index.js": {
@@ -5165,6 +5157,14 @@
           "after": "d486672087b5787c4f1f797bdad780de09be0e8013d96ca9f9fdba034a95af66"
         }
       }
+    },
+    "ios-plugin-install.diff": {
+      "0.2.2-rc.5": {
+        "node_modules/@deepseek-ai/dsh-plugin-manager/lib/index.js": {
+          "before": "d61acdb6a8820525cf8d1d99477868706ad5450ab9fcf4e8c14c10d60902891e",
+          "after": "f0cf3f79b02c6a714d40270f74fe3746a472dcea573597a782f7271bd7f91e06"
+        }
+      }
     }
   },
   "schema": 2,
@@ -5258,7 +5258,7 @@
       "ios-ohos-hap-native-libraries.diff",
       "ios-ohos-lifecycle.diff",
       "ios-piai-text-preabort.diff",
-      "ios-plugin-install-refusal.diff",
+      "ios-plugin-install.diff",
       "ios-search-confinement.diff",
       "ios-virtual-process.diff",
       "ios-workspace-edit.diff",

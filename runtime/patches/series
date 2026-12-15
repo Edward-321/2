@@ -289,7 +289,7 @@ ios-ios-market-git-unavailable.diff
 ios-ios-output-utf8.diff
 ios-ios-workspace-changes.diff
 ios-piai-text-preabort.diff
-ios-plugin-install-refusal.diff
+ios-plugin-install.diff
 ios-search-confinement.diff
 ios-workspace-edit.diff
 ios-workspace-grant-paths.diff
