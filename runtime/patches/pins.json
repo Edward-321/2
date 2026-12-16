@@ -5162,7 +5162,7 @@
       "0.2.2-rc.5": {
         "node_modules/@deepseek-ai/dsh-plugin-manager/lib/index.js": {
           "before": "d61acdb6a8820525cf8d1d99477868706ad5450ab9fcf4e8c14c10d60902891e",
-          "after": "f0cf3f79b02c6a714d40270f74fe3746a472dcea573597a782f7271bd7f91e06"
+          "after": "78ec8573a386a041301605c107e6a4a380b4de442e6ab4814e63e0ecf99a0121"
         }
       }
     }
